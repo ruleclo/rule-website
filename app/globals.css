@@ -1,0 +1,892 @@
+@import "tailwindcss";
+
+@theme {
+  /* KARMALU core palette */
+  --color-cherry: #9E2A2B;
+  --color-cherry-dark: #7a1f20;
+  --color-cherry-light: #c44647;
+  --color-beige: #F5F0E6;
+  --color-cream: #FFF9F0;
+  --color-ink: #2D2A24;
+  --color-ink-muted: #6b6560;
+  --color-surface: #ffffff;
+
+  /* Living & Decor — champagne gold */
+  --color-gold: #C9A24B;
+  --color-gold-dark: #a8842f;
+  --color-gold-light: #ddc07e;
+
+  /* Dark surfaces — premium gallery / category pages */
+  --color-dark: #0e0b09;
+  --color-dark-surface: #1c1814;
+  --color-dark-charcoal: #1a1714;
+  --color-dark-muted: rgba(255,255,255,0.35);
+
+  --font-display: var(--font-plus-jakarta);
+  --font-body: var(--font-inter);
+  /* Each shop's layout loads its serif and sets --font-serif (see .theme-decor /
+     .theme-originals below); Georgia covers pages outside the shops. */
+  --font-serif: Georgia;
+
+  --radius-card: 1.25rem;
+  --radius-btn: 9999px;
+
+  --shadow-card: 0 4px 24px 0 rgba(45,42,36,0.08);
+  --shadow-card-hover: 0 12px 40px 0 rgba(45,42,36,0.16);
+
+  /* Landing page — "two worlds" portals */
+  --color-noir: #080605;
+  --color-world-decor: var(--color-gold);
+  --color-world-decor-soft: rgba(201,162,75,0.15);
+  --color-world-originals: #59634a;
+  --color-world-originals-soft: rgba(89,99,74,0.18);
+}
+
+@layer utilities {
+  .world-overlay {
+    background: linear-gradient(to top, rgba(8,6,5,0.95) 0%, rgba(8,6,5,0.45) 50%, rgba(8,6,5,0.15) 100%);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  /* default brand accent = cherry; brand layouts override --brand-* */
+  --brand: var(--color-cherry);
+  --brand-dark: var(--color-cherry-dark);
+  --brand-light: var(--color-cherry-light);
+  --brand-soft: rgba(158, 42, 43, 0.10);
+  --brand-contrast: #ffffff;
+  --page-bg: var(--color-cream);
+
+  background-color: var(--page-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Brand themes (set on a wrapper element) ── */
+.theme-decor {
+  /* Reference design language: warm champagne-gold primary, teal accent,
+     sage neutrals on a warm off-white ground (mirrors Karmalu-web-main). */
+  --brand: #E5CB90;          /* champagne gold */
+  --brand-dark: #c9a969;
+  --brand-light: #efdcae;
+  --brand-soft: rgba(229, 203, 144, 0.15);
+  --brand-contrast: #2D2A24;
+  --page-bg: #fbfaf7;        /* warm off-white */
+
+  /* Secondary teal accent for eyebrows, links & sparing pops */
+  --decor-accent: #2f6f73;
+  --decor-accent-soft: rgba(47, 111, 115, 0.10);
+  --decor-secondary: #eef3ef; /* sage-tinted card / alt sections */
+  --decor-border: #dce4dd;
+
+  /* Calmer, cooler ink to match the reference's foreground/muted tones */
+  --color-ink: #1f2723;
+  --color-ink-muted: #61706a;
+  --color-surface: #ffffff;
+}
+
+/* Shop fonts come from each shop's layout (app/<shop>/fonts.ts). The variables
+   are set on the same element, so these resolve there and inherit down. */
+.theme-decor { --font-serif: var(--font-playfair); }
+.theme-originals { --font-serif: var(--font-instrument-serif); }
+
+/* Reference serif display headings for Living & Decor only */
+.theme-decor h1,
+.theme-decor h2,
+.theme-decor h3,
+.theme-decor h4,
+.theme-decor h5,
+.theme-decor h6 {
+  font-family: var(--font-serif), var(--font-display), Georgia, serif;
+  letter-spacing: 0;
+}
+
+/* Smooth, editorial interaction feel (mirrors reference base layer) */
+.theme-decor a,
+.theme-decor button {
+  transition: color 0.3s ease, background-color 0.3s ease,
+    border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.theme-originals {
+  /* Warm neutrals and olive accents for an everyday clothing collection. */
+  --brand: #59634a;
+  --brand-dark: #414a36;
+  --brand-light: #778367;
+  --brand-soft: rgba(89, 99, 74, 0.10);
+  --brand-contrast: #ffffff;
+  --page-bg: #ffffff;
+
+  --aw-bg: #ffffff;        /* White — main background            */
+  --aw-secondary: #f7f4f2; /* Soft off-white — cards, alt sections */
+  --aw-accent: #14100f;    /* Near-black — dark surfaces          */
+  --aw-highlight: #59634a; /* Olive — primary CTAs & accents */
+  --aw-accent-warm: #3a3230; /* Charcoal — secondary accent       */
+  --aw-cherry: #59634a;    /* Olive — sparing accent               */
+  --aw-maroon: #414a36;    /* Deep olive — hover state             */
+  --aw-ink: #14100f;       /* Near-black — body text              */
+  --aw-ink-muted: rgba(20,16,15,0.62);
+}
+
+/* Clean geometric display headings for Originals only */
+.theme-originals h1,
+.theme-originals h2,
+.theme-originals h3,
+.theme-originals h4,
+.theme-originals h5,
+.theme-originals h6,
+.theme-originals .font-display {
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+/* Originals home hero headline (beats the .theme-originals heading rule above). */
+.theme-originals .font-hero,
+.font-hero {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+}
+
+::selection {
+  background-color: var(--brand);
+  color: #fff;
+}
+
+/* Utility: hide scrollbar on horizontal filter rows */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up { animation: fade-in-up 0.5s ease both; }
+
+/* ── Originals motion ── */
+@keyframes ken-burns {
+  0%   { transform: scale(1.05) translate(0, 0); }
+  100% { transform: scale(1.18) translate(-1.5%, -1.5%); }
+}
+.animate-ken-burns { animation: ken-burns 14s ease-out infinite alternate; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 22s linear infinite;
+  will-change: transform;
+}
+
+/* ── Testimonial marquee rows (left + right) ── */
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes marquee-right {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+.marquee-track-left {
+  animation: marquee-left 40s linear infinite;
+  will-change: transform;
+}
+.marquee-track-right {
+  animation: marquee-right 40s linear infinite;
+  will-change: transform;
+}
+/* Pause both rows when hovering the section */
+.marquee-pause:hover .marquee-track-left,
+.marquee-pause:hover .marquee-track-right {
+  animation-play-state: paused;
+}
+
+/* ── Originals hero ── */
+@keyframes aw-hero-progress {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+@keyframes aw-hero-fade {
+  from { opacity: 0; transform: scale(1.04); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.aw-hero-fade { animation: aw-hero-fade 0.7s ease-out both; }
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.rise-in { animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.rise-in-1 { animation-delay: 0.08s; }
+.rise-in-2 { animation-delay: 0.18s; }
+.rise-in-3 { animation-delay: 0.28s; }
+.rise-in-4 { animation-delay: 0.38s; }
+
+/* Order placed: the confirmation card pops in, with a little overshoot. */
+@keyframes pop-in {
+  0%   { opacity: 0; transform: translateY(24px) scale(0.92); }
+  60%  { opacity: 1; transform: translateY(0) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-pop-in { animation: pop-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.4); }
+}
+.animate-pulse-soft { animation: pulse-soft 2.4s ease-in-out infinite; }
+
+@keyframes ping-slow {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.animate-ping-slow { animation: ping-slow 1.4s cubic-bezier(0, 0, 0.2, 1) infinite; }
+
+@keyframes world-fade-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.99); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-world-fade-in { animation: world-fade-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* ── Originals home: hero ── */
+/* One slow zoom-out on arrival, then the photo rests at its normal framing
+   (scale 1, which the admin Home hero previews show). It runs once, so the
+   blurred layers over the hero (navbar, "Just dropped" card, buttons) only
+   redraw while it plays; it also pauses while the hero is scrolled away
+   (OriginalsHero sets .hero-offscreen). */
+@keyframes hero-zoom-out {
+  from { transform: scale(1.15); }
+  to   { transform: scale(1); }
+}
+.animate-hero-zoom { animation: hero-zoom-out 14s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
+.hero-offscreen .animate-hero-zoom { animation-play-state: paused; }
+
+/* Hero "Just dropped" card (components/JustDroppedCard.tsx): each piece stays
+   up for one progress-bar run, then the card moves on. */
+@keyframes jd-progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.jd-progress { animation: jd-progress 5.5s linear both; }
+@keyframes jd-swap {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+.jd-swap { animation: jd-swap 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+/* After a slide (or a tap on a bar) the new piece comes in from that side. */
+@keyframes jd-swap-right {
+  from { opacity: 0; transform: translateX(18px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes jd-swap-left {
+  from { opacity: 0; transform: translateX(-18px); }
+  to   { opacity: 1; transform: none; }
+}
+.jd-swap-right { animation: jd-swap-right 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.jd-swap-left { animation: jd-swap-left 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Product page photo autoplay (components/ProductScrollStage.tsx): the active
+   dot fills up while the next photo counts down. */
+@keyframes pdp-auto-y {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+@keyframes pdp-auto-x {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.pdp-auto-y { animation: pdp-auto-y var(--pdp-auto, 4s) linear both; }
+.pdp-auto-x { animation: pdp-auto-x var(--pdp-auto, 4s) linear both; }
+
+/* ── Originals home: Shop by Category photo stage (components/CategoryShowcase.tsx) ──
+   The new photo wipes in over the previous one (from below when moving down the
+   list, from above when moving up) and settles from a slight zoom.
+   - The zoom runs on a wrapper (.cat-photo), never on the <img>: the img's own
+     load fade-in (.img-fade-in) would restart — a blink — whenever a class
+     overriding its animation came off.
+   - Every wipe has a twin (-b) with identical keyframes. The component swaps
+     between them on each switch, so a wipe always restarts, even in the same
+     direction, while a photo that's still wiping keeps its class (and carries on)
+     once a newer one covers it. */
+@keyframes cat-reveal-down   { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes cat-reveal-down-b { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes cat-reveal-up     { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes cat-reveal-up-b   { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes cat-settle   { from { transform: scale(1.1); } to { transform: scale(1); } }
+@keyframes cat-settle-b { from { transform: scale(1.1); } to { transform: scale(1); } }
+.cat-reveal-down,
+.cat-reveal-down-b,
+.cat-reveal-up,
+.cat-reveal-up-b { animation: 0.8s cubic-bezier(0.65, 0, 0.25, 1) both; }
+.cat-reveal-down   { animation-name: cat-reveal-down; }
+.cat-reveal-down-b { animation-name: cat-reveal-down-b; }
+.cat-reveal-up     { animation-name: cat-reveal-up; }
+.cat-reveal-up-b   { animation-name: cat-reveal-up-b; }
+.cat-reveal-down > .cat-photo,
+.cat-reveal-up > .cat-photo { animation: cat-settle 1.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.cat-reveal-down-b > .cat-photo,
+.cat-reveal-up-b > .cat-photo { animation: cat-settle-b 1.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* ── Originals home: Instagram story card (components/InstagramStoryCard.tsx) ── */
+@keyframes story-progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.story-progress { animation: story-progress 6s linear infinite; }
+@keyframes story-zoom {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+.animate-story-zoom { animation: story-zoom 14s ease-in-out infinite alternate; }
+
+@keyframes word-rise {
+  from { transform: translateY(110%); }
+  to   { transform: translateY(0); }
+}
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  /* Taller mask so descenders (incl. the italic "y") aren't clipped */
+  padding: 0 0.06em 0.2em;
+  margin: 0 -0.06em -0.12em;
+}
+.word-mask > span {
+  display: inline-block;
+  animation: word-rise 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes scroll-cue {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+.animate-scroll-cue { animation: scroll-cue 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+
+/* ── Originals home: scroll reveals (see components/Reveal.tsx) ── */
+.reveal {
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 1.2s cubic-bezier(0.77, 0, 0.18, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-up    { opacity: 0; transform: translateY(36px); }
+.reveal-fade  { opacity: 0; }
+.reveal-scale { opacity: 0; transform: scale(0.94); }
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+/* Only the clip variant clips — elsewhere it would cut off hover lifts,
+   shadows and focus rings on the revealed content. The clip goes on the
+   children, never the observed element itself: a fully clipped target never
+   counts as on screen in Chromium, so it would stay hidden forever. */
+.reveal-clip > * {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.2s cubic-bezier(0.77, 0, 0.18, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-clip.is-visible > * { clip-path: inset(0 0 0 0); }
+
+/* Accent rule under section eyebrows that draws in on reveal */
+.reveal-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+.is-visible .reveal-line { transform: scaleX(1); }
+
+/* Underline that sweeps in on hover */
+.link-sweep {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .link-sweep,
+.group:focus-visible .link-sweep { background-size: 100% 1px; }
+
+.marquee-hover-pause:hover .animate-marquee { animation-play-state: paused; }
+
+/* ── Originals home: newsletter ambient blobs ── */
+@keyframes blob-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(12%, -10%) scale(1.15); }
+  66%      { transform: translate(-8%, 8%) scale(0.92); }
+}
+.animate-blob { animation: blob-drift 18s ease-in-out infinite; }
+/* Soft ambient glow drawn as a gradient instead of a blurred circle: same look,
+   but no blur filter to paint while scrolling. Colour comes from --glow. */
+.soft-glow {
+  background: radial-gradient(
+    closest-side,
+    var(--glow),
+    color-mix(in srgb, var(--glow) 40%, transparent) 55%,
+    transparent
+  );
+}
+.animate-blob-slow { animation: blob-drift 26s ease-in-out infinite reverse; }
+
+/* "A little more Karmalu." + newsletter only: realistic drifting light. A
+   many-stop gradient traces a smooth, blur-like falloff with no visible edge,
+   and the glow wanders faster while gently breathing in size and brightness. */
+.real-glow {
+  background: radial-gradient(
+    closest-side,
+    var(--glow),
+    color-mix(in srgb, var(--glow) 82%, transparent) 18%,
+    color-mix(in srgb, var(--glow) 55%, transparent) 38%,
+    color-mix(in srgb, var(--glow) 30%, transparent) 58%,
+    color-mix(in srgb, var(--glow) 12%, transparent) 76%,
+    color-mix(in srgb, var(--glow) 3%, transparent) 90%,
+    transparent
+  );
+}
+@keyframes light-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.85; }
+  20%      { transform: translate(14%, -9%) scale(1.14); opacity: 1; }
+  45%      { transform: translate(4%, 12%) scale(0.94); opacity: 0.75; }
+  70%      { transform: translate(-12%, 4%) scale(1.1); opacity: 0.95; }
+}
+.animate-light { animation: light-drift 11s ease-in-out infinite; will-change: transform, opacity; }
+.animate-light-slow { animation: light-drift 15s ease-in-out infinite reverse; will-change: transform, opacity; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-zoom,
+  .jd-progress,
+  .jd-swap,
+  .jd-swap-right,
+  .jd-swap-left,
+  .pdp-auto-y,
+  .pdp-auto-x,
+  .story-progress,
+  .animate-story-zoom,
+  .cat-reveal-down,
+  .cat-reveal-down-b,
+  .cat-reveal-up,
+  .cat-reveal-up-b,
+  [class*="cat-reveal-"] > .cat-photo,
+  .animate-scroll-cue,
+  .animate-blob,
+  .animate-blob-slow,
+  .animate-light,
+  .animate-light-slow,
+  .word-mask > span { animation: none; }
+  .reveal,
+  .reveal-line,
+  .reveal-clip > * {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-marquee,
+  .marquee-track-left,
+  .marquee-track-right,
+  .aw-hero-fade,
+  .animate-pulse-soft,
+  .animate-ping-slow,
+  .animate-world-fade-in,
+  .rise-in { animation: none; }
+}
+
+/* Room for ProductActions' fixed mobile add-to-bag bar so it never covers the footer */
+@media (max-width: 1023.98px) {
+  body.has-mobile-buy-bar { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+}
+
+/* ── Product page transition (see components/ProductTransition.tsx) ──
+   The cube mask and old-page recede are driven from JS; switch off the
+   browser's default crossfade for this transition only. The dark backdrop
+   is what the fading old page dims against. */
+html.cube-vt::view-transition {
+  background-color: var(--color-noir);
+}
+html.cube-vt::view-transition-group(root),
+html.cube-vt::view-transition-old(root),
+html.cube-vt::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ── Site opening intro (see components/PuzzleIntro.tsx) ──
+   Frosted-glass bento panels over two soft brand glows. The grid settles
+   in, the seams open (inner span: inset), then each panel glides off to
+   its nearest edge (outer span: transform only). Per-panel delay and
+   direction come from CSS vars.
+   Note: nothing between a panel and the page may set opacity/filter —
+   that would cut the panel's backdrop blur off from the page behind. */
+.bento-grid {
+  position: relative;
+  animation: bento-settle 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes bento-settle {
+  from { transform: scale(1.06); }
+}
+.bento-slide {
+  position: relative;
+  display: block;
+  /* Gentle ease-in-out: eases off the line and glides out, no sudden snap */
+  animation: bento-slide var(--slide-dur, 1.1s) cubic-bezier(0.55, 0, 0.15, 1) var(--d, 0s) both;
+  will-change: transform;
+}
+@keyframes bento-slide {
+  to { transform: var(--out); }
+}
+.bento-block {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(140deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.05) 45%, rgba(20, 16, 14, 0.22) 100%),
+    rgba(14, 11, 9, 0.4);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 24px 60px -24px rgba(0, 0, 0, 0.5);
+  animation:
+    bento-split 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--split, 0.6s) both,
+    bento-fade var(--slide-dur, 1.1s) ease-in var(--d, 0s) both;
+}
+@keyframes bento-split {
+  from { inset: 0; }
+  to   { inset: 6px; }
+}
+@keyframes bento-fade {
+  50%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+/* Brand-coloured glows the glass blurs into colour */
+.bento-orb {
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  animation:
+    bento-orb-drift 2.2s cubic-bezier(0.22, 1, 0.36, 1) both,
+    bento-orb-fade 0.9s ease-in var(--leave, 0.95s) both;
+}
+.bento-orb-gold {
+  top: -25vmax;
+  left: -20vmax;
+  background: radial-gradient(circle, rgba(201, 162, 75, 0.7), transparent 62%);
+}
+.bento-orb-olive {
+  bottom: -25vmax;
+  right: -20vmax;
+  background: radial-gradient(circle, rgba(89, 99, 74, 0.75), transparent 62%);
+  animation-direction: reverse, normal;
+}
+@keyframes bento-orb-drift {
+  from { transform: translate(-6%, -4%) scale(0.9); }
+  to   { transform: translate(6%, 5%) scale(1.05); }
+}
+@keyframes bento-orb-fade {
+  to { opacity: 0; }
+}
+/* Current intro: one dark glass layer (same look as the panels) that simply
+   fades away to the page — used while the puzzle panels are switched off. */
+.intro-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(140deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 45%, rgba(20, 16, 14, 0.22) 100%),
+    rgba(14, 11, 9, 0.55);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+  animation: intro-veil-fade var(--veil-fade, 0.75s) ease-in-out var(--leave, 0.95s) both;
+}
+@keyframes intro-veil-fade {
+  to { opacity: 0; }
+}
+@media (max-width: 767.98px) {
+  .intro-veil {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+}
+.puzzle-mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: #fff;
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  font-weight: 800;
+  letter-spacing: 0.4em;
+  /* Balance the trailing letter-spacing so the word sits truly centred */
+  padding-left: 0.4em;
+  white-space: nowrap;
+  text-align: center;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+  animation: puzzle-mark 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes puzzle-mark {
+  0%   { opacity: 0; filter: blur(10px); transform: translate(-50%, -50%) scale(1.12); }
+  38%  { opacity: 1; filter: blur(0); transform: translate(-50%, -50%) scale(1); }
+  68%  { opacity: 1; filter: blur(0); transform: translate(-50%, -50%); }
+  100% { opacity: 0; filter: blur(6px); transform: translate(-50%, -50%) translateY(-10px); }
+}
+.puzzle-sub {
+  display: block;
+  margin-top: 0.9rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.45em;
+  color: rgba(255, 255, 255, 0.6);
+}
+/* Lighter blur on phones — six moving backdrop blurs are costly there */
+@media (max-width: 767.98px) {
+  /* Six moving blurred panels are heavy for phone GPUs: lighter blur, no extra
+     saturate pass. */
+  .bento-block {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .puzzle-intro { display: none; }
+}
+
+/* ── Loading screen + dark 404 (app/loading.tsx, NotFoundView) ──
+   Soft brand glows drifting behind glass bento panels. */
+.loader-orb {
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: loader-orb 9s ease-in-out infinite alternate;
+}
+.loader-orb-gold {
+  top: -28vmax;
+  left: -22vmax;
+  background: radial-gradient(circle, rgba(201, 162, 75, 0.38), transparent 62%);
+}
+.loader-orb-olive {
+  bottom: -28vmax;
+  right: -22vmax;
+  background: radial-gradient(circle, rgba(89, 99, 74, 0.5), transparent 62%);
+  animation-delay: -4.5s;
+}
+@keyframes loader-orb {
+  from { transform: translate(-4%, -3%) scale(0.95); }
+  to   { transform: translate(5%, 4%) scale(1.06); }
+}
+/* Panels light up one after another, round and round */
+.loader-block {
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.14));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  animation: loader-block 1.8s ease-in-out calc(var(--i, 0) * 0.15s) infinite;
+}
+@keyframes loader-block {
+  0%, 100% { opacity: 0.18; transform: scale(0.9); }
+  35%      { opacity: 1; transform: none; }
+  60%      { opacity: 0.18; transform: scale(0.9); }
+}
+.loader-bar {
+  animation: loader-bar 1.3s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes loader-bar {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(250%); }
+}
+
+/* ── 404: bento mark with its centre piece missing (NotFoundView) ── */
+.nf-block {
+  animation: nf-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 0.07s) both;
+}
+.nf-dark .nf-block {
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.nf-light .nf-block {
+  background: linear-gradient(
+    140deg,
+    color-mix(in srgb, var(--brand) 32%, white),
+    color-mix(in srgb, var(--brand) 12%, white)
+  );
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 22%, transparent);
+}
+@keyframes nf-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+}
+/* The empty slot the piece came out of */
+.nf-slot {
+  border: 1.5px dashed currentColor;
+  opacity: 0.3;
+  animation: nf-slot 2.4s ease-in-out infinite;
+}
+@keyframes nf-slot {
+  50% { opacity: 0.12; }
+}
+/* The missing piece, floating beside its slot */
+.nf-piece {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.45);
+  animation:
+    nf-piece-in 0.6s ease-out 0.45s both,
+    nf-float 3.6s ease-in-out infinite alternate;
+}
+.nf-dark .nf-piece {
+  background: linear-gradient(140deg, var(--color-gold-light), var(--color-gold));
+  color: var(--color-noir);
+}
+.nf-light .nf-piece {
+  background: var(--brand);
+  color: var(--brand-contrast);
+}
+@keyframes nf-piece-in {
+  from { opacity: 0; }
+}
+@keyframes nf-float {
+  from { transform: translate(42%, -48%) rotate(11deg); }
+  to   { transform: translate(34%, -60%) rotate(6deg); }
+}
+
+/* Lazy images fade in once loaded (components/ProductImage.tsx). Only a
+   `from` frame, so it eases to whatever opacity the element's own classes
+   set — hidden hover photos stay hidden. */
+@keyframes img-in {
+  from { opacity: 0; }
+}
+.img-fade-in { animation: img-in 0.45s ease-out; }
+
+/* Product photo magnifier lens (see components/ZoomSlide.tsx) */
+@keyframes lens-in {
+  from { opacity: 0; transform: scale(0.6); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ── Skeleton loaders: soft grey block with a light sweep ──
+   In the components layer so utilities (absolute, bg-*, rounded) still win. */
+@layer components {
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background-color: rgba(20, 16, 15, 0.06);
+  }
+  .skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  animation: skeleton-sweep 1.4s ease-in-out infinite;
+  }
+  .skeleton-dark {
+    background-color: rgba(255, 255, 255, 0.06);
+  }
+  .skeleton-dark::after {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  }
+}
+@keyframes skeleton-sweep {
+  100% { transform: translateX(100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after { display: none; }
+}
+
+/* Admin toasts (see components/admin/Toaster.tsx) */
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(-10px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes toast-out {
+  to { opacity: 0; transform: translateX(16px) scale(0.97); }
+}
+
+/* Admin dropdown menu (components/admin/Dropdown.tsx) */
+@keyframes dropdown-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Tailwind v4 resets buttons to the default arrow cursor — give every
+   clickable control the pointer again (site + admin); disabled ones say so. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="option"],
+  [role="tab"],
+  select:not(:disabled),
+  summary,
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="color"]:not(:disabled),
+  input[type="file"]:not(:disabled) {
+    cursor: pointer;
+  }
+  button:disabled,
+  select:disabled,
+  input:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* ── Custom cursor (components/CustomCursor.tsx adds html.shop-cursor) ──
+   A simple solid arrow (white outline, so it shows on dark photos too); over
+   anything clickable the same arrow turns the brand olive. It's the browser's
+   own cursor with a custom image, so it never lags. Text fields keep the text
+   cursor. The admin uses it too, and Karmify has a copy in its globals.css. */
+html.shop-cursor {
+  --cursor-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M4 3.5 21.2 12.4 12.5 14.5 8.6 22.6Z' fill='%23141414' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 4 4, auto;
+  --cursor-hand: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M4 3.5 21.2 12.4 12.5 14.5 8.6 22.6Z' fill='%2359634a' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 4 4, pointer;
+}
+html.shop-cursor,
+html.shop-cursor body {
+  cursor: var(--cursor-arrow);
+}
+html.shop-cursor :is(a[href], button:not(:disabled), [role="button"], label, summary, select, .cursor-pointer, [data-cursor="hover"]),
+html.shop-cursor :is(a[href], button:not(:disabled), [role="button"], label, summary, .cursor-pointer, [data-cursor="hover"]) * {
+  cursor: var(--cursor-hand);
+}
+html.shop-cursor :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]), textarea, [contenteditable="true"]) {
+  cursor: text;
+}
+html.shop-cursor :is(button:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+}
