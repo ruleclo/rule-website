@@ -130,9 +130,8 @@ export default function ProductActions({ product }: { product: Product }) {
 
   const colours = product.colors && product.colors.length > 0 ? product.colors : [FALLBACK_COLOUR];
   const sizes = product.sizes ?? [];
-  // Size guide only when the chart has real measurements (either stored format),
-  // and never for Living & Decor, which has no size chart.
-  const chart = product.brand === "decor" ? null : normalizeSizeChart(product.sizeChart);
+  // Size guide only when the chart has real measurements (either stored format).
+  const chart = normalizeSizeChart(product.sizeChart);
   const sizeChart = hasMeasurements(chart) ? chart : null;
 
   // Open on a colour that has stock (when stock is tracked).

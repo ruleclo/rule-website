@@ -68,7 +68,7 @@ function StepBar({ current }: { current: number }) {
   );
 }
 
-/* Living & Decor (no Upaya pricing yet): the team calls to confirm delivery. */
+/* Without Upaya pricing: the team calls to confirm delivery. */
 const SHIPPING_METHODS = [
   {
     id: "confirm-by-phone",

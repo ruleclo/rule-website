@@ -22,11 +22,11 @@ export const menProducts: Product[] = [
       { hex: "#810100", label: "Cherry" },
       { hex: "#ebebeb", label: "Cotton" },
     ],
-    image: "/images/originals/men/essential-training-tee/main.jpg",
-    hoverImage: "/images/originals/men/essential-training-tee/hover.webp",
+    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=900&q=85",
+    hoverImage: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=900&q=85",
     gallery: [
-      "/images/originals/men/essential-training-tee/main.jpg",
-      "/images/originals/men/essential-training-tee/hover.webp",
+      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=900&q=85",
+      "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=900&q=85",
     ],
     description:
       "A soft, four-way stretch tee with a clean everyday fit and smooth, comfortable seams.",

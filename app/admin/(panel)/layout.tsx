@@ -5,7 +5,7 @@ import AdminNav from "@/components/admin/AdminNav";
 import { ToastProvider } from "@/components/admin/Toaster";
 import { LIVE_SHOPS, shopHref } from "@/lib/shops";
 
-const SHOP_LABEL = { originals: "Originals", decor: "Living & Decor" } as const;
+const SHOP_LABEL = { originals: "site" } as const;
 
 export default async function AdminPanelLayout({ children }: { children: React.ReactNode }) {
   const { email } = await requireAdmin();

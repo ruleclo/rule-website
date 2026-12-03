@@ -15,7 +15,7 @@ import { useToast, type ToastInput } from "@/components/admin/Toaster";
 import Dropdown from "@/components/admin/Dropdown";
 import type { Brand } from "@/types";
 
-const SHOP_LABEL: Record<Brand, string> = { originals: "Originals", decor: "Living & Decor" };
+const SHOP_LABEL: Record<Brand, string> = { originals: "Rule" };
 
 const STATUS_STYLE: Record<ProductStatus, string> = {
   published: "bg-emerald-50 text-emerald-700",
@@ -78,8 +78,6 @@ export default function ProductsTable({
     });
   };
 
-  const shopPath = (p: ProductRow) => (p.brand === "originals" ? "/originals" : "/living-decor");
-
   const counts = {
     active: products.filter((p) => p.status !== "archived").length,
     published: products.filter((p) => p.status === "published").length,
@@ -94,7 +92,7 @@ export default function ProductsTable({
     <div className="mt-8">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap gap-1 rounded-2xl bg-white p-1 shadow-[0_1px_0_rgba(0,0,0,0.04)]">
-          {(["all", "originals", "decor"] as const).map((s) => (
+          {(["all", "originals"] as const).map((s) => (
             <button
               key={s}
               type="button"
@@ -193,7 +191,7 @@ export default function ProductsTable({
                               done: `“${p.name}” is live`,
                               detail: `Published to ${SHOP_LABEL[p.brand]}.`,
                               failed: `Couldn't publish “${p.name}”`,
-                              action: { label: "View on site", href: `${shopPath(p)}/product/${p.slug}`, external: true },
+                              action: { label: "View on site", href: `/product/${p.slug}`, external: true },
                             })
                           }
                           className="text-emerald-700 hover:underline"

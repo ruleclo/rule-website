@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import NotFoundView from "@/components/NotFoundView";
-import { SINGLE_SHOP } from "@/lib/shops";
 
 export const metadata: Metadata = {
   title: "Page Not Found",
@@ -24,14 +23,6 @@ export default function NotFound() {
         tone="dark"
         className="flex-1"
         primary={{ href: "/", label: "Back to home" }}
-        secondary={
-          SINGLE_SHOP
-            ? []
-            : [
-                { href: "/living-decor", label: "Living & Decor" },
-                { href: "/originals", label: "Rule" },
-              ]
-        }
       />
 
       <footer className="relative z-10 flex items-center justify-center border-t border-white/5 px-6 py-5">

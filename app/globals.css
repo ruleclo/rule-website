@@ -11,11 +11,6 @@
   --color-ink-muted: #666666;
   --color-surface: #ffffff;
 
-  /* Living & Decor — champagne gold */
-  --color-gold: #9a9a9a;
-  --color-gold-dark: #7a7a7a;
-  --color-gold-light: #c4c4c4;
-
   /* Dark surfaces — premium gallery / category pages */
   --color-dark: #0b0b0b;
   --color-dark-surface: #1c1c1c;
@@ -24,8 +19,8 @@
 
   --font-display: var(--font-plus-jakarta);
   --font-body: var(--font-inter);
-  /* Each shop's layout loads its serif and sets --font-serif (see .theme-decor /
-     .theme-originals below); Georgia covers pages outside the shops. */
+  /* Each shop's layout loads its serif and sets --font-serif (see .theme-originals
+     below); Georgia covers pages outside the shops. */
   --font-serif: Georgia;
 
   --radius-card: 1.25rem;
@@ -36,8 +31,6 @@
 
   /* Landing page — "two worlds" portals */
   --color-noir: #080808;
-  --color-world-decor: var(--color-gold);
-  --color-world-decor-soft: rgba(154,154,154,0.15);
   --color-world-originals: #3d3d3d;
   --color-world-originals-soft: rgba(61,61,61,0.18);
 }
@@ -88,53 +81,12 @@ body {
 }
 
 /* ── Brand themes (set on a wrapper element) ── */
-.theme-decor {
-  /* Reference design language: warm champagne-gold primary, teal accent,
-     sage neutrals on a warm off-white ground (mirrors Rule-web-main). */
-  --brand: #d4d4d4;          /* champagne gold */
-  --brand-dark: #b0b0b0;
-  --brand-light: #e4e4e4;
-  --brand-soft: rgba(212, 212, 212, 0.15);
-  --brand-contrast: #222222;
-  --page-bg: #fafafa;        /* warm off-white */
-
-  /* Secondary teal accent for eyebrows, links & sparing pops */
-  --decor-accent: #3d3d3d;
-  --decor-accent-soft: rgba(61, 61, 61, 0.10);
-  --decor-secondary: #efefef; /* sage-tinted card / alt sections */
-  --decor-border: #dddddd;
-
-  /* Calmer, cooler ink to match the reference's foreground/muted tones */
-  --color-ink: #1f1f1f;
-  --color-ink-muted: #666666;
-  --color-surface: #ffffff;
-}
-
 /* Shop fonts come from each shop's layout (app/<shop>/fonts.ts). The variables
    are set on the same element, so these resolve there and inherit down. */
-.theme-decor { --font-serif: var(--font-playfair); }
 .theme-originals { --font-serif: var(--font-instrument-serif); }
 
-/* Reference serif display headings for Living & Decor only */
-.theme-decor h1,
-.theme-decor h2,
-.theme-decor h3,
-.theme-decor h4,
-.theme-decor h5,
-.theme-decor h6 {
-  font-family: var(--font-serif), var(--font-display), Georgia, serif;
-  letter-spacing: 0;
-}
-
-/* Smooth, editorial interaction feel (mirrors reference base layer) */
-.theme-decor a,
-.theme-decor button {
-  transition: color 0.3s ease, background-color 0.3s ease,
-    border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
-}
-
 .theme-originals {
-  /* Warm neutrals and olive accents for an everyday clothing collection. */
+  /* Black, grey and white for Rule. */
   --brand: #3d3d3d;
   --brand-dark: #1f1f1f;
   --brand-light: #6b6b6b;

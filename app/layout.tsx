@@ -5,7 +5,7 @@ import CustomCursor from "@/components/CustomCursor";
 import SiteTracking from "@/components/SiteTracking";
 
 // Fonts every page uses. Each shop loads its own extra fonts in its layout
-// (app/originals/fonts.ts, app/living-decor/fonts.ts), so pages only download
+// (app/originals/fonts.ts), so pages only download
 // and preload what they show.
 const inter = Inter({
   subsets: ["latin"],
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | RULE",
   },
   description:
-    "RULE is a Nepali brand: everyday clothing from Rule, and thoughtful living & decor, delivered across Nepal.",
+    "RULE is a Nepali brand: everyday clothing, delivered across Nepal.",
   applicationName: "RULE",
   keywords: ["Rule", "RULE", "Rule", "Rule Nepal", "clothing brand Nepal", "hoodies Nepal", "everyday clothing"],
   // The favicon set (app/favicon.ico, icon.png, apple-icon.png) is picked up from the app folder.

@@ -12,7 +12,6 @@ export default async function AdminHomeHeroPage() {
 
   const saved: SavedHeroes = {
     originals: { image: null, focus: CENTER_FOCUS },
-    decor: { image: null, focus: CENTER_FOCUS },
   };
   for (const row of (data ?? []) as HomeSettingsRow[]) {
     if (!(row.brand in saved)) continue;

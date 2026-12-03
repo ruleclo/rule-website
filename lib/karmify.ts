@@ -66,7 +66,7 @@ type ProductForKarmify = {
   sizes: string[];
   colors: string[];
   /** Which shop the product belongs to, so Rulify files it under the right one. */
-  shop: "originals" | "decor";
+  shop: "originals";
 };
 
 /**

@@ -14,8 +14,7 @@ import { useToast } from "@/components/admin/Toaster";
 import type { Brand } from "@/types";
 
 const SHOPS: { value: Brand; label: string; section: string; path: string; perRow: number }[] = [
-  { value: "originals", label: "Originals", section: "New Arrivals", path: "/originals", perRow: 3 },
-  { value: "decor", label: "Living & Decor", section: "Featured this season", path: "/living-decor", perRow: 4 },
+  { value: "originals", label: "Rule", section: "New Arrivals", path: "/", perRow: 3 },
 ];
 
 const isNew = (p: ProductRow) => p.badge === NEW_BADGE;
@@ -27,7 +26,6 @@ function picksFrom(products: ProductRow[]): Record<Brand, string[]> {
     .sort((a, b) => a.home_rank! - b.home_rank!);
   return {
     originals: ranked.filter((p) => p.brand === "originals").map((p) => p.id),
-    decor: ranked.filter((p) => p.brand === "decor").map((p) => p.id),
   };
 }
 

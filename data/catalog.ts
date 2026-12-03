@@ -1,5 +1,4 @@
 import type { Brand, Category, Product } from "@/types";
-import { decorProducts, decorCategories } from "./decor";
 import { originalsProducts, originalsCategories } from "./originals";
 
 /** Plain, serialisable catalogue data (safe to pass from server to client). */
@@ -11,7 +10,6 @@ export type CatalogData = Record<Brand, { products: Product[]; categories: Categ
  * `supabase/catalog_seed.sql`.
  */
 export const staticCatalogData: CatalogData = {
-  decor: { products: decorProducts, categories: decorCategories },
   originals: { products: originalsProducts, categories: originalsCategories },
 };
 

@@ -2,8 +2,7 @@ import type { Brand } from "@/types";
 
 /** Built-in hero photos, used until a different one is chosen in the admin (Home hero). */
 export const DEFAULT_HERO_IMAGES: Record<Brand, string> = {
-  originals: "/Karmalu-images/mainimage.png",
-  decor: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1600&q=85",
+  originals: "https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=1920&q=85",
 };
 
 /**

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useTransition, type CSSProperties } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { saveHomeHero } from "@/app/admin/actions";
 import { CENTER_FOCUS, DEFAULT_HERO_IMAGES, type HeroFocus } from "@/lib/home-hero";
@@ -16,12 +16,7 @@ export type SavedHeroes = Record<Brand, SavedHero>;
 
 /* ── Previews sized like the live site ─────────────────────────────────
  * Overlay sizes are in cqw (% of the preview's width), measured from the
- * real layouts: Originals hero = full screen (1440px computer, 390px phone);
- * Living & Decor hero = the 644×620 right column (342×420 on a phone). */
-
-function Bar({ w, h, className = "bg-white/30", style }: { w: number; h: number; className?: string; style?: CSSProperties }) {
-  return <span className={`block shrink-0 rounded-full ${className}`} style={{ width: `${w}cqw`, height: `${h}cqw`, ...style }} />;
-}
+ * real layouts: the hero is full screen (1440px computer, 390px phone). */
 
 /** A stand-in placed where the real element sits; all numbers in cqw (% of the preview's width). */
 type Mark = { left?: number; right?: number; top?: number; bottom?: number; w: number; h: number; className?: string };
@@ -81,29 +76,6 @@ function OriginalsOverlay({ phone = false }: { phone?: boolean }) {
   );
 }
 
-function DecorOverlay({ phone = false }: { phone?: boolean }) {
-  const s = phone
-    ? { inset: 7, width: 86, pad: 5.8, gap: 2.4, eyebrow: 3.5, title: 7, text: 3.5, titleW: [70, 50], textW: [74, 70, 40] }
-    : { inset: 5, width: 59.6, pad: 3.1, gap: 1.3, eyebrow: 1.9, title: 4.4, text: 1.9, titleW: [48, 34], textW: [52, 50, 28] };
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-0">
-      <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/55 via-[#111111]/10 to-transparent" />
-      <div
-        className="absolute flex flex-col rounded-lg bg-white/90 shadow-xl"
-        style={{ left: `${s.inset}cqw`, bottom: `${s.inset}cqw`, width: `${s.width}cqw`, padding: `${s.pad}cqw`, gap: `${s.gap}cqw` }}
-      >
-        <Bar w={s.titleW[1] / 2} h={s.eyebrow} className="bg-[#3d3d3d]/45" />
-        {s.titleW.map((w, i) => (
-          <Bar key={`t${i}`} w={w} h={s.title} className="bg-black/25" style={i === 0 ? { marginTop: `${s.gap}cqw` } : undefined} />
-        ))}
-        {s.textW.map((w, i) => (
-          <Bar key={`p${i}`} w={w} h={s.text} className="bg-black/10" style={i === 0 ? { marginTop: `${s.gap}cqw` } : undefined} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
 const SHOPS: { value: Brand; label: string; path: string; tip: string; frames: HeroFrame[] }[] = [
   {
     value: "originals",
@@ -119,22 +91,6 @@ const SHOPS: { value: Brand; label: string; path: string; tip: string; frames: H
         overlay: <OriginalsOverlay />,
       },
       { label: "Phone", ratio: 390 / 700, className: "w-36 shrink-0 sm:w-44", sizes: "180px", overlay: <OriginalsOverlay phone /> },
-    ],
-  },
-  {
-    value: "decor",
-    label: "Living & Decor",
-    path: "/living-decor",
-    tip: "A landscape or square photo works best. The card in the bottom-left covers part of it.",
-    frames: [
-      {
-        label: "Computer",
-        ratio: 644 / 620,
-        className: "min-w-0 max-w-md flex-1 basis-56",
-        sizes: "(max-width: 1024px) 90vw, 450px",
-        overlay: <DecorOverlay />,
-      },
-      { label: "Phone", ratio: 342 / 420, className: "w-40 shrink-0 sm:w-52", sizes: "210px", overlay: <DecorOverlay phone /> },
     ],
   },
 ];

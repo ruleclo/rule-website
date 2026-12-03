@@ -18,7 +18,7 @@ import {
 /** Cache tag cleared by the admin whenever products or categories change. */
 export const CATALOG_TAG = "catalog";
 
-const BRANDS: Brand[] = ["decor", "originals"];
+const BRANDS: Brand[] = ["originals"];
 
 export type ProductRow = {
   id: string;
@@ -198,7 +198,7 @@ export const getCatalog = cache(async () => createCatalog(await getCatalogDataWi
 const builtInHero = (brand: Brand): HomeHero => ({ image: DEFAULT_HERO_IMAGES[brand], focus: CENTER_FOCUS });
 
 async function fetchHomeHeroes(): Promise<Record<Brand, HomeHero>> {
-  const heroes = { originals: builtInHero("originals"), decor: builtInHero("decor") };
+  const heroes = { originals: builtInHero("originals") };
   const supabase = publicClient();
   // Thrown, not returned, so a failed read isn't cached (see fetchCatalogData).
   if (!supabase) throw new Error("Supabase settings are not set");

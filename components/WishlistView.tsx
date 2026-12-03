@@ -2,7 +2,6 @@
 
 import { useBrand } from "@/store/BrandProvider";
 import OriginalsShopCard from "@/components/OriginalsShopCard";
-import DecorShopCard from "@/components/DecorShopCard";
 import Button from "@/components/Button";
 import { Heart } from "@/components/icons";
 import { useWishlistProducts } from "@/components/WishlistSuggestions";
@@ -47,13 +46,9 @@ export default function WishlistView() {
         </div>
       ) : (
         <div className="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
-          {products.map((p) =>
-            brand === "originals" ? (
-              <OriginalsShopCard key={p.id} product={p} imageSizes="(min-width: 1024px) 25vw, 50vw" />
-            ) : (
-              <DecorShopCard key={p.id} product={p} />
-            ),
-          )}
+          {products.map((p) => (
+            <OriginalsShopCard key={p.id} product={p} imageSizes="(min-width: 1024px) 25vw, 50vw" />
+          ))}
         </div>
       )}
     </div>

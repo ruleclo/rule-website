@@ -25,8 +25,7 @@ import type { Brand /* , TryOnKind */ } from "@/types";
 // const VirtualTryOn = dynamic(() => import("@/components/VirtualTryOn"), { ssr: false });
 
 const SHOPS: { value: Brand; label: string; path: string }[] = [
-  { value: "originals", label: "Originals", path: "/originals" },
-  { value: "decor", label: "Living & Decor", path: "/living-decor" },
+  { value: "originals", label: "Rule", path: "/" },
 ];
 
 /** Discount % as shown in the form field ("" when there is no discount). */
@@ -376,11 +375,7 @@ export default function ProductForm({
 
           <Section
             title="Sizes"
-            hint={
-              p.brand === "decor"
-                ? "Leave empty for one-size items."
-                : "Leave empty for one-size products. Each size you select gets a row in the size chart below."
-            }
+            hint="Leave empty for one-size products. Each size you select gets a row in the size chart below."
           >
             <div className="flex flex-wrap gap-2">
               {[...new Set([...COMMON_SIZES, ...p.sizes])].map((s) => {
@@ -419,8 +414,7 @@ export default function ProductForm({
             </div>
           </Section>
 
-          {/* Living & Decor has no size guide, so no size chart to fill in. */}
-          {p.brand !== "decor" && (
+          {p.brand === "originals" && (
             <Section title="Size chart" hint="Shown in the size guide on the product page. Fill it in inches or cm — shoppers can view either.">
               <SizeChartEditor
                 chart={p.sizeChart}

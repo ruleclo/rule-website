@@ -12,14 +12,12 @@ import { useToast } from "@/components/admin/Toaster";
 import type { Brand } from "@/types";
 
 const SHOPS: { value: Brand; label: string; path: string }[] = [
-  { value: "originals", label: "Originals", path: "/originals" },
-  { value: "decor", label: "Living & Decor", path: "/living-decor" },
+  { value: "originals", label: "Rule", path: "/" },
 ];
 
 function orderFrom(products: ProductRow[]): Record<Brand, string[]> {
   return {
     originals: products.filter((p) => p.brand === "originals").map((p) => p.id),
-    decor: products.filter((p) => p.brand === "decor").map((p) => p.id),
   };
 }
 

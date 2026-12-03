@@ -20,21 +20,6 @@ const shared: FaqItem[] = [
   },
 ];
 
-const decor: FaqItem[] = [
-  {
-    q: "Are your pieces handmade?",
-    a: "Many are. We work with small makers and artisans, so items like our stoneware vases and wool rugs carry the subtle, beautiful marks of the maker's hand.",
-  },
-  {
-    q: "How do I care for natural materials?",
-    a: "Each product page lists specific care notes. As a rule, spot-clean rugs and cushions, dust lamps with a dry cloth, and keep stoneware out of the dishwasher.",
-  },
-  {
-    q: "Do you offer interior styling advice?",
-    a: "Absolutely. Drop us a note via the contact page with a photo of your space and we'll suggest pieces that work together.",
-  },
-];
-
 const originals: FaqItem[] = [
   {
     q: "How do I choose the right size?",
@@ -50,6 +35,7 @@ const originals: FaqItem[] = [
   },
 ];
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function getFaqs(brand: Brand): FaqItem[] {
-  return brand === "decor" ? [...decor, ...shared] : [...originals, ...shared];
+  return [...originals, ...shared];
 }

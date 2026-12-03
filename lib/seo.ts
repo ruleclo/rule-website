@@ -11,10 +11,9 @@ import { DELIVERY_TIME } from "@/lib/shipping";
 // a preview image for WhatsApp/Facebook/Instagram links, and a full description.
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://karmaluoriginals.com";
-export const SHOP_NAME: Record<Brand, string> = { originals: "RULE", decor: "RULE Living & Decor" };
+export const SHOP_NAME: Record<Brand, string> = { originals: "RULE" };
 export const SHOP_HOME_TITLE: Record<Brand, string> = {
   originals: "RULE — Everyday Clothing Brand in Nepal",
-  decor: "RULE Living & Decor — Home Decor in Nepal",
 };
 const DESCRIPTION_LIMIT = 160;
 
@@ -185,7 +184,6 @@ export function productJsonLd(product: Product, photos: string[]) {
  */
 const ALSO_KNOWN_AS: Record<Brand, string[]> = {
   originals: ["Rule", "RULE", "Rule Clothing", "Rule Nepal"],
-  decor: ["Rule", "RULE", "Rule Living & Decor", "Rule Decor"],
 };
 
 /** The shop's own profiles elsewhere: they tie the brand name to this site (and to a knowledge panel). */
@@ -195,12 +193,10 @@ const SOCIAL_PROFILES: Record<Brand, string[]> = {
     "https://www.tiktok.com/@karmalu.originals",
     "https://www.facebook.com/profile.php?id=61594093221355",
   ],
-  decor: [],
 };
 
 const SHOP_ABOUT: Record<Brand, string> = {
   originals: "RULE is a Nepali clothing brand making everyday wear for men and women: hoodies, sweatshirts, jackets, denim, tees and trousers, delivered across Nepal.",
-  decor: "RULE Living & Decor brings thoughtful home decor to homes across Nepal.",
 };
 
 /**

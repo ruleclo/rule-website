@@ -17,8 +17,7 @@ import type { Brand } from "@/types";
 export type CategoryUsage = Record<string, { live: number; total: number }>;
 
 const SHOPS: { value: Brand; label: string; path: string }[] = [
-  { value: "originals", label: "Originals", path: "/originals" },
-  { value: "decor", label: "Living & Decor", path: "/living-decor" },
+  { value: "originals", label: "Rule", path: "/" },
 ];
 
 type Draft = { slug: string; name: string; tagline: string; image: string; focus: HeroFocus; isNew: boolean };
@@ -398,6 +397,5 @@ function orderFrom(categories: CategoryRow[]): Record<Brand, string[]> {
   const sorted = [...categories].sort((a, b) => a.position - b.position);
   return {
     originals: sorted.filter((c) => c.brand === "originals").map((c) => c.slug),
-    decor: sorted.filter((c) => c.brand === "decor").map((c) => c.slug),
   };
 }

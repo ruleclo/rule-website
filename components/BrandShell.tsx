@@ -66,9 +66,7 @@ function clientCatalog(data: CatalogData, brand: Brand): CatalogData {
     description: "",
     details: [],
   });
-  const other: Brand = brand === "originals" ? "decor" : "originals";
   return {
     [brand]: { categories: data[brand].categories, products: data[brand].products.map(card) },
-    [other]: { categories: data[other].categories, products: [] },
   } as CatalogData;
 }

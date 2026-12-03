@@ -16,7 +16,7 @@ import { categoryFocusNeedsUpdate, homeSettingsNeedsUpdate, toFocus, type HeroFo
 import type { Brand } from "@/types";
 import { syncProductToKarmify } from "@/lib/karmify";
 
-const BRANDS: Brand[] = ["decor", "originals"];
+const BRANDS: Brand[] = ["originals"];
 const STATUSES: ProductStatus[] = ["draft", "published", "archived"];
 
 /** Storefront pages read a cached catalogue — refresh it after every change. */
@@ -78,7 +78,7 @@ const HEX = /^#[0-9a-f]{6}$/i;
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function validMediaUrl(url: string) {
-  return url.startsWith("/images/") || url.startsWith("/Karmalu-images/") || url.startsWith("https://");
+  return url.startsWith("/images/") || url.startsWith("https://");
 }
 
 function validateSizeChart(chart: SizeChart): string | null {
@@ -118,8 +118,7 @@ function validateProduct(input: AdminProductInput): string | null {
     return "The original price must be higher than the sale price.";
   if (!STATUSES.includes(input.status)) return "Choose a status.";
   if (input.colors.some((c) => !HEX.test(c.hex) || !c.label.trim())) return "Every colour needs a name and a colour.";
-  // Living & Decor has no size chart (the form hides it), so it's never checked.
-  const chartProblem = input.brand === "decor" ? null : validateSizeChart(input.sizeChart);
+  const chartProblem = validateSizeChart(input.sizeChart);
   if (chartProblem) return chartProblem;
   if (input.media.some((m) => !validMediaUrl(m.url) || (m.type !== "image" && m.type !== "video")))
     return "One of the photos has an invalid address.";
@@ -143,7 +142,7 @@ function toRow(input: AdminProductInput) {
     details: input.details.map((d) => d.trim()).filter(Boolean),
     badge: input.badge || null,
     sizes: input.sizes,
-    size_chart: input.brand === "decor" ? null : cleanSizeChart(input.sizeChart, input.sizes),
+    size_chart: cleanSizeChart(input.sizeChart, input.sizes),
     colors: input.colors.map((c) => ({ hex: c.hex.toUpperCase(), label: c.label.trim() })),
     media: input.media.map(({ url, type, publicId }) => ({ url, type, ...(publicId ? { publicId } : {}) })),
     hover_url: input.hoverUrl,
@@ -633,8 +632,7 @@ export async function deleteMedia(id: string): Promise<ActionResult> {
   // Errors here just mean home_settings.sql hasn't been run, so no hero can use it.
   const { data: heroes } = await supabase.from("home_settings").select("brand").eq("hero_image", asset.url);
   if (heroes && heroes.length > 0) {
-    const shops = heroes.map((h) => (h.brand === "originals" ? "Originals" : "Living & Decor")).join(" and ");
-    return fail(`This is the ${shops} home page hero photo. Choose a different one in Home hero first.`);
+    return fail(`This is the home page hero photo. Choose a different one in Home hero first.`);
   }
 
   try {

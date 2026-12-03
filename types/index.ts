@@ -1,6 +1,6 @@
 import type { StoredSizeChart } from "@/lib/size-chart";
 
-export type Brand = "decor" | "originals";
+export type Brand = "originals";
 
 /** Stock from Rulify: the total, and per size/colour for clothing. */
 export interface ProductStock {

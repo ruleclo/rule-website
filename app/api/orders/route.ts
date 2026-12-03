@@ -57,7 +57,7 @@ export async function POST(req: Request) {
   }
 
   const brand = body.brand;
-  if (brand !== "originals" && brand !== "decor") {
+  if (brand !== "originals") {
     return NextResponse.json(
       { error: "Invalid brand." },
       { status: 422 },

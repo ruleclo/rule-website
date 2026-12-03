@@ -4,24 +4,17 @@ import { SHOP_BASE } from "@/lib/shops";
 import { createContext, useContext, useEffect, useState } from "react";
 import type { Brand } from "@/types";
 import type { CartState } from "./createCartStore";
-import { useDecorCart, useOriginalsCart, useDecorWishlist, useOriginalsWishlist } from "./carts";
+import { useOriginalsCart, useOriginalsWishlist } from "./carts";
 
 interface BrandConfig {
   brand: Brand;
   label: string;
   basePath: string;
-  useCart: typeof useDecorCart;
-  useWishlist: typeof useDecorWishlist;
+  useCart: typeof useOriginalsCart;
+  useWishlist: typeof useOriginalsWishlist;
 }
 
 const configs: Record<Brand, BrandConfig> = {
-  decor: {
-    brand: "decor",
-    label: "Living & Decor",
-    basePath: SHOP_BASE.decor,
-    useCart: useDecorCart,
-    useWishlist: useDecorWishlist,
-  },
   originals: {
     brand: "originals",
     label: "Originals",

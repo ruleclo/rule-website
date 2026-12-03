@@ -12,7 +12,7 @@ export async function POST(req: Request) {
 
   const body = (await req.json().catch(() => null)) as { brand?: unknown; areaId?: unknown; items?: unknown } | null;
   const brand = body?.brand;
-  if (brand !== "originals" && brand !== "decor") {
+  if (brand !== "originals") {
     return NextResponse.json({ error: "Invalid brand." }, { status: 422 });
   }
 

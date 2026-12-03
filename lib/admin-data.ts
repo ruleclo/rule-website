@@ -14,7 +14,7 @@ export async function loadCategoryOptions(supabase: AdminSupabase): Promise<Cate
   const { data } = await supabase.from("catalog_categories").select("*").order("position");
   const rows = (data ?? []) as CategoryRow[];
   if (rows.length) return rows.map(({ brand, slug, name }) => ({ brand, slug, name }));
-  return (["originals", "decor"] as Brand[]).flatMap((brand) =>
+  return (["originals"] as Brand[]).flatMap((brand) =>
     staticCatalogData[brand].categories.map(({ slug, name }) => ({ brand, slug, name })),
   );
 }

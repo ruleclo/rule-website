@@ -1,6 +1,6 @@
 import { Instrument_Serif, Space_Grotesk } from "next/font/google";
 
-// Loaded (and preloaded) on Originals pages only, so Living & Decor and the
+// Loaded (and preloaded) on Originals pages only, so the
 // landing page don't download them. Applied via BrandShell's themeClass.
 
 /** Originals headings (`.theme-originals h1…h6`, `.font-display`). */

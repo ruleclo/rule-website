@@ -59,24 +59,8 @@ function originalsStage(siteWidth: number, hasTagline: boolean) {
   return <Overlay siteWidth={siteWidth} gradient="bg-gradient-to-t from-black/70 via-black/5 to-transparent" marks={marks} />;
 }
 
-/** Living & Decor home: 4:5 category cards. */
-const decorCard = (
-  <Overlay
-    siteWidth={331}
-    gradient="bg-gradient-to-t from-[#111111]/65 via-[#111111]/10 to-transparent"
-    marks={[
-      { left: 20, bottom: 62, w: 70, h: 9, className: SOFT },
-      { left: 20, bottom: 22, w: 150, h: 28, className: TEXT },
-      { right: 20, bottom: 20, w: 40, h: 40, className: "rounded-lg bg-white" },
-    ]}
-  />
-);
-
 // Previews share one height (≈160 px) so the different crops are easy to compare.
 export function categoryFrames(brand: Brand, hasTagline: boolean): HeroFrame[] {
-  if (brand === "decor") {
-    return [{ label: "Home page card", ratio: 4 / 5, className: "w-[176px]", sizes: "176px", overlay: decorCard }];
-  }
   return [
     { label: "Phone", ratio: 3 / 4, className: "w-[120px]", sizes: "120px", overlay: originalsCard },
     { label: "Laptop", ratio: 0.83, className: "w-[133px]", sizes: "133px", overlay: originalsStage(530, hasTagline) },

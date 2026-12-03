@@ -11,7 +11,7 @@ const PHONE_DISPLAY = "+977 9768990584";
 const PHONE_TEL = "+9779768990584";
 const LOCATION = "Teku, Kathmandu";
 /** What Google Maps searches for — the shop's listing name plus area. */
-const MAP_QUERY = "Rule Living & Decor, Teku, Kathmandu";
+const MAP_QUERY = "Rule, Teku, Kathmandu";
 const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_QUERY)}`;
 const MAP_EMBED = `https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&output=embed`;
 const WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP_BUSINESS_NUMBER ?? "").replace(/\D/g, "");

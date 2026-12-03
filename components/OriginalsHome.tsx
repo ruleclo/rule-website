@@ -14,17 +14,21 @@ import { formatNpr, FREE_SHIPPING_THRESHOLD } from "@/lib/currency";
 import { homePicks } from "@/lib/home-picks";
 
 const basePath = SHOP_BASE.originals;
-const instagramUrl = "https://www.instagram.com/karmalu_originals/";
+// Rule's Instagram profile link. Leave empty to hide the Community, Reviews and
+// Instagram sections (they show posts and highlights from that account).
+const instagramUrl: string = "";
+const showInstagram = instagramUrl !== "";
+const instagramHandle = instagramUrl.replace(/\/$/, "").split("/").pop() ?? "";
 // Story highlight shown as a card in the Community section. Instagram can't
 // embed highlights, so the card opens it; change the link or cover photo here.
-const instagramHighlightUrl = "https://www.instagram.com/stories/highlights/18646674742055476/";
-const storyCover = "/Karmalu-images/main%20image2.jpg";
+const instagramHighlightUrl = "";
+const storyCover = "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=900&q=85";
 // Customer reviews highlight, shown as a matching card just below Community.
-const instagramReviewsUrl = "https://www.instagram.com/stories/highlights/18373617910236029/";
+const instagramReviewsUrl = "";
 // Instagram's own profile widget for "A little more Rule.": it always shows
 // the newest 6 posts, so nothing here needs updating when you post. (Instagram
 // doesn't share which posts are pinned, so pinned posts can't be shown automatically.)
-const instagramWidgetUrl = "https://www.instagram.com/karmalu_originals/embed/";
+const instagramWidgetUrl = instagramUrl ? `${instagramUrl.replace(/\/$/, "")}/embed/` : "";
 
 function SectionHeading({
   eyebrow,
@@ -113,7 +117,7 @@ export default async function OriginalsHome() {
   // Reviews card cover: a piece that isn't already on the hero card, preferring
   // its on-body (hover) photo; the built-in hero photo if the shop is empty.
   const reviewsPick = products.find((p) => !newArrivals.slice(0, 3).includes(p)) ?? products[0];
-  const reviewsCover = reviewsPick?.hoverImage ?? reviewsPick?.image ?? "/Karmalu-images/mainimage.png";
+  const reviewsCover = reviewsPick?.hoverImage ?? reviewsPick?.image ?? "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=900&q=85";
 
   // The newest three take turns on the hero's "Just dropped" card.
   const heroFeatures = newArrivals.slice(0, 3).map((p) => ({
@@ -220,6 +224,8 @@ export default async function OriginalsHome() {
         />
       </section>
 
+      {showInstagram && (
+      <>
       {/* Community */}
       <section className="px-5 py-20 sm:px-8 sm:py-24 lg:px-14 lg:py-32">
         <div className="grid items-center gap-10 md:grid-cols-2 lg:gap-20">
@@ -236,7 +242,7 @@ export default async function OriginalsHome() {
                   href={instagramHighlightUrl}
                   cover={storyCover}
                   coverPosition="58% 30%"
-                  handle="karmalu_originals"
+                  handle={instagramHandle}
                   title="Watch our story"
                 />
               </div>
@@ -283,7 +289,7 @@ export default async function OriginalsHome() {
                   rel="noreferrer"
                   className="font-medium text-[var(--aw-ink)] underline decoration-[var(--aw-ink)]/25 underline-offset-4 transition-colors hover:decoration-[var(--aw-ink)]"
                 >
-                  @karmalu_originals
+                  @{instagramHandle}
                 </a>
                 .
               </p>
@@ -305,7 +311,7 @@ export default async function OriginalsHome() {
                   href={instagramReviewsUrl}
                   cover={reviewsCover}
                   coverPosition="50% 25%"
-                  handle="karmalu_originals"
+                  handle={instagramHandle}
                   title="Customer reviews"
                 />
               </div>
@@ -313,6 +319,8 @@ export default async function OriginalsHome() {
           </Reveal>
         </div>
       </section>
+      </>
+      )}
 
       {/* Instagram + newsletter share one dark backdrop with soft drifting glows
           (gold and olive, like the opening intro), so the two read as one block. */}
@@ -330,7 +338,7 @@ export default async function OriginalsHome() {
           className="real-glow animate-light absolute -bottom-24 left-[12%] -z-10 h-96 w-96 [--glow:color-mix(in_srgb,var(--aw-highlight)_35%,transparent)] sm:h-[32rem] sm:w-[32rem]"
         />
 
-      {/* Instagram */}
+      {showInstagram && (
       <section
         aria-labelledby="instagram-heading"
         className="px-5 pb-12 pt-20 sm:px-8 sm:pb-16 sm:pt-24 lg:px-14 lg:pb-20 lg:pt-32"
@@ -372,7 +380,7 @@ export default async function OriginalsHome() {
                 Instagram leaves under the grid. */}
             <div className="h-[calc(147px+66.667cqw)] overflow-hidden rounded-2xl bg-white shadow-[0_30px_80px_-30px_rgba(0,0,0,0.7)] ring-1 ring-white/10 @min-[481px]:h-[calc(158px+66.667cqw)]">
               <LazyEmbed
-                title="Newest posts from @karmalu_originals on Instagram"
+                title={`Newest posts from @${instagramHandle} on Instagram`}
                 src={instagramWidgetUrl}
                 noScroll
                 className="h-[calc(250px+66.667cqw)] w-full"
@@ -381,6 +389,7 @@ export default async function OriginalsHome() {
           </Reveal>
         </div>
       </section>
+      )}
 
       {/* Newsletter */}
       <section className="px-5 pb-24 pt-12 sm:pb-32 sm:pt-16">
