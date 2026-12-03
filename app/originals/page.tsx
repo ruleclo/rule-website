@@ -16,7 +16,7 @@ export default function OriginalsHomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify([websiteJsonLd("originals"), organizationJsonLd("originals")]).replace(/</g, "\\u003c") }}
       />
-      <PuzzleIntro id="originals" sub="ORIGINALS" />
+      <PuzzleIntro id="originals" />
       <OriginalsHome />
     </>
   );
