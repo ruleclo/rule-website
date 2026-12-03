@@ -59,7 +59,9 @@ async function fetchAreaIndex(): Promise<AreaIndex> {
 /** About 2 MB from Upaya, so it's held here and only matches go to the browser. */
 function loadAreaIndex(): Promise<AreaIndex> {
   if (areaIndex && Date.now() - areaIndex.at < AREAS_MS) return Promise.resolve(areaIndex);
+  // One retry: the first download on a fresh server sometimes fails.
   areaLoad ??= fetchAreaIndex()
+    .catch(() => fetchAreaIndex())
     .then((index) => {
       areaIndex = index;
       return index;
