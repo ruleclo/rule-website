@@ -11,13 +11,12 @@ const isDev = process.env.NODE_ENV !== "production";
  */
 const contentSecurityPolicy = [
   "default-src 'self'",
-  // connect.facebook.net: the Meta Pixel (lib/pixel.ts).
-  `script-src 'self' 'unsafe-inline' https://connect.facebook.net${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "media-src 'self' blob: https://res.cloudinary.com",
   "font-src 'self' data:",
-  `connect-src 'self' https://api.cloudinary.com https://www.facebook.com https://connect.facebook.net${isDev ? " ws: wss:" : ""}`,
+  `connect-src 'self' https://api.cloudinary.com${isDev ? " ws: wss:" : ""}`,
   "frame-src https://www.instagram.com https://www.google.com https://maps.google.com",
   "worker-src 'self' blob:",
   "object-src 'none'",

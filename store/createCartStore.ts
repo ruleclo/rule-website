@@ -2,7 +2,6 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { CartItem, Product } from "@/types";
 import { productDiscount } from "@/lib/pricing";
-import { toUsd, track } from "@/lib/pixel";
 
 /** Composite key so the same product in a different size or color is a separate line item. */
 const cartItemKey = (productId: string, size?: string, color?: string) =>
@@ -36,7 +35,6 @@ export function createCartStore(storageKey: string) {
         shippingMethod: null,
 
         add: (product, qty = 1, size, color) => {
-          track("AddToCart", { content_ids: [product.slug], content_name: product.name, content_type: "product", value: toUsd(product.price * qty), currency: "USD" });
           return set((state) => {
             const key = cartItemKey(product.id, size, color);
             const existing = state.items.find((i) => i.id === key);

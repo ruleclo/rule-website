@@ -6,7 +6,6 @@ import { useBrand, useCart } from "@/store/BrandProvider";
 import Button from "@/components/Button";
 import { CheckoutSkeleton } from "@/components/CartSkeletons";
 import { readVisitSource } from "@/lib/attribution";
-import { toUsd, track } from "@/lib/pixel";
 import { Check, ArrowLeft, ArrowRight, Lock, Truck } from "@/components/icons";
 import Link from "next/link";
 import { formatNpr, FREE_SHIPPING_THRESHOLD, qualifiesForFreeShipping } from "@/lib/currency";
@@ -407,19 +406,6 @@ export default function CheckoutView() {
     };
   }, [isUpayaDelivery, area, cartItems]);
 
-  // Meta Pixel: checkout started (once, when the bag has something in it).
-  const checkoutTracked = useRef(false);
-  useEffect(() => {
-    if (!mounted || checkoutTracked.current || cart.items.length === 0) return;
-    checkoutTracked.current = true;
-    track("InitiateCheckout", {
-      content_ids: cart.items.map((i) => i.slug),
-      num_items: cart.items.reduce((n, i) => n + i.qty, 0),
-      value: toUsd(cart.items.reduce((s, i) => s + i.price * i.qty, 0)),
-      currency: "USD",
-    });
-  }, [mounted, cart.items]);
-
   if (!mounted) return <CheckoutSkeleton />;
 
   const fullName = `${firstName.trim()} ${lastName.trim()}`.trim();
@@ -561,13 +547,6 @@ export default function CheckoutView() {
       };
 
       setOrderNumber(order.orderId);
-      track("Purchase", {
-        content_ids: items.map((i) => i.slug),
-        content_type: "product",
-        num_items: items.reduce((n, i) => n + i.qty, 0),
-        value: toUsd(order.subtotal + (savedDelivery?.charge ?? 0)),
-        currency: "USD",
-      }, order.orderId);
       setPlacedItems(
         items.map((item) => {
           const saved = order.items.find(

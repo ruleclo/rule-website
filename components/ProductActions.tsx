@@ -8,7 +8,6 @@ import { useCart, useCartDrawer, useWishlist } from "@/store/BrandProvider";
 import { Heart, Check, Cart, Close } from "@/components/icons";
 import Link from "next/link";
 import { formatNpr } from "@/lib/currency";
-import { toUsd, track } from "@/lib/pixel";
 import { isLowStock, stockLeft } from "@/lib/stock";
 import { convertMeasurement, hasMeasurements, normalizeSizeChart, type SizeChart } from "@/lib/size-chart";
 
@@ -146,11 +145,6 @@ export default function ProductActions({ product }: { product: Product }) {
   const [showSizeGuide, setShowSizeGuide] = useState(false);
   // Shown when the bag already holds every piece left of the current choice.
   const [bagNote, setBagNote] = useState<string | null>(null);
-
-  // Meta Pixel: someone looked at this product.
-  useEffect(() => {
-    track("ViewContent", { content_ids: [product.slug], content_name: product.name, content_type: "product", value: toUsd(product.price), currency: "USD" });
-  }, [product.slug, product.name, product.price]);
 
   useEffect(() => {
     document.body.classList.add("has-mobile-buy-bar");
