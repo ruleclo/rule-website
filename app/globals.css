@@ -86,23 +86,42 @@ body {
 .theme-originals { --font-serif: var(--font-space-grotesk); }
 
 .theme-originals {
-  /* Black, grey and white for Rule. */
-  --brand: #3d3d3d;
-  --brand-dark: #1f1f1f;
-  --brand-light: #6b6b6b;
-  --brand-soft: rgba(61, 61, 61, 0.10);
+  /* Rule is dark: black and grey surfaces, white text. The "ink" variables are
+     the text colour, so they're white here; see the fixes block at the end. */
+  --brand: #333333;          /* Grey — buttons and accents (white text on it) */
+  --brand-dark: #474747;     /* Lighter grey — button hover */
+  --brand-light: #8a8a8a;
+  --brand-soft: rgba(255, 255, 255, 0.08);
   --brand-contrast: #ffffff;
-  --page-bg: #ffffff;
+  --page-bg: #0a0a0a;
 
-  --aw-bg: #ffffff;        /* White — main background            */
-  --aw-secondary: #f4f4f4; /* Soft off-white — cards, alt sections */
-  --aw-accent: #111111;    /* Near-black — dark surfaces          */
-  --aw-highlight: #3d3d3d; /* Olive — primary CTAs & accents */
-  --aw-accent-warm: #333333; /* Charcoal — secondary accent       */
-  --aw-cherry: #3d3d3d;    /* Olive — sparing accent               */
-  --aw-maroon: #1f1f1f;    /* Deep olive — hover state             */
-  --aw-ink: #111111;       /* Near-black — body text              */
-  --aw-ink-muted: rgba(17,17,17,0.62);
+  --color-ink: #ffffff;
+  --color-ink-muted: rgba(255, 255, 255, 0.62);
+  --color-surface: #141414;
+  --color-beige: #1a1a1a;
+  --color-cream: #111111;
+  --shadow-card: 0 4px 24px 0 rgba(0, 0, 0, 0.5);
+  --shadow-card-hover: 0 12px 40px 0 rgba(0, 0, 0, 0.7);
+
+  --aw-bg: #0a0a0a;        /* Black — main background        */
+  --aw-secondary: #161616; /* Dark grey — cards, alt sections */
+  --aw-accent: #1a1a1a;    /* Grey — raised surfaces          */
+  --aw-highlight: #333333; /* Grey — primary buttons          */
+  --aw-accent-warm: #2a2a2a;
+  --aw-cherry: #333333;
+  --aw-maroon: #474747;    /* Grey — hover state              */
+  --aw-ink: #ffffff;       /* White — text                    */
+  --aw-ink-muted: rgba(255, 255, 255, 0.62);
+
+  background-color: var(--page-bg);
+  color: #ffffff;
+  color-scheme: dark;
+}
+
+/* Behind the shop (overscroll, short pages), black too. Not the admin. */
+body:has(.theme-originals) {
+  background-color: #0a0a0a;
+  color: #ffffff;
 }
 
 /* Clean geometric display headings for Originals only */
@@ -878,4 +897,46 @@ html.shop-cursor :is(button:disabled, [aria-disabled="true"]) {
 }
 @media (max-width: 640px) {
   .theme-originals .font-hero em { -webkit-text-stroke-width: 1.5px; }
+}
+
+/* ── Rule dark theme: fixes for classes written for the old light look ──
+   Shop only (.theme-originals). Unlayered, so these win over Tailwind's utilities. */
+/* White panels (cards, drawers, menus, inputs) become dark grey. */
+.theme-originals :is(.bg-white, .bg-\[\#f7f7f7\]) {
+  background-color: #141414;
+}
+/* Solid "ink" fills were black pills and buttons with white text: now grey. */
+.theme-originals :is(.bg-\[var\(--color-ink\)\], .bg-\[var\(--aw-ink\)\]) {
+  background-color: #2a2a2a;
+}
+/* Accent text that used the grey button colour: white, like all text. */
+.theme-originals :is(
+  .text-\[var\(--brand\)\], .text-\[var\(--brand-dark\)\], .text-\[var\(--aw-highlight\)\],
+  .text-\[var\(--color-cherry\)\], .text-\[var\(--aw-maroon\)\], .text-\[var\(--aw-bg\)\], .text-\[var\(--color-noir\)\]
+):not(.bg-\[var\(--brand-contrast\)\]) {
+  color: #ffffff;
+}
+/* A white button (e.g. the newsletter one) keeps black text. */
+.theme-originals .bg-\[var\(--brand-contrast\)\].text-\[var\(--brand\)\] {
+  color: #0a0a0a;
+}
+/* Form fields: white text, grey placeholders, dark dropdown lists. */
+.theme-originals :is(input, textarea, select) {
+  color: #ffffff;
+}
+.theme-originals :is(input, textarea)::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+.theme-originals option {
+  background-color: #141414;
+  color: #ffffff;
+}
+/* Frosted white chips over photos (badges, heart and arrow buttons) become frosted black. */
+.theme-originals :is(
+  .bg-white\/50, .bg-white\/55, .bg-white\/60, .bg-white\/70, .bg-white\/80, .bg-white\/85, .bg-white\/90, .bg-white\/95
+) {
+  background-color: rgba(18, 18, 18, 0.78);
+}
+.theme-originals :is(.hover\:bg-white:hover, .hover\:bg-white\/85:hover, .group:hover .group-hover\:bg-white) {
+  background-color: #2a2a2a;
 }

@@ -79,12 +79,12 @@ export default function BrandFooter() {
           <div className="flex flex-col gap-1">
             {brand === "originals" ? (
               <Image
-                src="/logos/rule-logo.svg"
+                src="/logos/rule-wordmark.svg"
                 alt="Rule"
-                width={1517}
-                height={380}
-                sizes="160px"
-                className="h-auto w-40"
+                width={661}
+                height={105}
+                sizes="144px"
+                className="h-auto w-32 brightness-0 invert"
               />
             ) : (
               <>

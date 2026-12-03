@@ -98,15 +98,13 @@ export default function BrandNavbar() {
         <Link href={basePath || "/"} className="group flex items-center gap-2.5 shrink-0">
           {brand === "originals" ? (
             <Image
-              src="/logos/rule-logo.svg"
+              src="/logos/rule-wordmark.svg"
               alt="Rule"
-              width={1517}
-              height={380}
-              sizes="160px"
+              width={661}
+              height={105}
+              sizes="144px"
               priority
-              className={`h-auto w-36 transition-[transform,filter] duration-300 group-hover:scale-[1.03] sm:w-40 ${
-                overHero ? "brightness-0 invert" : ""
-              }`}
+              className="h-auto w-28 brightness-0 invert transition-transform duration-300 group-hover:scale-[1.03] sm:w-32"
             />
           ) : (
             <>

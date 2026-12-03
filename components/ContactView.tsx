@@ -355,7 +355,7 @@ export default function ContactView() {
                 src={MAP_EMBED}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="absolute inset-0 h-full w-full grayscale transition-[filter] duration-700 group-hover:grayscale-0"
+                className="absolute inset-0 h-full w-full [filter:grayscale(1)_invert(0.92)_contrast(0.9)]"
               />
               <a
                 href={MAPS_URL}
