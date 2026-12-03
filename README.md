@@ -17,4 +17,4 @@ Without Supabase values the site still runs on the built-in sample products and 
 "Falling back to built-in product data". That message goes away once
 `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` are set.
 
-Full setup (database, admin user, Rulify connection, deploy): see `SETUP-ENV.md` in the RULE folder.
+Full setup (database, admin user, Rulify connection, deploy): see `RULE-SETUP-GUIDE.md` in the RULE folder.

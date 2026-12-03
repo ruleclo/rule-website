@@ -83,7 +83,7 @@ body {
 /* ── Brand themes (set on a wrapper element) ── */
 /* Shop fonts come from each shop's layout (app/<shop>/fonts.ts). The variables
    are set on the same element, so these resolve there and inherit down. */
-.theme-originals { --font-serif: var(--font-instrument-serif); }
+.theme-originals { --font-serif: var(--font-space-grotesk); }
 
 .theme-originals {
   /* Black, grey and white for Rule. */
@@ -118,12 +118,6 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display), system-ui, sans-serif;
-}
-
-/* Originals home hero headline (beats the .theme-originals heading rule above). */
-.theme-originals .font-hero,
-.font-hero {
-  font-family: var(--font-instrument-serif), Georgia, serif;
 }
 
 ::selection {
@@ -841,4 +835,47 @@ html.shop-cursor :is(input:not([type="checkbox"]):not([type="radio"]):not([type=
 }
 html.shop-cursor :is(button:disabled, [aria-disabled="true"]) {
   cursor: not-allowed;
+}
+
+/* ── Rule identity ────────────────────────────────────────────────────────
+   Taken from the logo: hard edges and heavy geometric letters. Shop pages
+   only (.theme-originals), so the admin keeps its own look. Unlayered, so it
+   wins over the Tailwind rounded-* and font utilities. */
+.theme-originals {
+  --radius-card: 0;
+  --radius-btn: 0;
+}
+/* Square corners on cards, images, inputs and panels. Dots, swatches and
+   avatars (rounded-full) stay round. */
+.theme-originals [class*="rounded"]:not(.rounded-full) {
+  border-radius: 0;
+}
+/* Pill buttons and links (they have side padding) become blocks too. */
+.theme-originals :is(a, button).rounded-full[class*="px-"] {
+  border-radius: 0;
+}
+/* Hero and story headlines: heavy uppercase grotesk instead of a serif. */
+.theme-originals .font-hero,
+.font-hero {
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+}
+/* The emphasised hero word is outlined, like a cut-out of the letters. */
+.theme-originals .font-hero em {
+  font-style: normal;
+  color: transparent;
+  /* The hero text sits on a photo, so the outline is always white. */
+  -webkit-text-stroke: 2px #fff;
+}
+/* Italic serif accents elsewhere: same grotesk, bold, no italics. */
+.theme-originals .font-serif {
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  font-style: normal;
+  font-weight: 700;
+}
+@media (max-width: 640px) {
+  .theme-originals .font-hero em { -webkit-text-stroke-width: 1.5px; }
 }

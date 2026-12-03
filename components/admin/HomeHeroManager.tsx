@@ -25,7 +25,7 @@ const HEADLINE = "rounded-full bg-white/30";
 const BODY_TEXT = "rounded-full bg-white/25";
 const CARD = "border border-white/20 bg-white/15";
 
-/* Measured from OriginalsHero + JustDroppedCard (2026-11, "Wear your own story."
+/* Measured from OriginalsHero + JustDroppedCard (2026-11, "Rule your everyday."
    in Instrument Serif). Computers: text bottom-left, "Just dropped" card
    bottom-right. Phones: text top-left (under the menu), card at the bottom. */
 const ORIGINALS_MARKS: Record<"computer" | "phone", Mark[]> = {

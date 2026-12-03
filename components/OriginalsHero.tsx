@@ -12,8 +12,8 @@ export type { HeroFeature };
 
 /** Headline, line by line; `em` words are set in italic. */
 const headline: { word: string; em?: boolean }[][] = [
-  [{ word: "Wear" }, { word: "your" }],
-  [{ word: "own", em: true }, { word: "story.", em: true }],
+  [{ word: "Rule" }, { word: "your" }],
+  [{ word: "everyday.", em: true }],
 ];
 
 /**
@@ -142,7 +142,7 @@ export default function OriginalsHero({
               <span className="absolute inline-flex h-full w-full animate-ping-slow rounded-full bg-white/70" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
             </span>
-            Unique | EveryDay · Men &amp; women
+            Everyday clothing · Nepal
           </p>
 
           <h1 className="mt-4 font-hero text-[clamp(2.75rem,7vw,5.75rem)] font-normal leading-[0.98] tracking-[-0.015em] text-white">
@@ -171,8 +171,7 @@ export default function OriginalsHero({
             className="rise-in mt-5 max-w-md text-[15px] leading-relaxed text-white/80"
             style={{ animationDelay: "0.75s" }}
           >
-            Soft layers, easy fits and everyday staples, made to be worn your
-            way.
+            Clean cuts, solid fabrics and staples made to be worn hard and often.
           </p>
 
           <div

@@ -141,11 +141,11 @@ export default async function OriginalsHome() {
         features={heroFeatures}
       />
 
-      {/* Free-delivery marquee */}
+      {/* Free-delivery marquee, with the Rule mark between repeats */}
       <p className="sr-only">{marqueeText}</p>
       <div
         aria-hidden
-        className="marquee-hover-pause overflow-hidden border-y border-white/10 bg-green-900 py-2 text-white"
+        className="marquee-hover-pause overflow-hidden border-y border-white/10 bg-[var(--aw-accent)] py-2.5 text-white"
       >
         <div className="animate-marquee flex w-max ">
           {[0, 1].map((copy) => (
@@ -156,7 +156,8 @@ export default async function OriginalsHome() {
                   className="flex items-center gap-6 pr-6 text-[12px] font-semibold uppercase tracking-[0.25em] sm:text-[14px]"
                 >
                   {marqueeText}
-                  <span className="text-white">✦</span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/logos/rule-mark.svg" alt="" width={14} height={14} className="h-3.5 w-3.5 invert" />
                 </span>
               ))}
             </div>
