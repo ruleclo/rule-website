@@ -111,8 +111,19 @@ export default function PuzzleIntro({
       </div>
       */}
 
-      <span className="puzzle-mark" style={{ fontFamily: "var(--font-display)" }}>
-        {mark}
+      <span className="puzzle-mark" style={{ fontFamily: "var(--font-display)", letterSpacing: 0, paddingLeft: 0 }}>
+        {mark === "RULE" ? (
+          // eslint-disable-next-line @next/next/no-img-element -- in the server HTML so it shows before hydration
+          <img
+            src="/logos/rule-wordmark.svg"
+            alt=""
+            width={661}
+            height={105}
+            className="mx-auto block h-auto w-[clamp(9rem,22vw,14rem)] brightness-0 invert"
+          />
+        ) : (
+          mark
+        )}
         {sub && <span className="puzzle-sub">{sub}</span>}
       </span>
     </div>
