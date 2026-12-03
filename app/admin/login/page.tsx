@@ -13,7 +13,7 @@ export default async function AdminLoginPage({
     <main className="flex min-h-screen items-center justify-center px-5 py-12">
       <div className="w-full max-w-sm">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logos/rule-logo-stacked.svg" alt="Rule" className="mx-auto h-16 w-auto" />
+        <img src="/logos/rule-wordmark.svg" alt="Rule" width={661} height={105} className="mx-auto h-auto w-36" />
         <p className="mt-1 text-center text-[10px] font-medium uppercase tracking-[0.3em] text-black/60">Admin</p>
         <div className="mt-8 rounded-3xl border border-black/[0.07] bg-white p-7 shadow-[0_30px_80px_-50px_rgba(17,17,17,0.45)]">
           <h1 className="text-lg font-semibold">Sign in</h1>

@@ -16,7 +16,7 @@ export default async function AdminPanelLayout({ children }: { children: React.R
       <aside className="flex shrink-0 flex-col gap-6 border-b border-black/[0.07] bg-white px-5 py-5 lg:sticky lg:top-0 lg:h-screen lg:w-60 lg:border-b-0 lg:border-r lg:py-7">
         <Link href="/admin/products" className="block">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logos/rule-logo.svg" alt="Rule" width={1517} height={380} className="h-7 w-auto" />
+          <img src="/logos/rule-wordmark.svg" alt="Rule" width={661} height={105} className="h-auto w-24" />
           <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-black/55">Admin</p>
         </Link>
         <AdminNav />
