@@ -60,7 +60,7 @@ begin
 
   -- ── Number the order (unchanged from orders_id_fix.sql) ─────────────
   -- Dated in Nepal time, so an order placed after midnight carries that day's date.
-  prefix := 'KRM-' || to_char(now() at time zone 'Asia/Kathmandu', 'YYYYMMDD') || '-';
+  prefix := 'RULE-' || to_char(now() at time zone 'Asia/Kathmandu', 'YYYYMMDD') || '-';
 
   -- Serialize concurrent order creation for the same day so two simultaneous
   -- checkouts can't read the same number and collide on the generated id.

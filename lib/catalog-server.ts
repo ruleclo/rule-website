@@ -5,7 +5,7 @@ import type { Brand, Category, Product, ProductMedia } from "@/types";
 import { createCatalog, staticCatalogData, type CatalogData } from "@/data/catalog";
 import type { StoredSizeChart } from "@/lib/size-chart";
 import { normalizeTryOn } from "@/lib/try-on";
-import { karmifyMatch, listKarmifyProducts, liveStockFor, liveStockOn } from "@/lib/karmify";
+import { rulifyMatch, listRulifyProducts, liveStockFor, liveStockOn } from "@/lib/rulify";
 import {
   CENTER_FOCUS,
   DEFAULT_HERO_IMAGES,
@@ -45,7 +45,7 @@ export type ProductRow = {
   tryon?: unknown;
   status: "draft" | "published" | "archived";
   position: number;
-  karmify_product_id: string | null;
+  rulify_product_id: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -67,7 +67,7 @@ export function rowToProduct(row: ProductRow, categoryName?: string): Product {
   const media = Array.isArray(row.media) ? row.media : [];
   const images = media.filter((m) => m.type === "image").map((m) => m.url);
   return {
-    karmifyProductId: row.karmify_product_id ?? undefined,
+    rulifyProductId: row.rulify_product_id ?? undefined,
     id: row.id,
     slug: row.slug,
     name: row.name,
@@ -173,14 +173,14 @@ export const getCatalogData = cache(async (): Promise<CatalogData> => {
  */
 async function withLiveStock(data: CatalogData): Promise<CatalogData> {
   if (!liveStockOn()) return data;
-  const list = await listKarmifyProducts();
+  const list = await listRulifyProducts();
   if (!list) return data;
   const out = {} as CatalogData;
   for (const brand of BRANDS) {
     out[brand] = {
       ...data[brand],
       products: data[brand].products.map((p) => {
-        const k = liveStockFor(p.slug) ? karmifyMatch(list, p) : undefined;
+        const k = liveStockFor(p.slug) ? rulifyMatch(list, p) : undefined;
         return k ? { ...p, stock: { total: k.stock, variants: k.variants } } : p;
       }),
     };

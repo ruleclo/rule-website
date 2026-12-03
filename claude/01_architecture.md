@@ -10,7 +10,7 @@
 
 ## Folder structure
 ```
-karmalu/
+rule website/
 ├── app/
 │   ├── layout.tsx              # Root layout: fonts + Navbar + Footer
 │   ├── page.tsx                # Landing page
@@ -64,7 +64,7 @@ karmalu/
 - **Embeds:** heavy iframes (Instagram) go through `components/LazyEmbed.tsx`, which
   mounts them near the viewport, in idle time. Native `loading="lazy"` loads them
   with the hero. The Originals home "A little more Rule." section uses Instagram's
-  profile widget (`instagram.com/karmalu_originals/embed/`, newest 6 posts; Instagram
+  profile widget (`instagram.com/rule.clo/embed/`, newest 6 posts; Instagram
   doesn't expose pinned posts). Its height is sized to the widget (header 147px, 158px
   from 481px wide, + 2 rows of tiles = 66.667cqw); the frame runs taller with
   `noScroll` (`scrolling="no"`, else a scrollbar covers the grid on Windows) and the

@@ -9,7 +9,7 @@ One codebase hosts a landing page and **two sub-brands**:
 
 Phase 1 is **fully static** — no database, no API routes, hardcoded data.
 
-**Current state (Nov 2026):** the catalogue, orders and home page settings live in Supabase and are managed at `/admin` (see `07_admin.md`). Photos are on Cloudinary. Orders are sent to Rulify and delivery is priced with Upaya (see `08_delivery_and_karmify.md`). The Phase 1 notes below are kept for history.
+**Current state (Nov 2026):** the catalogue, orders and home page settings live in Supabase and are managed at `/admin` (see `07_admin.md`). Photos are on Cloudinary. Orders are sent to Rulify and delivery is priced with Upaya (see `08_delivery_and_rulify.md`). The Phase 1 notes below are kept for history.
 
 ## How to use this folder
 This `claude/` folder is the **single source of truth**. Read all files 00→06

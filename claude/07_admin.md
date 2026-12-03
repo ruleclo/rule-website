@@ -7,7 +7,7 @@
 | Home page hero photos | Supabase `home_settings` (one row per shop, `supabase/home_settings.sql`) |
 | Server actions (all writes) | `app/admin/actions.ts` |
 | Products & categories | Supabase tables `catalog_products`, `catalog_categories` |
-| Media library | Supabase `media_assets` + files on Cloudinary (`karmalu/` folder) |
+| Media library | Supabase `media_assets` + files on Cloudinary (`rule/` folder) |
 | Admin accounts | Supabase Auth users whose email is in `admin_users` |
 | Schema + security (RLS) | `supabase/catalog.sql` |
 

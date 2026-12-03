@@ -14,7 +14,7 @@ import type { ActionResult, AdminProductInput, MediaAsset, ProductStatus } from 
 import { normalizeTryOn } from "@/lib/try-on";
 import { categoryFocusNeedsUpdate, homeSettingsNeedsUpdate, toFocus, type HeroFocus } from "@/lib/home-hero";
 import type { Brand } from "@/types";
-import { syncProductToKarmify } from "@/lib/karmify";
+import { syncProductToRulify } from "@/lib/rulify";
 
 const BRANDS: Brand[] = ["originals"];
 const STATUSES: ProductStatus[] = ["draft", "published", "archived"];
@@ -150,8 +150,8 @@ function toRow(input: AdminProductInput) {
     ...(input.tryOn !== undefined ? { tryon: normalizeTryOn(input.tryOn) } : {}),
     status: input.status,
     // Only when started from a Rulify suggestion; otherwise the stored link is left alone.
-    ...(input.karmifyProductId && /^[0-9a-f-]{36}$/i.test(input.karmifyProductId)
-      ? { karmify_product_id: input.karmifyProductId }
+    ...(input.rulifyProductId && /^[0-9a-f-]{36}$/i.test(input.rulifyProductId)
+      ? { rulify_product_id: input.rulifyProductId }
       : {}),
   };
 }
@@ -200,9 +200,9 @@ export async function saveProduct(input: AdminProductInput): Promise<ActionResul
 
   // Rulify takes its product names (and price, photo) from here. Linked by id
   // once known, so renames update the same Rulify product. Never blocks the save.
-  const { data: linked } = await supabase.from("catalog_products").select("karmify_product_id").eq("id", data.id).single();
-  const karmifyId = await syncProductToKarmify({
-    karmifyProductId: linked?.karmify_product_id ?? null,
+  const { data: linked } = await supabase.from("catalog_products").select("rulify_product_id").eq("id", data.id).single();
+  const rulifyId = await syncProductToRulify({
+    rulifyProductId: linked?.rulify_product_id ?? null,
     slug: row.slug,
     name: row.name,
     price: row.price,
@@ -211,8 +211,8 @@ export async function saveProduct(input: AdminProductInput): Promise<ActionResul
     colors: input.colors.map((c) => c.label.trim()).filter(Boolean),
     shop: input.brand,
   });
-  if (karmifyId && karmifyId !== linked?.karmify_product_id) {
-    await supabase.from("catalog_products").update({ karmify_product_id: karmifyId }).eq("id", data.id);
+  if (rulifyId && rulifyId !== linked?.rulify_product_id) {
+    await supabase.from("catalog_products").update({ rulify_product_id: rulifyId }).eq("id", data.id);
   }
 
   refreshStorefront();

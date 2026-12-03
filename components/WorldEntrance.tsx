@@ -12,9 +12,9 @@ export default function WorldEntrance({ children }: { children: React.ReactNode 
   const [animate, setAnimate] = useState(false);
 
   useEffect(() => {
-    const cameFromLanding = sessionStorage.getItem("karmalu-world-entry") === "1";
+    const cameFromLanding = sessionStorage.getItem("rule-world-entry") === "1";
     if (cameFromLanding) {
-      sessionStorage.removeItem("karmalu-world-entry");
+      sessionStorage.removeItem("rule-world-entry");
       setAnimate(true);
     }
   }, []);

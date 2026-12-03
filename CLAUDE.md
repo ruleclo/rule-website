@@ -10,6 +10,6 @@ Before doing any work on this project, **read the entire `claude/` folder** in o
 6. `claude/05_component_specs.md` — component requirements
 7. `claude/06_page_requirements.md` — per-page detail
 8. `claude/07_admin.md` — admin panel, product database & media uploads
-9. `claude/08_delivery_and_karmify.md` — Upaya delivery pricing & sending orders to Rulify
+9. `claude/08_delivery_and_rulify.md` — Upaya delivery pricing & sending orders to Rulify
 
 That folder is the source of truth for this project. Follow it.

@@ -28,19 +28,19 @@ function pad(n: number, width: number) {
   return String(n).padStart(width, "0");
 }
 
-/** KRM-YYYYMMDD-NNNN — NNNN is the highest number used today + 1 (never reused, even after a deletion). */
+/** RULE-YYYYMMDD-NNNN — NNNN is the highest number used today + 1 (never reused, even after a deletion). */
 function buildOrderId(highestToday: number): string {
   const now = new Date();
   const datePart = `${now.getFullYear()}${pad(now.getMonth() + 1, 2)}${pad(
     now.getDate(),
     2,
   )}`;
-  return `KRM-${datePart}-${pad(highestToday + 1, 4)}`;
+  return `RULE-${datePart}-${pad(highestToday + 1, 4)}`;
 }
 
 function todayPrefix(): string {
   const now = new Date();
-  return `KRM-${now.getFullYear()}${pad(now.getMonth() + 1, 2)}${pad(
+  return `RULE-${now.getFullYear()}${pad(now.getMonth() + 1, 2)}${pad(
     now.getDate(),
     2,
   )}-`;
@@ -93,7 +93,7 @@ export async function createOrder(
   }
 
   // Atomic, RLS-safe insert via the security-definer RPC, which generates the
-  // sequential KRM-YYYYMMDD-NNNN id server-side and returns it.
+  // sequential RULE-YYYYMMDD-NNNN id server-side and returns it.
   const { data, error } = await supabase.rpc("create_order", {
     payload: {
       brand: input.brand,

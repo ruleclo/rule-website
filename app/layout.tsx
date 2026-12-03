@@ -22,7 +22,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   // Resolves relative share-image and canonical addresses to the live domain.
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://karmaluoriginals.com"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ruleclo.com"),
   title: {
     default: "RULE",
     template: "%s | RULE",

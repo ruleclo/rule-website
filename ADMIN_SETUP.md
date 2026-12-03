@@ -16,7 +16,7 @@ before moving on. Total time: about 30–45 minutes.
 | [Cloudinary](https://cloudinary.com) | Free plan is enough | Storing photos and videos |
 | Your code editor (VS Code) | — | Editing the `.env.local` settings file |
 
-All settings live in one file: **`karmalu/.env.local`**. It is private and is never uploaded to
+All settings live in one file: **`rule website/.env.local`**. It is private and is never uploaded to
 GitHub. Never share its contents.
 
 ---
@@ -31,7 +31,7 @@ fixed, the admin can't sign in **and website orders are not being saved**.
 2. Look for your RULE project in the list.
    - **If it shows "Paused"** → open it and click **Restore project**. Wait until it says it's
      healthy (a few minutes). Continue to step 3.
-   - **If there's no project** → click **New project**, name it `karmalu`, choose the region
+   - **If there's no project** → click **New project**, name it `rule-shop`, choose the region
      closest to Nepal (e.g. *Mumbai / ap-south-1* or *Singapore*), set a database password and
      **save that password somewhere safe**. Wait for it to finish creating.
 3. In the project, open **Project Settings → API Keys** (older dashboards: **Settings → API**).
@@ -40,7 +40,7 @@ fixed, the admin can't sign in **and website orders are not being saved**.
      (also shown under **Project Settings → Data API**).
    - **Publishable key** — starts with `sb_publishable_…`
      (older dashboards call it the **anon public** key; that works too).
-5. Open `karmalu/.env.local` and set:
+5. Open `rule website/.env.local` and set:
    ```
    NEXT_PUBLIC_SUPABASE_URL=https://abcdefghijkl.supabase.co
    NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_xxxxxxxxxxxx
@@ -58,9 +58,9 @@ see a short message (e.g. "No API key found") — **not** "This site can't be re
 
 1. In Supabase, open **SQL Editor** (left sidebar) → **New query**.
 2. **Only if this is a new project** (you created it in Step 1): open
-   `karmalu/supabase/orders.sql` in VS Code, copy everything, paste it into the SQL editor and
+   `rule website/supabase/orders.sql` in VS Code, copy everything, paste it into the SQL editor and
    click **Run**. This sets up website orders.
-3. Click **New query** again. Open `karmalu/supabase/catalog.sql`, copy everything, paste it,
+3. Click **New query** again. Open `rule website/supabase/catalog.sql`, copy everything, paste it,
    and click **Run**.
    - If Supabase warns about "destructive operations", that's because of the `drop policy if
      exists` lines — they're safe. Click **Run this query**.
@@ -98,7 +98,7 @@ see a short message (e.g. "No API key found") — **not** "This site can't be re
    - **Cloud name** — e.g. `dxyz12345`
    - **API Key** — a long number
    - **API Secret** — click the eye icon to reveal it
-4. In `karmalu/.env.local`, fill in the three lines that are already there:
+4. In `rule website/.env.local`, fill in the three lines that are already there:
    ```
    CLOUDINARY_CLOUD_NAME=dxyz12345
    CLOUDINARY_API_KEY=123456789012345
@@ -117,7 +117,7 @@ see a short message (e.g. "No API key found") — **not** "This site can't be re
 Settings in `.env.local` are only read when the site starts.
 
 1. In the VS Code terminal that's running the site, press **Ctrl + C** to stop it.
-2. Make sure you're in the `karmalu` folder, then start it again:
+2. Make sure you're in the `rule website` folder, then start it again:
    ```
    npm run dev
    ```
@@ -167,7 +167,7 @@ be added there too.
    npm run build
    ```
    It must finish without errors. (Don't run this while `npm run dev` is running — it breaks
-   the dev server's styling. If that ever happens: stop the server, delete the `karmalu/.next`
+   the dev server's styling. If that ever happens: stop the server, delete the `rule website/.next`
    folder, and run `npm run dev` again.)
 2. In your hosting dashboard (Vercel: **Project → Settings → Environment Variables**), add
    every one of these with the same values as `.env.local`:
@@ -180,7 +180,7 @@ be added there too.
    | `CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name |
    | `CLOUDINARY_API_KEY` | Cloudinary API key |
    | `CLOUDINARY_API_SECRET` | Cloudinary API secret |
-   | `NEXT_PUBLIC_SITE_URL` | Your real web address, e.g. `https://karmalu.com` (used for Google's sitemap) |
+   | `NEXT_PUBLIC_SITE_URL` | Your real web address, e.g. `https://www.ruleclo.com` (used for Google's sitemap) |
 
 3. Redeploy the site so it picks up the new settings.
 4. Repeat the **Step 6 check** on the live site: `https://your-site/admin`.
@@ -254,7 +254,7 @@ Then also delete their user under **Authentication → Users**.
 | **Upload fails with "Invalid Signature"** | The API Secret doesn't match the API Key. Copy both again from the same Cloudinary key. |
 | **Shop still shows old products after saving** | Check the product's status is **Published**. Refresh the shop page. If the database can't be reached the shop quietly shows the products built into the code — check Step 1. |
 | **Live site works locally but not online** | The hosting provider is missing environment variables (Step 8, part 2), or wasn't redeployed after adding them. |
-| **Website styling disappeared while working locally** | `npm run build` was run while `npm run dev` was running. Stop the server, delete `karmalu/.next`, run `npm run dev`. |
+| **Website styling disappeared while working locally** | `npm run build` was run while `npm run dev` was running. Stop the server, delete `rule website/.next`, run `npm run dev`. |
 
 ---
 

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getCatalog } from "@/lib/catalog-server";
 import { LIVE_SHOPS, SHOP_BASE, SINGLE_SHOP } from "@/lib/shops";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://karmaluoriginals.com";
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ruleclo.com";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();

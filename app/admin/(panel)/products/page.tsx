@@ -6,28 +6,28 @@ import ProductsTable from "@/components/admin/ProductsTable";
 import ImportCatalogButton from "@/components/admin/ImportCatalogButton";
 import { buttonPrimary } from "@/lib/admin-ui";
 import { formatNpr } from "@/lib/currency";
-import { fetchKarmifyProducts, nameKey } from "@/lib/karmify";
+import { fetchRulifyProducts, nameKey } from "@/lib/rulify";
 
 export const metadata: Metadata = { title: "Products" };
 
 export default async function AdminProductsPage() {
   const { supabase } = await requireAdmin();
-  const [products, categories, karmify] = await Promise.all([
+  const [products, categories, rulify] = await Promise.all([
     supabase.from("catalog_products").select("*").order("brand").order("position").order("created_at"),
     supabase.from("catalog_categories").select("*").order("position"),
-    fetchKarmifyProducts(),
+    fetchRulifyProducts(),
   ]);
-  const karmifyProducts = karmify.products;
+  const rulifyProducts = rulify.products;
 
   const error = products.error ?? categories.error;
   const rows = (products.data ?? []) as ProductRow[];
 
   // Products added in Rulify that the website doesn't have yet: not linked,
   // no website URL name equal to their SKU, and no website product of the same name.
-  const linked = new Set(rows.map((r) => r.karmify_product_id).filter(Boolean));
+  const linked = new Set(rows.map((r) => r.rulify_product_id).filter(Boolean));
   const slugs = new Set(rows.map((r) => r.slug));
   const names = new Set(rows.map((r) => nameKey(r.name)));
-  const suggestions = (karmifyProducts ?? []).filter(
+  const suggestions = (rulifyProducts ?? []).filter(
     (p) => !linked.has(p.id) && !slugs.has(p.sku) && !names.has(nameKey(p.name)),
   );
 
@@ -69,8 +69,8 @@ export default async function AdminProductsPage() {
       )}
 
       {suggestions.length > 0 && (
-        <section aria-labelledby="karmify-suggestions" className="mt-10 rounded-3xl border border-emerald-200 bg-emerald-50 p-5">
-          <h2 id="karmify-suggestions" className="font-semibold text-emerald-900">
+        <section aria-labelledby="rulify-suggestions" className="mt-10 rounded-3xl border border-emerald-200 bg-emerald-50 p-5">
+          <h2 id="rulify-suggestions" className="font-semibold text-emerald-900">
             In Rulify, not on the website yet{" "}
             <span className="font-normal text-emerald-800/60">({suggestions.length})</span>
           </h2>
@@ -87,7 +87,7 @@ export default async function AdminProductsPage() {
                     {p.category} · {formatNpr(p.price)} · SKU {p.sku}
                   </p>
                 </div>
-                <Link href={`/admin/products/new?karmify=${p.id}`} className="inline-flex items-center justify-center rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-emerald-800">
+                <Link href={`/admin/products/new?rulify=${p.id}`} className="inline-flex items-center justify-center rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-emerald-800">
                   Add to website
                 </Link>
               </li>
@@ -95,10 +95,10 @@ export default async function AdminProductsPage() {
           </ul>
         </section>
       )}
-      {karmifyProducts === null && (
+      {rulifyProducts === null && (
         <p className="mt-6 text-xs text-black/55">
           Couldn&apos;t reach Rulify, so products added there can&apos;t be suggested right now.
-          {karmify.problem && <span className="block mt-1">Reason: {karmify.problem}.</span>}
+          {rulify.problem && <span className="block mt-1">Reason: {rulify.problem}.</span>}
         </p>
       )}
     </div>

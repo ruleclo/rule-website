@@ -7,7 +7,7 @@ import { clientIp, rateLimit, tooManyRequests } from "@/lib/rate-limit";
 import type { CreateOrderInput } from "@/types/order";
 import { getCatalog } from "@/lib/catalog-server";
 import { quoteDelivery } from "@/lib/delivery";
-import { karmifyMatch, listKarmifyProducts, liveStockFor, liveStockOn, sendOrderToKarmify } from "@/lib/karmify";
+import { rulifyMatch, listRulifyProducts, liveStockFor, liveStockOn, sendOrderToRulify } from "@/lib/rulify";
 import { stockLeft } from "@/lib/stock";
 import { PHONE_CONFIRM_DELIVERY_METHOD, UPAYA_DELIVERY_METHOD } from "@/lib/shipping";
 
@@ -143,13 +143,13 @@ export async function POST(req: Request) {
   // Live stock: nothing sells beyond what Rulify has right now. If Rulify
   // can't be reached the order still goes through (the team confirms by phone).
   if (liveStockOn()) {
-    const live = await listKarmifyProducts({ fresh: true });
+    const live = await listRulifyProducts({ fresh: true });
     if (live) {
       const catalog = await getCatalog();
       const wanted = new Map<string, { label: string; left: number; qty: number }>();
       for (const item of items) {
         const product = catalog.getProduct(brand, item.productSlug);
-        const k = product && liveStockFor(product.slug) ? karmifyMatch(live, product) : undefined;
+        const k = product && liveStockFor(product.slug) ? rulifyMatch(live, product) : undefined;
         if (!k) continue;
         const left = stockLeft({ total: k.stock, variants: k.variants }, item.size, item.color);
         if (left === null) continue;
@@ -225,7 +225,7 @@ export async function POST(req: Request) {
     );
 
     // Runs after the reply, so the customer never waits on Rulify.
-    after(() => sendOrderToKarmify(order));
+    after(() => sendOrderToRulify(order));
 
     return NextResponse.json(
       { order, delivery: { status: delivery.status, charge: delivery.charge } },

@@ -39,7 +39,7 @@ alter table public.orders enable row level security;
 -- (Intentionally no anon policies — all public writes go through create_order().)
 
 -- ── Secure insert function ──────────────────────────────────────────
--- Generates KRM-YYYYMMDD-NNNN atomically and inserts the order.
+-- Generates RULE-YYYYMMDD-NNNN atomically and inserts the order.
 -- Returns the new order_id. Runs as the table owner (security definer),
 -- so it works even with RLS locked down.
 create or replace function public.create_order(payload jsonb)
@@ -54,7 +54,7 @@ declare
   new_id     text;
 begin
   -- Dated in Nepal time, so an order placed after midnight carries that day's date.
-  prefix := 'KRM-' || to_char(now() at time zone 'Asia/Kathmandu', 'YYYYMMDD') || '-';
+  prefix := 'RULE-' || to_char(now() at time zone 'Asia/Kathmandu', 'YYYYMMDD') || '-';
 
   -- Serialize concurrent order creation for the same day so two simultaneous
   -- checkouts can't read the same number and collide on the generated id.

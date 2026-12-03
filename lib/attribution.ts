@@ -14,7 +14,7 @@ export type VisitSource = {
   at?: string;
 };
 
-const KEY = "karmalu-visit-source";
+const KEY = "rule-visit-source";
 const MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 const clip = (v: string | null | undefined, n = 80) => (v ?? "").trim().slice(0, n) || undefined;
 

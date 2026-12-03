@@ -4,25 +4,65 @@ import Link from "next/link";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { useBrand } from "@/store/BrandProvider";
 import Reveal from "@/components/Reveal";
-import { ArrowRight, Check, Copy, Mail, MapPin, Phone, WhatsApp } from "@/components/icons";
+import { ArrowRight, Check, Copy, Instagram, Mail, MapPin, Phone, WhatsApp } from "@/components/icons";
+import { CONTACT, INSTAGRAM, SOCIALS } from "@/lib/contact";
 
-const EMAIL = "karmaluoriginals20@gmail.com";
-const PHONE_DISPLAY = "+977 9768990584";
-const PHONE_TEL = "+9779768990584";
-const LOCATION = "Teku, Kathmandu";
+const { email: EMAIL, phone: PHONE_DISPLAY, location: LOCATION } = CONTACT;
+const PHONE_TEL = PHONE_DISPLAY.replace(/[^\d+]/g, "");
 /** What Google Maps searches for — the shop's listing name plus area. */
-const MAP_QUERY = "Rule, Teku, Kathmandu";
+const MAP_QUERY = `Rule, ${LOCATION}`;
 const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_QUERY)}`;
 const MAP_EMBED = `https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&output=embed`;
 const WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP_BUSINESS_NUMBER ?? "").replace(/\D/g, "");
 
 const TOPICS = ["An order", "Sizing & fit", "Collaboration", "Something else"] as const;
 
-const SOCIALS = [
-  { label: "Instagram", handle: "@karmalu_originals", href: "https://www.instagram.com/karmalu_originals/" },
-  { label: "TikTok", handle: "@karmalu.originals", href: "https://www.tiktok.com/@karmalu.originals" },
-  { label: "Facebook", handle: "Rule", href: "https://www.facebook.com/profile.php?id=61594093221355" },
-];
+/** Ways to reach us: each card shows only when its detail is set (lib/contact.ts). */
+const CARDS = [
+  WHATSAPP_NUMBER && {
+    icon: <WhatsApp size={20} />,
+    label: "WhatsApp",
+    value: "Chat with our team",
+    action: "Start a chat",
+    href: `https://wa.me/${WHATSAPP_NUMBER}`,
+    external: true,
+  },
+  {
+    icon: <Instagram size={20} />,
+    label: "Instagram",
+    value: INSTAGRAM.handle,
+    action: "Send a message",
+    href: INSTAGRAM.href,
+    external: true,
+  },
+  EMAIL && {
+    icon: <Mail size={20} />,
+    label: "Email",
+    value: EMAIL,
+    action: "Send an email",
+    href: `mailto:${EMAIL}`,
+    copyValue: EMAIL,
+  },
+  PHONE_DISPLAY && {
+    icon: <Phone size={20} />,
+    label: "Phone",
+    value: PHONE_DISPLAY,
+    action: "Call us",
+    href: `tel:${PHONE_TEL}`,
+    copyValue: PHONE_DISPLAY,
+  },
+  LOCATION && {
+    icon: <MapPin size={20} />,
+    label: "Visit",
+    value: LOCATION,
+    action: "Open in Maps",
+    href: MAPS_URL,
+    external: true,
+  },
+].filter((card) => !!card);
+
+/** Columns on wide screens follow the number of cards, so a short row still fills the width. */
+const LG_COLS = ["", "lg:grid-cols-1", "lg:grid-cols-2", "lg:grid-cols-3", "lg:grid-cols-4", "lg:grid-cols-5"];
 
 /** Input with a label that floats up on focus / when filled. */
 function Field({
@@ -218,47 +258,12 @@ export default function ContactView() {
       </section>
 
       {/* ── Ways to reach us ── */}
-      <section className="grid gap-4 px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-4 lg:px-14">
-        {[
-          WHATSAPP_NUMBER && {
-            icon: <WhatsApp size={20} />,
-            label: "WhatsApp",
-            value: "Chat with our team",
-            action: "Start a chat",
-            href: `https://wa.me/${WHATSAPP_NUMBER}`,
-            external: true,
-          },
-          {
-            icon: <Mail size={20} />,
-            label: "Email",
-            value: EMAIL,
-            action: "Send an email",
-            href: `mailto:${EMAIL}`,
-            copyValue: EMAIL,
-          },
-          {
-            icon: <Phone size={20} />,
-            label: "Phone",
-            value: PHONE_DISPLAY,
-            action: "Call us",
-            href: `tel:${PHONE_TEL}`,
-            copyValue: PHONE_DISPLAY,
-          },
-          {
-            icon: <MapPin size={20} />,
-            label: "Visit",
-            value: LOCATION,
-            action: "Open in Maps",
-            href: MAPS_URL,
-            external: true,
-          },
-        ]
-          .filter((card) => !!card)
-          .map((card, i) => (
-            <Reveal key={card.label} delay={i * 100} className="h-full">
-              <ContactCard {...card} />
-            </Reveal>
-          ))}
+      <section className={`grid gap-4 px-5 sm:grid-cols-2 sm:px-8 lg:px-14 ${LG_COLS[Math.min(CARDS.length, 5)]}`}>
+        {CARDS.map((card, i) => (
+          <Reveal key={card.label} delay={i * 100} className="h-full">
+            <ContactCard {...card} />
+          </Reveal>
+        ))}
       </section>
 
       {/* ── Form + map ── */}
@@ -342,6 +347,7 @@ export default function ContactView() {
         </Reveal>
 
         <div className="flex flex-col gap-6">
+          {LOCATION && (
           <Reveal delay={120} className="flex-1">
             <div className="group relative h-full min-h-[300px] overflow-hidden rounded-[2rem] border border-[var(--color-ink)]/8 bg-[var(--color-ink)]/5">
               <iframe
@@ -362,6 +368,7 @@ export default function ContactView() {
               </a>
             </div>
           </Reveal>
+          )}
 
           <Reveal delay={200}>
             <Link

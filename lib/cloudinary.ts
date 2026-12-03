@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 
 /** Folder all admin uploads go into on Cloudinary. */
-export const CLOUDINARY_FOLDER = "karmalu";
+export const CLOUDINARY_FOLDER = "rule";
 
 /** Reads Cloudinary's one-line `CLOUDINARY_URL=cloudinary://KEY:SECRET@CLOUD` setting. */
 function fromUrl() {

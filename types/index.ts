@@ -51,8 +51,8 @@ export interface Product {
   sizeChart?: StoredSizeChart;
   colors?: { hex: string; label: string }[];
   /** The linked Rulify inventory product (set by the admin sync). */
-  karmifyProductId?: string;
-  /** Live stock from Rulify, when KARMIFY_LIVE_STOCK is on. Missing = not tracked (always available). */
+  rulifyProductId?: string;
+  /** Live stock from Rulify, when RULIFY_LIVE_STOCK is on. Missing = not tracked (always available). */
   stock?: ProductStock;
   /** Live webcam try-on settings (database products only). */
   tryOn?: TryOn;

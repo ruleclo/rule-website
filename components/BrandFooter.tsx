@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import type { ReactNode } from "react";
+import { SOCIALS, type Social } from "@/lib/contact";
 import { useBrand } from "@/store/BrandProvider";
 import { useCatalog } from "@/store/CatalogProvider";
 
@@ -39,6 +41,13 @@ function PinterestIcon() {
   );
 }
 
+const SOCIAL_ICONS: Record<Social["label"], ReactNode> = {
+  Instagram: <InstagramIcon />,
+  TikTok: <TikTokIcon />,
+  Facebook: <FacebookIcon />,
+  Pinterest: <PinterestIcon />,
+};
+
 export default function BrandFooter() {
   const { brand, label, basePath } = useBrand();
   const { getCategories } = useCatalog();
@@ -54,30 +63,12 @@ export default function BrandFooter() {
           { href: "/", label: "All brands" },
         ];
 
-  const socialLinks =
-    brand === "originals"
-      ? [
-          {
-            href: "https://www.instagram.com/karmalu_originals/",
-            label: "Follow Rule on Instagram",
-            icon: <InstagramIcon />,
-          },
-          {
-            href: "https://www.tiktok.com/@karmalu.originals",
-            label: "Follow Rule on TikTok",
-            icon: <TikTokIcon />,
-          },
-          {
-            href: "https://www.facebook.com/profile.php?id=61594093221355",
-            label: "Follow Rule on Facebook",
-            icon: <FacebookIcon />,
-          },
-        ]
-      : [
-          { href: "https://instagram.com/karmalu", label: "Follow RULE on Instagram", icon: <InstagramIcon /> },
-          { href: "https://tiktok.com/@karmalu", label: "Follow RULE on TikTok", icon: <TikTokIcon /> },
-          { href: "https://pinterest.com/karmalu", label: "Follow RULE on Pinterest", icon: <PinterestIcon /> },
-        ];
+  // Rule's profiles live in lib/contact.ts.
+  const socialLinks = SOCIALS.map((s) => ({
+    href: s.href,
+    label: `Follow Rule on ${s.label}`,
+    icon: SOCIAL_ICONS[s.label],
+  }));
 
   return (
     <footer className="border-t border-[var(--color-ink)]/8 bg-[var(--page-bg)] mt-auto">

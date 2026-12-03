@@ -25,38 +25,39 @@
   both are internal names only.
 
 ## Orders appearing in Rulify
-- After an order is saved, `/api/orders` calls `lib/karmify.ts`, which posts it to Rulify's `/api/website-orders`. Rulify tags it Website.
+- After an order is saved, `/api/orders` calls `lib/rulify.ts`, which posts it to Rulify's `/api/website-orders`. Rulify tags it Website and keeps the
+  website's order number (RULE-YYYYMMDD-NNNN) as its own; orders made in Rulify are numbered RULE-YYYYMMDD-NNN.
 - It's safe to repeat: Rulify ignores an order id it already has.
 - The customer's order never depends on this. Rulify's Sync Website button catches up on anything missed.
 - **Stock only moves for items Rulify recognises.** Each line is matched to a Rulify product by a SKU equal to the
   website's URL name (e.g. `dual-tone-hoodie`), else by product name, ignoring capitals, spaces and punctuation
-  (karmify `lib/websiteOrders.ts`). Anything else becomes an "Unmatched Website Item" placeholder, stock isn't
+  (Rulify's `lib/websiteOrders.ts`). Anything else becomes an "Unmatched Website Item" placeholder, stock isn't
   reduced, and Rulify shows a "Website item not in inventory" warning.
 - Each Rulify sale item keeps its size/colour as text (`SaleItem.variant`, "L · Navy", size first) and the sale keeps
   the customer's note. Receipts, labels, the POS, customer pages and notifications spell it out as
-  "Colour: Navy · Size: L" (`itemOptionsText()` / `itemName()` in karmify `lib/orders.ts`). On the website, the cart
+  "Colour: Navy · Size: L" (`itemOptionsText()` / `itemName()` in Rulify's `lib/orders.ts`). On the website, the cart
   drawer, cart page and checkout show the full name with "Colour ● Navy  Size L" (`components/CartItemOptions.tsx`).
 
 ## Product names come from the admin
-- Saving a product in `/admin` calls `syncProductToKarmify()` (`lib/karmify.ts`) → Rulify's `/api/website-products`.
-  Rulify updates that product's name, price and photo (found by `catalog_products.karmify_product_id`, else
+- Saving a product in `/admin` calls `syncProductToRulify()` (`lib/rulify.ts`) → Rulify's `/api/website-products`.
+  Rulify updates that product's name, price and photo (found by `catalog_products.rulify_product_id`, else
   SKU = URL name), or creates it with stock 0. Stock and cost price stay Rulify's own. A failed sync never
   blocks the save; saving the product again retries it.
 - `/admin/products` lists Rulify products that aren't on the website yet ("In Rulify, not on the website yet"):
-  `GET /api/website-products` on Rulify, minus any linked by `karmify_product_id`, whose SKU equals a website URL
-  name, or with the same name. "Add to website" opens `/admin/products/new?karmify=<id>` with the name, URL name and
+  `GET /api/website-products` on Rulify, minus any linked by `rulify_product_id`, whose SKU equals a website URL
+  name, or with the same name. "Add to website" opens `/admin/products/new?rulify=<id>` with the name, URL name and
   price filled in and the Rulify link set, so saving updates that Rulify product instead of creating a second one.
 
 ## Sizes, colours and live stock
-- Rulify keeps stock per size/colour in `ProductVariant` (karmify `lib/variants.ts`); a product's `Stock` row is the
+- Rulify keeps stock per size/colour in `ProductVariant` (Rulify's `lib/variants.ts`); a product's `Stock` row is the
   sum of its variants. Website orders and POS sales take from the exact size/colour (`SaleItem.variantId`).
   Admin product saves send `sizes`/`colors`; Rulify creates the missing combinations at 0 (not for a product that
   has stock but no sizes yet: staff get a notification to split it).
 - **Names must match the website** (e.g. `M`, `Noir`). A website order for a size/colour Rulify doesn't have
   reduces nothing and raises "Website size not in inventory".
-- Live stock on the website: `KARMIFY_LIVE_STOCK` in `.env.local`: `true` = every product, a comma-separated list of
+- Live stock on the website: `RULIFY_LIVE_STOCK` in `.env.local`: `true` = every product, a comma-separated list of
   URL names (e.g. `pu-leather-jacket`) = just those, to try it before every product's stock is entered (a product
-  with nothing entered would show as sold out), `false` = off (`liveStockFor()` in `lib/karmify.ts`).
+  with nothing entered would show as sold out), `false` = off (`liveStockFor()` in `lib/rulify.ts`).
   Then `getCatalog()` attaches each product's stock (Rulify list cached 30 s), cards and product pages show
   sold-out sizes/colours (`lib/stock.ts`), and `/api/orders` re-checks fresh stock and answers 409 when something
   sold out. If Rulify can't be reached, products show as available and orders go through.
@@ -65,38 +66,35 @@
   stops at what's left ("The last one is already in your bag."). Living & Decor's page does the same for the product
   as a whole. Rulify's size × colour table shades the same counts amber.
 
-## Shop switch in Rulify
-- The top bar switches Rulify between All shops, Originals and Living & Decor (karmify `lib/shop.ts`, saved per
-  browser). `useResources` filters products, sales, stock and movements by shop, so every page follows it.
-- A product's shop is its `brand` ("Rule" / "Rule Living & Decor"); a sale's is `Sale.brand`
-  (website orders and new POS sales set it), else its "[Originals]" address tag, else its products.
+## One shop in Rulify
+- Rule sells clothing only, so Rulify has no shop switch: `lib/shop.ts` always answers "all", and products
+  sent from the website carry the brand "Rule Originals".
 
 ## Order numbers
-- `create_order()` in `supabase/orders.sql` numbers orders `KRM-YYYYMMDD-NNNN`, dated in Nepal time, from the highest
+- `create_order()` in `supabase/orders.sql` numbers orders `RULE-YYYYMMDD-NNNN`, dated in Nepal time, from the highest
   number used that day (not a row count, which reissued a taken id after any deletion and broke checkout until
   midnight). `supabase/security_lockdown.sql` is the current version: it adds order checks, 5 orders an hour per
   phone number, and lets only the secret key call it (run it after `SUPABASE_SECRET_KEY` is live on Vercel).
   `orders_id_fix.sql` is superseded.
 
 ## Settings files
-Local settings: `karmalu/.env.local` and `karmify/.env` (names required by Next.js / Prisma). Production settings
-live in Vercel (projects `karmalu-webapp` and `karmify`); `karmalu/.env.prod` and `karmify/.env.prod` are
-git-ignored copies for pasting into Vercel. Change values in Vercel, then Redeploy.
+Local settings: `rule website/.env.local` and `rulify/.env` (names required by Next.js / Prisma). Production
+settings live in Vercel (projects `rule-website` and `rulify`). Change values in Vercel, then Redeploy.
 
-## Rulify's side (`karmify/.env`)
+## Rulify's side (`rulify/.env`)
 | Variable | Purpose |
 |----------|---------|
-| `WEBSITE_ORDERS_SECRET` | Equals the website's `KARMIFY_WEBSITE_SECRET`; without it every order is rejected (401) |
+| `WEBSITE_ORDERS_SECRET` | Equals the website's `RULIFY_WEBSITE_SECRET`; without it every order is rejected (401) |
 | `WEBSITE_ORDERS_STORE_ID` | Store that receives website orders |
 | `UPAYA_STORE_ID` | The one store allowed to book with Upaya; without it booking is disabled |
-| `KARMALU_SUPABASE_URL` / `KARMALU_SUPABASE_SERVICE_ROLE_KEY` | Sync Website reads `public.orders` with the website project's **secret** key (only the `WEBSITE_ORDERS_STORE_ID` store may) |
-| `KARMIFY_OPEN_SIGNUP` | Leave unset. `true` lets a new login create its own store; unset, a login without a store gets "no access" |
+| `RULE_SUPABASE_URL` / `RULE_SUPABASE_SERVICE_ROLE_KEY` | Sync Website reads `public.orders` with the website project's **secret** key (only the `WEBSITE_ORDERS_STORE_ID` store may) |
+| `RULIFY_OPEN_SIGNUP` | Leave unset. `true` lets a new login create its own store; unset, a login without a store gets "no access" |
 
 ## Environment variables (server only, never `NEXT_PUBLIC_`)
 | Variable | Purpose |
 |----------|---------|
 | `UPAYA_API_KEY` | Upaya key |
 | `UPAYA_BASE_URL` | Upaya API address |
-| `KARMIFY_ORDERS_URL` | Rulify's `/api/website-orders` address |
-| `KARMIFY_WEBSITE_SECRET` | Must equal `WEBSITE_ORDERS_SECRET` in Rulify |
+| `RULIFY_ORDERS_URL` | Rulify's `/api/website-orders` address |
+| `RULIFY_WEBSITE_SECRET` | Must equal `WEBSITE_ORDERS_SECRET` in Rulify |
 | `SUPABASE_SECRET_KEY` | Website Supabase project's secret key (Settings → API Keys); checkout saves orders with it |

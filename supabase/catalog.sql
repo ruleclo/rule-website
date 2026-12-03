@@ -81,7 +81,7 @@ create table if not exists public.catalog_products (
   hover_url          text,             -- optional second photo shown on card hover
   status             text not null default 'draft' check (status in ('draft', 'published', 'archived')),
   position           int  not null default 0,
-  karmify_product_id text,             -- link to Rulify inventory (future)
+  rulify_product_id text,              -- the same product in Rulify
   created_at         timestamptz not null default now(),
   updated_at         timestamptz not null default now(),
   unique (brand, slug)

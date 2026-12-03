@@ -6,11 +6,12 @@ import { getHomeHero } from "@/lib/catalog-server";
 import { soldOutOnSite } from "@/lib/stock";
 import { productDiscount } from "@/lib/pricing";
 import { DELIVERY_TIME } from "@/lib/shipping";
+import { CONTACT, SOCIALS } from "@/lib/contact";
 
 // Search and share details for shop pages: the page's own address (canonical),
 // a preview image for WhatsApp/Facebook/Instagram links, and a full description.
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://karmaluoriginals.com";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ruleclo.com";
 export const SHOP_NAME: Record<Brand, string> = { originals: "RULE" };
 export const SHOP_HOME_TITLE: Record<Brand, string> = {
   originals: "RULE — Everyday Clothing Brand in Nepal",
@@ -188,11 +189,7 @@ const ALSO_KNOWN_AS: Record<Brand, string[]> = {
 
 /** The shop's own profiles elsewhere: they tie the brand name to this site (and to a knowledge panel). */
 const SOCIAL_PROFILES: Record<Brand, string[]> = {
-  originals: [
-    "https://www.instagram.com/karmalu_originals/",
-    "https://www.tiktok.com/@karmalu.originals",
-    "https://www.facebook.com/profile.php?id=61594093221355",
-  ],
+  originals: SOCIALS.map((s) => s.href),
 };
 
 const SHOP_ABOUT: Record<Brand, string> = {
@@ -218,16 +215,20 @@ export function organizationJsonLd(brand: Brand) {
     image: new URL("/icons/icon-512.png", SITE_URL).toString(),
     description: SHOP_ABOUT[brand],
     ...(sameAs.length > 0 && { sameAs }),
-    ...(brand === "originals" && {
-      telephone: "+977-9768990584",
-      contactPoint: {
-        "@type": "ContactPoint",
-        telephone: "+977-9768990584",
-        contactType: "customer service",
-        areaServed: "NP",
-        availableLanguage: ["en", "ne"],
-      },
-    }),
+    // Phone and email come from lib/contact.ts and are left out while empty.
+    ...(CONTACT.phone ? { telephone: CONTACT.phone } : {}),
+    ...(CONTACT.phone || CONTACT.email
+      ? {
+          contactPoint: {
+            "@type": "ContactPoint",
+            ...(CONTACT.phone ? { telephone: CONTACT.phone } : {}),
+            ...(CONTACT.email ? { email: CONTACT.email } : {}),
+            contactType: "customer service",
+            areaServed: "NP",
+            availableLanguage: ["en", "ne"],
+          },
+        }
+      : {}),
     address: { "@type": "PostalAddress", addressCountry: "NP" },
     areaServed: { "@type": "Country", name: "Nepal" },
   };

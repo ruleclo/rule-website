@@ -3,7 +3,7 @@
 The Rule clothing shop (at `/`) and its admin panel (at `/admin`).
 
 - **Stack:** Next.js 15, Supabase (catalogue, orders, admin login), Cloudinary (photo and video uploads).
-- **Orders** are also sent to Rulify, the inventory app (`KARMIFY_ORDERS_URL`).
+- **Orders** are also sent to Rulify, the inventory app (`RULIFY_ORDERS_URL`).
 
 ## Run locally
 

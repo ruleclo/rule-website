@@ -24,7 +24,7 @@ export interface AdminProductInput {
   tryOn?: TryOn | null;
   status: ProductStatus;
   /** Set when the product was started from a Rulify suggestion, so both apps stay linked. */
-  karmifyProductId?: string | null;
+  rulifyProductId?: string | null;
 }
 
 export interface MediaAsset {

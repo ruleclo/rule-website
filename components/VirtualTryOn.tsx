@@ -230,7 +230,7 @@ export default function VirtualTryOn({
         if (!blob) return;
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = `karmalu-try-on-${productName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`;
+        a.download = `rule-try-on-${productName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`;
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 1000);
       }, "image/png");

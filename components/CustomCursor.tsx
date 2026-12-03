@@ -5,7 +5,7 @@ import { useEffect } from "react";
 /**
  * Turns on the shop's arrow cursor (styles in app/globals.css, "Custom
  * cursor") everywhere, admin included. It's a plain cursor image, so there's
- * nothing to animate. Rulify uses the same arrow (karmify/app/globals.css).
+ * nothing to animate. Rulify uses the same arrow (rulify/app/globals.css).
  */
 export default function CustomCursor() {
   useEffect(() => {

@@ -12,19 +12,22 @@ import { ArrowRight } from "@/components/icons";
 import { getCatalog, getHomeHero } from "@/lib/catalog-server";
 import { formatNpr, FREE_SHIPPING_THRESHOLD } from "@/lib/currency";
 import { homePicks } from "@/lib/home-picks";
+import { INSTAGRAM } from "@/lib/contact";
 
 const basePath = SHOP_BASE.originals;
-// Rule's Instagram profile link. Leave empty to hide the Community, Reviews and
-// Instagram sections (they show posts and highlights from that account).
-const instagramUrl: string = "";
+// Rule's Instagram profile (lib/contact.ts). An empty link hides the Community,
+// Reviews and Instagram sections (they show posts and highlights from that account).
+const instagramUrl: string = INSTAGRAM.href;
 const showInstagram = instagramUrl !== "";
 const instagramHandle = instagramUrl.replace(/\/$/, "").split("/").pop() ?? "";
 // Story highlight shown as a card in the Community section. Instagram can't
-// embed highlights, so the card opens it; change the link or cover photo here.
-const instagramHighlightUrl = "";
+// embed highlights, so the card opens it (the profile, while this is empty);
+// change the link or cover photo here.
+const instagramHighlightUrl: string = "";
 const storyCover = "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=900&q=85";
-// Customer reviews highlight, shown as a matching card just below Community.
-const instagramReviewsUrl = "";
+// Customer reviews highlight. The Customer reviews section below Community stays
+// hidden until this is set, so it never promises reviews that aren't there.
+const instagramReviewsUrl: string = "";
 // Instagram's own profile widget for "A little more Rule.": it always shows
 // the newest 6 posts, so nothing here needs updating when you post. (Instagram
 // doesn't share which posts are pinned, so pinned posts can't be shown automatically.)
@@ -240,7 +243,7 @@ export default async function OriginalsHome() {
               <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(17,17,17,0.7)_100%)]" />
               <div className="relative">
                 <InstagramStoryCard
-                  href={instagramHighlightUrl}
+                  href={instagramHighlightUrl || instagramUrl}
                   cover={storyCover}
                   coverPosition="58% 30%"
                   handle={instagramHandle}
@@ -268,6 +271,7 @@ export default async function OriginalsHome() {
 
       {/* Customer reviews: mirrors the Community layout (text left, story card
           right) and links to the reviews highlight on Instagram. */}
+      {instagramReviewsUrl !== "" && (
       <section
         aria-labelledby="reviews-heading"
         className="px-5 pb-20 pt-2 sm:px-8 sm:pb-24 lg:px-14 lg:pb-32 lg:pt-6"
@@ -320,6 +324,7 @@ export default async function OriginalsHome() {
           </Reveal>
         </div>
       </section>
+      )}
       </>
       )}
 
