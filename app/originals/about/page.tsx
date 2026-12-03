@@ -6,7 +6,7 @@ export async function generateMetadata() {
   return shopPageMeta("originals", {
     path: "/about",
     title: "About",
-    description: "The story behind RULE: everyday clothing for men and women in Nepal, made to be easy to choose and easy to wear.",
+    description: "The story behind RULE: quality clothing at an honest price, made in Nepal. Breaking the norms, setting the standard.",
   });
 }
 
@@ -15,33 +15,33 @@ export default function OriginalsAboutPage() {
     <AboutView
       content={{
         eyebrow: "Our story",
-        title: "Everyday pieces, thoughtfully made",
+        title: "Breaking the norms. Setting the standard.",
         intro:
-          "Rule is a clothing collection for the everyday. We focus on comfortable fits, versatile pieces and considered details that make getting dressed feel easy.",
+          "At Rule, we believe great clothing shouldn’t have to come with an unreasonable price tag.",
         image:
-          "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1200&q=80",
+          "https://res.cloudinary.com/kuixtkzo/image/upload/v1796300297/rule/o24oeyoanijkuv3ulsgv.webp",
         story: [
-          "RULE is a clothing collection for the everyday. We focus on comfortable fits, versatile pieces and considered details that make getting dressed feel easy.",
-          "Explore clothing across men's and women's collections, with tops, bottoms, outerwear and useful finishing touches.",
-          "Browse the collection, choose your size and color, then place your order through our simple WhatsApp-confirmed checkout.",
+          "At Rule, we believe great clothing shouldn’t have to come with an unreasonable price tag.",
+          "Our focus has always been quality at an affordable price, putting more effort into research, development, fabrics, fit and construction rather than relying solely on aggressive marketing.",
+          "We’d rather let the product speak for itself. Every piece is made with the intention of giving you something we genuinely believe in: something we would choose for ourselves.",
         ],
         stats: [
-          { value: "12+", label: "Pieces" },
-          { value: "6", label: "Collections" },
-          { value: "XS–XXL", label: "Size range" },
+          { value: "28", label: "Pieces" },
+          { value: "3", label: "Collections" },
+          { value: "M–XXL", label: "Size range" },
         ],
         values: [
           {
-            title: "Made for everyday",
-            body: "Versatile staples designed to fit naturally into your wardrobe.",
+            title: "Quality first",
+            body: "Our effort goes into fabrics, fit and construction.",
           },
           {
-            title: "Easy to choose",
-            body: "Browse clear categories, sizes and colors before adding a piece to your cart.",
+            title: "An honest price",
+            body: "Great clothing without an unreasonable price tag.",
           },
           {
-            title: "Simple checkout",
-            body: "Place an order online and confirm delivery with us over WhatsApp.",
+            title: "Pieces we believe in",
+            body: "We only make what we would choose for ourselves.",
           },
         ],
         ctaHref: shopHref("originals", "/shop"),

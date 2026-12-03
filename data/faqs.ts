@@ -4,7 +4,7 @@ import type { FaqItem } from "@/components/FaqView";
 const shared: FaqItem[] = [
   {
     q: "How long does shipping take?",
-    a: "Available delivery options and charges are shown during checkout. We will confirm the delivery estimate with you over WhatsApp.",
+    a: "Once your order is shipped, it's delivered within 2–3 days. Delivery is free on orders over Rs 5,000; below that, the charge for your area is shown at checkout.",
   },
   {
     q: "What is your return policy?",

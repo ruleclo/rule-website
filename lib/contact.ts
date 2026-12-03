@@ -5,11 +5,11 @@
  */
 export const CONTACT = {
   /** e.g. "hello@ruleclo.com" */
-  email: "",
+  email: "rule.clothing.np@gmail.com",
   /** As customers should see it, e.g. "+977 98XXXXXXXX". Calls dial its digits. */
-  phone: "",
+  phone: "9810374667",
   /** The area customers can visit, e.g. "Teku, Kathmandu". It also places the map. */
-  location: "",
+  location: "Nabahal, Patan",
 };
 
 export type Social = {
@@ -24,5 +24,11 @@ export const INSTAGRAM: Social = {
   href: "https://www.instagram.com/rule.clo/",
 };
 
-/** Rule's profiles elsewhere, in the order they're shown. Add TikTok, Facebook or Pinterest here. */
-export const SOCIALS: Social[] = [INSTAGRAM];
+export const TIKTOK: Social = {
+  label: "TikTok",
+  handle: "@rule.clo",
+  href: "https://www.tiktok.com/@rule.clo",
+};
+
+/** Rule's profiles elsewhere, in the order they're shown. Add Facebook or Pinterest here. */
+export const SOCIALS: Social[] = [INSTAGRAM, TIKTOK];
