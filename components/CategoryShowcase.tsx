@@ -101,6 +101,7 @@ export default function CategoryShowcase({ categories, basePath }: { categories:
                 alt={c.name}
                 fill
                 sizes="(max-width: 640px) 72vw, 42vw"
+                eager
                 style={focusStyle(c.focus)}
                 className="object-cover transition-transform duration-700 group-active:scale-105"
               />

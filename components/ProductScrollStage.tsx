@@ -61,6 +61,20 @@ export default function ProductScrollStage({
   /** Autoplay countdown: running or on hold, and a counter that restarts the dot's fill. */
   const [autoRunning, setAutoRunning] = useState(false);
   const [autoCycle, setAutoCycle] = useState(0);
+  /**
+   * Which gallery is on screen: the phone carousel or the desktop stage (null
+   * until mounted). Its photos load straight away, so the next one is ready
+   * before it is swiped or scrolled in; the hidden gallery's stay lazy and are
+   * never downloaded.
+   */
+  const [isDesktop, setIsDesktop] = useState<boolean | null>(null);
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const sync = () => setIsDesktop(desktop.matches);
+    sync();
+    desktop.addEventListener("change", sync);
+    return () => desktop.removeEventListener("change", sync);
+  }, []);
   const count = images.length;
   const active = autoPhoto ?? scrollActive;
 
@@ -314,6 +328,7 @@ export default function ProductScrollStage({
                     src={m.url}
                     alt={alt(i)}
                     priority={i === 0}
+                    eager={isDesktop === false}
                     sizes={ORIGINALS_STAGE_SIZES}
                     hero={i === 0}
                     label={`Zoom image ${i + 1} of ${count}`}
@@ -371,6 +386,7 @@ export default function ProductScrollStage({
                 src={m.url}
                 alt={alt(i)}
                 priority={i === 0}
+                eager={isDesktop === true}
                 sizes={ORIGINALS_STAGE_SIZES}
                 hero={i === 0}
                 label={`Zoom image ${i + 1} of ${count}`}

@@ -44,6 +44,7 @@ export default function ZoomSlide({
   wrapperClassName = "absolute inset-0",
   resetKey,
   hero,
+  eager = false,
 }: {
   src: string;
   alt: string;
@@ -58,6 +59,8 @@ export default function ZoomSlide({
   buttonRef?: Ref<HTMLButtonElement>;
   wrapperClassName?: string;
   resetKey?: unknown;
+  /** Download now instead of when scrolled near (see ProductImage). */
+  eager?: boolean;
   /** Marks the product page's first photo as the target of the card → page morph. */
   hero?: boolean;
 }) {
@@ -162,6 +165,7 @@ export default function ZoomSlide({
           alt={alt}
           fill
           priority={priority}
+          eager={eager}
           sizes={sizes}
           className="object-cover transition-opacity duration-700"
         />

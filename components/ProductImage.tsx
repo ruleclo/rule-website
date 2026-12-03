@@ -35,6 +35,13 @@ type ProductImageProps = Omit<ImageProps, "quality" | "sizes" | "placeholder"> &
   quality?: number;
   /** Fires the fade-in once the optimized image has actually loaded. */
   className?: string;
+  /**
+   * Start downloading at once (at low priority) instead of waiting until the
+   * image nears the screen. For galleries and carousels whose next photo sits
+   * off to the side: lazy loading only started it once it was swiped or
+   * scrolled in, so it showed the shimmer first.
+   */
+  eager?: boolean;
 };
 
 /**
@@ -54,6 +61,7 @@ export default function ProductImage({
   className = "",
   alt,
   onLoad,
+  eager = false,
   ...rest
 }: ProductImageProps) {
   const [loaded, setLoaded] = useState(false);
@@ -85,7 +93,8 @@ export default function ProductImage({
         unoptimized={isLocal}
         quality={quality ?? PRESET_QUALITY[preset]}
         sizes={sizes ?? PRESET_SIZES[preset]}
-        loading={rest.priority ? undefined : "lazy"}
+        loading={rest.priority ? undefined : eager ? "eager" : "lazy"}
+        fetchPriority={!rest.priority && eager ? "low" : rest.fetchPriority}
         className={`${hidden ? "opacity-0" : fade ? "img-fade-in" : ""} ${className}`}
         onLoad={(e) => {
           if (!rest.priority && mountedAt.current && performance.now() - mountedAt.current > 60) setFade(true);
