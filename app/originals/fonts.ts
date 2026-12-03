@@ -1,4 +1,4 @@
-import { Space_Grotesk } from "next/font/google";
+import { Oswald, Space_Grotesk } from "next/font/google";
 
 // Loaded (and preloaded) on Originals pages only, so the
 // landing page don't download them. Applied via BrandShell's themeClass.
@@ -11,4 +11,12 @@ export const spaceGrotesk = Space_Grotesk({
   weight: ["400", "500", "600", "700"],
 });
 
-export const originalsFontClasses = spaceGrotesk.variable;
+/** The home hero headline: tall condensed capitals, like the old ruleclo.com. */
+export const oswald = Oswald({
+  subsets: ["latin"],
+  variable: "--font-oswald",
+  display: "swap",
+  weight: ["500", "700"],
+});
+
+export const originalsFontClasses = `${spaceGrotesk.variable} ${oswald.variable}`;

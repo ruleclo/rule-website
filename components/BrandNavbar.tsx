@@ -10,6 +10,7 @@ import CartIcon from "@/components/CartIcon";
 import WishlistIcon from "@/components/WishlistIcon";
 import { Menu, Close, ArrowRight, Search } from "@/components/icons";
 import { SHOP_FOLDER } from "@/lib/shops";
+import { FREE_SHIPPING_THRESHOLD } from "@/lib/currency";
 import type { Brand } from "@/types";
 
 /**
@@ -88,6 +89,19 @@ export default function BrandNavbar() {
             : "backdrop-blur-xs bg-[var(--page-bg)]/60 border-b border-transparent"
       }`}
     >
+      {/* Thin announcement bar, like the old ruleclo.com. Folds away once the page
+          scrolls, so the bar is back to its usual height under sticky elements. */}
+      {brand === "originals" && (
+        <div
+          className={`overflow-hidden border-b text-center transition-all duration-300 ${
+            scrolled ? "max-h-0 border-transparent opacity-0" : "max-h-9 opacity-100"
+          } ${overHero ? "border-white/15 bg-black/25" : "border-[var(--color-ink)]/10 bg-[#111111]"}`}
+        >
+          <p className="px-4 py-2 text-[11px] font-medium tracking-wide text-white sm:text-xs">
+            Free delivery on orders over Rs. {FREE_SHIPPING_THRESHOLD.toLocaleString("en-IN")}
+          </p>
+        </div>
+      )}
       <nav
         className={`relative w-full px-4 sm:px-6 flex items-center justify-between gap-4 transition-all duration-300 ${
           // Desktop stays 3.5rem once scrolled: ProductScrollStage's sticky offset (lg:top-14) relies on it.

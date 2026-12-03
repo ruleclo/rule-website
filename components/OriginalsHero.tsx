@@ -12,8 +12,7 @@ export type { HeroFeature };
 
 /** Headline, line by line; `em` words are set in italic. */
 const headline: { word: string; em?: boolean }[][] = [
-  [{ word: "Rule" }, { word: "your" }],
-  [{ word: "everyday.", em: true }],
+  [{ word: "For" }, { word: "those" }, { word: "who" }, { word: "dare" }],
 ];
 
 /**
@@ -137,15 +136,11 @@ export default function OriginalsHero({
         className="absolute inset-x-0 bottom-0 top-0 z-10 flex flex-col justify-between gap-6 px-6 pb-10 pt-20 will-change-transform sm:gap-10 sm:px-10 sm:pb-16 md:top-auto md:justify-end md:pt-28 lg:flex-row lg:items-end lg:justify-between lg:px-16"
       >
         <div className="max-w-3xl">
-          <p className="rise-in rise-in-1 inline-flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.3em] text-white/80">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping-slow rounded-full bg-white/70" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
-            </span>
-            Everyday clothing · Nepal
+          <p className="rise-in rise-in-1 text-[11px] font-semibold uppercase tracking-[0.25em] text-white/90 sm:text-xs">
+            Rule.clo
           </p>
 
-          <h1 className="mt-4 font-hero text-[clamp(2.75rem,7vw,5.75rem)] font-normal leading-[0.98] tracking-[-0.015em] text-white">
+          <h1 className="hero-condensed mt-3 text-[clamp(2.75rem,6.5vw,5.5rem)] text-white">
             {/* The page's main heading names the brand for search engines and screen readers; the design shows only the line. */}
             <span className="sr-only">RULE: </span>
             {headline.map((line, li) => (
@@ -168,10 +163,10 @@ export default function OriginalsHero({
           </h1>
 
           <p
-            className="rise-in mt-5 max-w-md text-[15px] leading-relaxed text-white/80"
+            className="rise-in mt-4 max-w-xl text-[13px] font-medium uppercase tracking-[0.08em] text-white/90 sm:text-base"
             style={{ animationDelay: "0.75s" }}
           >
-            Clean cuts, solid fabrics and staples made to be worn hard and often.
+            Breaking the norms. Setting the standard.
           </p>
 
           <div
