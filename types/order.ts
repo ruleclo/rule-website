@@ -23,7 +23,7 @@ export interface OrderAddress {
   /** The customer's full address, as they typed it. */
   street: string;
   country: string;
-  /** The Upaya hub location chosen at checkout, passed on to Karmify for booking. */
+  /** The Upaya hub location chosen at checkout, passed on to Rulify for booking. */
   upayaAreaId?: number;
   upayaLocationId?: number;
   upayaAreaTitle?: string;

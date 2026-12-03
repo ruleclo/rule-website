@@ -16,13 +16,13 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#080605] text-white">
+    <div className="flex flex-col min-h-screen bg-[#080808] text-white">
       <header className="flex items-center justify-center h-14 border-b border-white/5">
         <Link
           href="/"
           className="text-base font-extrabold tracking-[0.22em] uppercase text-white hover:text-white/70 transition-colors"
         >
-          KARMALU
+          RULE
         </Link>
       </header>
 
@@ -47,7 +47,7 @@ export default function GlobalError({
         <div className="flex flex-col sm:flex-row items-center gap-3">
           <button
             onClick={reset}
-            className="px-7 py-3 rounded-full bg-white text-[#080605] text-sm font-bold uppercase tracking-widest hover:bg-white/85 transition-colors"
+            className="px-7 py-3 rounded-full bg-white text-[#080808] text-sm font-bold uppercase tracking-widest hover:bg-white/85 transition-colors"
           >
             Try again
           </button>
@@ -62,7 +62,7 @@ export default function GlobalError({
 
       <footer className="px-6 py-5 flex items-center justify-center border-t border-white/5">
         <p className="text-[9px] font-semibold tracking-[0.3em] uppercase text-white/15">
-          © {new Date().getFullYear()} KARMALU · Two collections, one soul
+          © {new Date().getFullYear()} RULE · Two collections, one soul
         </p>
       </footer>
     </div>

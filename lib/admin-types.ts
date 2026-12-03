@@ -23,7 +23,7 @@ export interface AdminProductInput {
   /** Live try-on; null = none. Left out (undefined) when the database has no try-on column yet. */
   tryOn?: TryOn | null;
   status: ProductStatus;
-  /** Set when the product was started from a Karmify suggestion, so both apps stay linked. */
+  /** Set when the product was started from a Rulify suggestion, so both apps stay linked. */
   karmifyProductId?: string | null;
 }
 

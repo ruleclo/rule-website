@@ -7,9 +7,9 @@ const RETRY_WAITS_MS = [0, 2_000, 5_000];
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
- * Hands a saved order to Karmify, where it appears with the Website tag.
- * Repeating is safe because Karmify ignores an order id it already has. Never
- * throws: the customer's order is already saved, and Karmify's Sync Website
+ * Hands a saved order to Rulify, where it appears with the Website tag.
+ * Repeating is safe because Rulify ignores an order id it already has. Never
+ * throws: the customer's order is already saved, and Rulify's Sync Website
  * button picks up anything that couldn't be delivered here.
  */
 export async function sendOrderToKarmify(order: Order) {
@@ -65,14 +65,14 @@ type ProductForKarmify = {
   image: string | null;
   sizes: string[];
   colors: string[];
-  /** Which shop the product belongs to, so Karmify files it under the right one. */
+  /** Which shop the product belongs to, so Rulify files it under the right one. */
   shop: "originals" | "decor";
 };
 
 /**
- * Keeps Karmify's product in step with the admin: same name, price and photo,
- * created there (stock 0) if missing. Returns Karmify's product id, or null if
- * Karmify couldn't be reached. Never throws: the website save already happened.
+ * Keeps Rulify's product in step with the admin: same name, price and photo,
+ * created there (stock 0) if missing. Returns Rulify's product id, or null if
+ * Rulify couldn't be reached. Never throws: the website save already happened.
  */
 export async function syncProductToKarmify(product: ProductForKarmify): Promise<string | null> {
   const ordersUrl = process.env.KARMIFY_ORDERS_URL;
@@ -120,7 +120,7 @@ export type KarmifyProduct = {
 };
 
 /**
- * Which products show Karmify's live stock (KARMIFY_LIVE_STOCK): "true" = all of
+ * Which products show Rulify's live stock (KARMIFY_LIVE_STOCK): "true" = all of
  * them; a comma-separated list of URL names (e.g. "pu-leather-jacket") = only
  * those, to try it before every product's stock is entered; "false"/unset = none.
  */
@@ -142,7 +142,7 @@ export function liveStockFor(slug: string) {
 }
 
 /**
- * Karmify's active products, or why they couldn't be read (shown in the admin and
+ * Rulify's active products, or why they couldn't be read (shown in the admin and
  * logged). Pages use a copy up to 30 s old; checkout passes `fresh` for right now.
  */
 export async function fetchKarmifyProducts({ fresh = false }: { fresh?: boolean } = {}): Promise<
@@ -155,23 +155,23 @@ export async function fetchKarmifyProducts({ fresh = false }: { fresh?: boolean 
   try {
     const res = await fetch(new URL("/api/website-products", ordersUrl), {
       headers: { Authorization: `Bearer ${secret}` },
-      // Karmify can take a few seconds when it has been idle.
+      // Rulify can take a few seconds when it has been idle.
       signal: AbortSignal.timeout(10_000),
       ...(fresh ? { cache: "no-store" as const } : { next: { revalidate: 30, tags: ["karmify-stock"] } }),
     });
     if (res.ok) return { products: ((await res.json()) as { products: KarmifyProduct[] }).products };
     problem =
       res.status === 401
-        ? "Karmify refused the secret (401): KARMIFY_WEBSITE_SECRET must equal Karmify's WEBSITE_ORDERS_SECRET"
-        : `Karmify answered ${res.status}`;
+        ? "Rulify refused the secret (401): KARMIFY_WEBSITE_SECRET must equal Rulify's WEBSITE_ORDERS_SECRET"
+        : `Rulify answered ${res.status}`;
   } catch (error) {
-    problem = error instanceof Error && error.name === "TimeoutError" ? "Karmify didn't answer within 10 seconds" : `Karmify couldn't be reached (${error instanceof Error ? error.message : "network error"})`;
+    problem = error instanceof Error && error.name === "TimeoutError" ? "Rulify didn't answer within 10 seconds" : `Rulify couldn't be reached (${error instanceof Error ? error.message : "network error"})`;
   }
   console.error("[karmify] product list unavailable:", problem);
   return { products: null, problem };
 }
 
-/** Karmify's active products, or null if they can't be read right now. */
+/** Rulify's active products, or null if they can't be read right now. */
 export async function listKarmifyProducts(options: { fresh?: boolean } = {}): Promise<KarmifyProduct[] | null> {
   return (await fetchKarmifyProducts(options)).products;
 }
@@ -179,7 +179,7 @@ export async function listKarmifyProducts(options: { fresh?: boolean } = {}): Pr
 /** Letters and digits only, lower-cased, for comparing names across the two apps. */
 export const nameKey = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
 
-/** The Karmify product a website product is linked to (by stored id, else SKU = URL name). */
+/** The Rulify product a website product is linked to (by stored id, else SKU = URL name). */
 export function karmifyMatch(list: KarmifyProduct[], product: { karmifyProductId?: string; slug: string }) {
   return (
     (product.karmifyProductId ? list.find((k) => k.id === product.karmifyProductId) : undefined) ??

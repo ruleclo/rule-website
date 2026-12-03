@@ -22,7 +22,7 @@ export default async function AdminProductsPage() {
   const error = products.error ?? categories.error;
   const rows = (products.data ?? []) as ProductRow[];
 
-  // Products added in Karmify that the website doesn't have yet: not linked,
+  // Products added in Rulify that the website doesn't have yet: not linked,
   // no website URL name equal to their SKU, and no website product of the same name.
   const linked = new Set(rows.map((r) => r.karmify_product_id).filter(Boolean));
   const slugs = new Set(rows.map((r) => r.slug));
@@ -71,11 +71,11 @@ export default async function AdminProductsPage() {
       {suggestions.length > 0 && (
         <section aria-labelledby="karmify-suggestions" className="mt-10 rounded-3xl border border-emerald-200 bg-emerald-50 p-5">
           <h2 id="karmify-suggestions" className="font-semibold text-emerald-900">
-            In Karmify, not on the website yet{" "}
+            In Rulify, not on the website yet{" "}
             <span className="font-normal text-emerald-800/60">({suggestions.length})</span>
           </h2>
           <p className="mt-0.5 text-xs text-emerald-900/70">
-            These products were added in Karmify&apos;s inventory. Add one to the shop and it stays linked, so stock
+            These products were added in Rulify&apos;s inventory. Add one to the shop and it stays linked, so stock
             and names line up.
           </p>
           <ul className="mt-4 divide-y divide-emerald-100 rounded-2xl bg-white ring-1 ring-emerald-100">
@@ -97,7 +97,7 @@ export default async function AdminProductsPage() {
       )}
       {karmifyProducts === null && (
         <p className="mt-6 text-xs text-black/55">
-          Couldn&apos;t reach Karmify, so products added there can&apos;t be suggested right now.
+          Couldn&apos;t reach Rulify, so products added there can&apos;t be suggested right now.
           {karmify.problem && <span className="block mt-1">Reason: {karmify.problem}.</span>}
         </p>
       )}

@@ -1,5 +1,5 @@
 /**
- * Currency formatting for KARMALU (Nepal — Nepalese Rupees).
+ * Currency formatting for RULE (Nepal — Nepalese Rupees).
  *
  * All catalog prices are stored as plain NPR numbers. Render them through
  * `formatNpr` so the whole site shows a single, consistent currency:

@@ -1,25 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  /* KARMALU core palette */
-  --color-cherry: #9E2A2B;
-  --color-cherry-dark: #7a1f20;
-  --color-cherry-light: #c44647;
-  --color-beige: #F5F0E6;
-  --color-cream: #FFF9F0;
-  --color-ink: #2D2A24;
-  --color-ink-muted: #6b6560;
+  /* RULE core palette */
+  --color-cherry: #2b2b2b;
+  --color-cherry-dark: #141414;
+  --color-cherry-light: #555555;
+  --color-beige: #f0f0f0;
+  --color-cream: #fafafa;
+  --color-ink: #222222;
+  --color-ink-muted: #666666;
   --color-surface: #ffffff;
 
   /* Living & Decor — champagne gold */
-  --color-gold: #C9A24B;
-  --color-gold-dark: #a8842f;
-  --color-gold-light: #ddc07e;
+  --color-gold: #9a9a9a;
+  --color-gold-dark: #7a7a7a;
+  --color-gold-light: #c4c4c4;
 
   /* Dark surfaces — premium gallery / category pages */
-  --color-dark: #0e0b09;
-  --color-dark-surface: #1c1814;
-  --color-dark-charcoal: #1a1714;
+  --color-dark: #0b0b0b;
+  --color-dark-surface: #1c1c1c;
+  --color-dark-charcoal: #1a1a1a;
   --color-dark-muted: rgba(255,255,255,0.35);
 
   --font-display: var(--font-plus-jakarta);
@@ -31,20 +31,20 @@
   --radius-card: 1.25rem;
   --radius-btn: 9999px;
 
-  --shadow-card: 0 4px 24px 0 rgba(45,42,36,0.08);
-  --shadow-card-hover: 0 12px 40px 0 rgba(45,42,36,0.16);
+  --shadow-card: 0 4px 24px 0 rgba(34,34,34,0.08);
+  --shadow-card-hover: 0 12px 40px 0 rgba(34,34,34,0.16);
 
   /* Landing page — "two worlds" portals */
-  --color-noir: #080605;
+  --color-noir: #080808;
   --color-world-decor: var(--color-gold);
-  --color-world-decor-soft: rgba(201,162,75,0.15);
-  --color-world-originals: #59634a;
-  --color-world-originals-soft: rgba(89,99,74,0.18);
+  --color-world-decor-soft: rgba(154,154,154,0.15);
+  --color-world-originals: #3d3d3d;
+  --color-world-originals-soft: rgba(61,61,61,0.18);
 }
 
 @layer utilities {
   .world-overlay {
-    background: linear-gradient(to top, rgba(8,6,5,0.95) 0%, rgba(8,6,5,0.45) 50%, rgba(8,6,5,0.15) 100%);
+    background: linear-gradient(to top, rgba(8,8,8,0.95) 0%, rgba(8,8,8,0.45) 50%, rgba(8,8,8,0.15) 100%);
   }
 }
 
@@ -76,7 +76,7 @@ body {
   --brand: var(--color-cherry);
   --brand-dark: var(--color-cherry-dark);
   --brand-light: var(--color-cherry-light);
-  --brand-soft: rgba(158, 42, 43, 0.10);
+  --brand-soft: rgba(43, 43, 43, 0.10);
   --brand-contrast: #ffffff;
   --page-bg: var(--color-cream);
 
@@ -90,23 +90,23 @@ body {
 /* ── Brand themes (set on a wrapper element) ── */
 .theme-decor {
   /* Reference design language: warm champagne-gold primary, teal accent,
-     sage neutrals on a warm off-white ground (mirrors Karmalu-web-main). */
-  --brand: #E5CB90;          /* champagne gold */
-  --brand-dark: #c9a969;
-  --brand-light: #efdcae;
-  --brand-soft: rgba(229, 203, 144, 0.15);
-  --brand-contrast: #2D2A24;
-  --page-bg: #fbfaf7;        /* warm off-white */
+     sage neutrals on a warm off-white ground (mirrors Rule-web-main). */
+  --brand: #d4d4d4;          /* champagne gold */
+  --brand-dark: #b0b0b0;
+  --brand-light: #e4e4e4;
+  --brand-soft: rgba(212, 212, 212, 0.15);
+  --brand-contrast: #222222;
+  --page-bg: #fafafa;        /* warm off-white */
 
   /* Secondary teal accent for eyebrows, links & sparing pops */
-  --decor-accent: #2f6f73;
-  --decor-accent-soft: rgba(47, 111, 115, 0.10);
-  --decor-secondary: #eef3ef; /* sage-tinted card / alt sections */
-  --decor-border: #dce4dd;
+  --decor-accent: #3d3d3d;
+  --decor-accent-soft: rgba(61, 61, 61, 0.10);
+  --decor-secondary: #efefef; /* sage-tinted card / alt sections */
+  --decor-border: #dddddd;
 
   /* Calmer, cooler ink to match the reference's foreground/muted tones */
-  --color-ink: #1f2723;
-  --color-ink-muted: #61706a;
+  --color-ink: #1f1f1f;
+  --color-ink-muted: #666666;
   --color-surface: #ffffff;
 }
 
@@ -135,22 +135,22 @@ body {
 
 .theme-originals {
   /* Warm neutrals and olive accents for an everyday clothing collection. */
-  --brand: #59634a;
-  --brand-dark: #414a36;
-  --brand-light: #778367;
-  --brand-soft: rgba(89, 99, 74, 0.10);
+  --brand: #3d3d3d;
+  --brand-dark: #1f1f1f;
+  --brand-light: #6b6b6b;
+  --brand-soft: rgba(61, 61, 61, 0.10);
   --brand-contrast: #ffffff;
   --page-bg: #ffffff;
 
   --aw-bg: #ffffff;        /* White — main background            */
-  --aw-secondary: #f7f4f2; /* Soft off-white — cards, alt sections */
-  --aw-accent: #14100f;    /* Near-black — dark surfaces          */
-  --aw-highlight: #59634a; /* Olive — primary CTAs & accents */
-  --aw-accent-warm: #3a3230; /* Charcoal — secondary accent       */
-  --aw-cherry: #59634a;    /* Olive — sparing accent               */
-  --aw-maroon: #414a36;    /* Deep olive — hover state             */
-  --aw-ink: #14100f;       /* Near-black — body text              */
-  --aw-ink-muted: rgba(20,16,15,0.62);
+  --aw-secondary: #f4f4f4; /* Soft off-white — cards, alt sections */
+  --aw-accent: #111111;    /* Near-black — dark surfaces          */
+  --aw-highlight: #3d3d3d; /* Olive — primary CTAs & accents */
+  --aw-accent-warm: #333333; /* Charcoal — secondary accent       */
+  --aw-cherry: #3d3d3d;    /* Olive — sparing accent               */
+  --aw-maroon: #1f1f1f;    /* Deep olive — hover state             */
+  --aw-ink: #111111;       /* Near-black — body text              */
+  --aw-ink-muted: rgba(17,17,17,0.62);
 }
 
 /* Clean geometric display headings for Originals only */
@@ -456,7 +456,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 .animate-blob-slow { animation: blob-drift 26s ease-in-out infinite reverse; }
 
-/* "A little more Karmalu." + newsletter only: realistic drifting light. A
+/* "A little more Rule." + newsletter only: realistic drifting light. A
    many-stop gradient traces a smooth, blur-like falloff with no visible edge,
    and the glow wanders faster while gently breathing in size and brightness. */
 .real-glow {
@@ -604,12 +604,12 @@ html.cube-vt::view-transition-new(root) {
 .bento-orb-gold {
   top: -25vmax;
   left: -20vmax;
-  background: radial-gradient(circle, rgba(201, 162, 75, 0.7), transparent 62%);
+  background: radial-gradient(circle, rgba(154, 154, 154, 0.7), transparent 62%);
 }
 .bento-orb-olive {
   bottom: -25vmax;
   right: -20vmax;
-  background: radial-gradient(circle, rgba(89, 99, 74, 0.75), transparent 62%);
+  background: radial-gradient(circle, rgba(61, 61, 61, 0.75), transparent 62%);
   animation-direction: reverse, normal;
 }
 @keyframes bento-orb-drift {
@@ -695,12 +695,12 @@ html.cube-vt::view-transition-new(root) {
 .loader-orb-gold {
   top: -28vmax;
   left: -22vmax;
-  background: radial-gradient(circle, rgba(201, 162, 75, 0.38), transparent 62%);
+  background: radial-gradient(circle, rgba(154, 154, 154, 0.38), transparent 62%);
 }
 .loader-orb-olive {
   bottom: -28vmax;
   right: -22vmax;
-  background: radial-gradient(circle, rgba(89, 99, 74, 0.5), transparent 62%);
+  background: radial-gradient(circle, rgba(61, 61, 61, 0.5), transparent 62%);
   animation-delay: -4.5s;
 }
 @keyframes loader-orb {
@@ -805,7 +805,7 @@ html.cube-vt::view-transition-new(root) {
   .skeleton {
     position: relative;
     overflow: hidden;
-    background-color: rgba(20, 16, 15, 0.06);
+    background-color: rgba(17, 17, 17, 0.06);
   }
   .skeleton::after {
   content: "";
@@ -871,7 +871,7 @@ html.cube-vt::view-transition-new(root) {
    A simple solid arrow (white outline, so it shows on dark photos too); over
    anything clickable the same arrow turns the brand olive. It's the browser's
    own cursor with a custom image, so it never lags. Text fields keep the text
-   cursor. The admin uses it too, and Karmify has a copy in its globals.css. */
+   cursor. The admin uses it too, and Rulify has a copy in its globals.css. */
 html.shop-cursor {
   --cursor-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M4 3.5 21.2 12.4 12.5 14.5 8.6 22.6Z' fill='%23141414' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 4 4, auto;
   --cursor-hand: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M4 3.5 21.2 12.4 12.5 14.5 8.6 22.6Z' fill='%2359634a' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 4 4, pointer;

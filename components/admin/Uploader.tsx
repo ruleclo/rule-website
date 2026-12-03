@@ -133,7 +133,7 @@ export default function Uploader({
         }}
         className={`flex w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed text-center transition ${
           compact ? "gap-1 px-4 py-5" : "gap-2 px-6 py-10"
-        } ${dragging ? "border-[#59634a] bg-[#59634a]/5" : "border-black/15 bg-white hover:border-black/30"}`}
+        } ${dragging ? "border-[#3d3d3d] bg-[#3d3d3d]/5" : "border-black/15 bg-white hover:border-black/30"}`}
       >
         <span className="text-sm font-medium">Drop photos or videos here, or click to choose</span>
         <span className="text-xs text-black/55">
@@ -166,7 +166,7 @@ export default function Uploader({
                 <p className="mt-1 text-red-600">{j.error}</p>
               ) : (
                 <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-black/[0.06]">
-                  <div className="h-full rounded-full bg-[#59634a] transition-[width]" style={{ width: `${j.progress}%` }} />
+                  <div className="h-full rounded-full bg-[#3d3d3d] transition-[width]" style={{ width: `${j.progress}%` }} />
                 </div>
               )}
             </li>

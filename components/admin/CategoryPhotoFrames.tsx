@@ -63,7 +63,7 @@ function originalsStage(siteWidth: number, hasTagline: boolean) {
 const decorCard = (
   <Overlay
     siteWidth={331}
-    gradient="bg-gradient-to-t from-[#14100f]/65 via-[#14100f]/10 to-transparent"
+    gradient="bg-gradient-to-t from-[#111111]/65 via-[#111111]/10 to-transparent"
     marks={[
       { left: 20, bottom: 62, w: 70, h: 9, className: SOFT },
       { left: 20, bottom: 22, w: 150, h: 28, className: TEXT },

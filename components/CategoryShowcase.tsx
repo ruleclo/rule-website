@@ -180,7 +180,7 @@ export default function CategoryShowcase({ categories, basePath }: { categories:
           {pill && (
             <span
               aria-hidden
-              className="absolute inset-x-0 top-0 rounded-2xl bg-white shadow-[0_18px_40px_-22px_rgba(20,16,15,0.35)] ring-1 ring-[var(--aw-ink)]/[0.04] transition-[transform,height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              className="absolute inset-x-0 top-0 rounded-2xl bg-white shadow-[0_18px_40px_-22px_rgba(17,17,17,0.35)] ring-1 ring-[var(--aw-ink)]/[0.04] transition-[transform,height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
               style={{ transform: `translateY(${pill.top}px)`, height: pill.height }}
             />
           )}

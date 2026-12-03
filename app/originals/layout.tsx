@@ -7,10 +7,10 @@ import { SHOP_HOME_TITLE } from "@/lib/seo";
 export const metadata: Metadata = {
   title: {
     default: SHOP_HOME_TITLE.originals,
-    template: "%s | KARMALU Originals",
+    template: "%s | RULE",
   },
   description:
-    "KARMALU Originals is a Nepali clothing brand: everyday hoodies, sweatshirts, jackets, denim, tees and trousers for men and women, delivered across Nepal.",
+    "RULE is a Nepali clothing brand: everyday hoodies, sweatshirts, jackets, denim, tees and trousers for men and women, delivered across Nepal.",
 };
 
 export default function OriginalsLayout({

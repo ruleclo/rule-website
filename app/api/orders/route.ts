@@ -140,7 +140,7 @@ export async function POST(req: Request) {
     );
   }
 
-  // Live stock: nothing sells beyond what Karmify has right now. If Karmify
+  // Live stock: nothing sells beyond what Rulify has right now. If Rulify
   // can't be reached the order still goes through (the team confirms by phone).
   if (liveStockOn()) {
     const live = await listKarmifyProducts({ fresh: true });
@@ -224,7 +224,7 @@ export async function POST(req: Request) {
       supabase,
     );
 
-    // Runs after the reply, so the customer never waits on Karmify.
+    // Runs after the reply, so the customer never waits on Rulify.
     after(() => sendOrderToKarmify(order));
 
     return NextResponse.json(

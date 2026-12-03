@@ -1,6 +1,6 @@
 # 05 — Component Specs
 
-> **Historical Phase 1 spec.** "Active Wear" is now **Karmalu Originals** at `/originals` (old `/activewear` links redirect). Current types are `Product` and `Category` in `types/index.ts`, and the live catalogue comes from Supabase via `/admin` (see `07_admin.md`).
+> **Historical Phase 1 spec.** "Active Wear" is now **Rule** at `/originals` (old `/activewear` links redirect). Current types are `Product` and `Category` in `types/index.ts`, and the live catalogue comes from Supabase via `/admin` (see `07_admin.md`).
 
 All components in `components/`. Use Tailwind tokens, not raw hex.
 
@@ -30,13 +30,13 @@ All components in `components/`. Use Tailwind tokens, not raw hex.
 ## Navbar
 **File:** `components/Navbar.tsx`
 - Sticky top, cream/translucent background, subtle bottom border.
-- Left: **KARMALU** logo (links to `/`).
+- Left: **RULE** logo (links to `/`).
 - Right: links → `Living & Decor` (`/living-decor`), `Originals` (`/originals`).
 - Responsive: collapse to a simple menu on mobile (hamburger or stacked).
 
 ## Footer
 **File:** `components/Footer.tsx`
-- Brand name + tagline + `© {year} KARMALU`.
+- Brand name + tagline + `© {year} RULE`.
 - Muted text, centered or simple columns.
 
 ## ProductCard

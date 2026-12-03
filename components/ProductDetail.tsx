@@ -119,7 +119,7 @@ export default async function ProductDetail({
 
             <div className="mt-6 flex items-center gap-3 lg:mt-8">
               <p className="text-[10px] font-medium uppercase tracking-[0.25em] text-[var(--aw-ink-muted)]">
-                Karmalu Originals
+                Rule
               </p>
               {product.badge && (
                 <span className="border border-[var(--aw-ink)]/15 px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.18em] text-[var(--aw-ink)]">

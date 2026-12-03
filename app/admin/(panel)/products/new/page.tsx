@@ -15,7 +15,7 @@ export default async function NewProductPage({ searchParams }: { searchParams: P
     karmify ? listKarmifyProducts() : Promise.resolve(null),
   ]);
 
-  // Started from a Karmify suggestion: take its name and price, and link the two.
+  // Started from a Rulify suggestion: take its name and price, and link the two.
   const source = karmifyProducts?.find((p) => p.id === karmify);
   const initial: AdminProductInput = source
     ? { ...emptyProduct, name: source.name, slug: slugify(source.name), price: source.price, karmifyProductId: source.id }

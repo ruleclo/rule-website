@@ -84,7 +84,7 @@ export default function BrandNavbar() {
         overHero
           ? "bg-white/[0.08] backdrop-blur-2xl"
           : scrolled
-            ? "backdrop-blur-xs bg-[var(--page-bg)]/85 border-b border-[var(--color-ink)]/10 shadow-[0_4px_24px_-12px_rgba(45,42,36,0.25)]"
+            ? "backdrop-blur-xs bg-[var(--page-bg)]/85 border-b border-[var(--color-ink)]/10 shadow-[0_4px_24px_-12px_rgba(34,34,34,0.25)]"
             : "backdrop-blur-xs bg-[var(--page-bg)]/60 border-b border-transparent"
       }`}
     >
@@ -98,10 +98,10 @@ export default function BrandNavbar() {
         <Link href={basePath || "/"} className="group flex items-center gap-2.5 shrink-0">
           {brand === "originals" ? (
             <Image
-              src="/logos/karmalu%20originals%20logo.png"
-              alt="Karmalu Originals"
-              width={1845}
-              height={553}
+              src="/logos/rule-logo.svg"
+              alt="Rule"
+              width={1517}
+              height={380}
               sizes="160px"
               priority
               className={`h-auto w-36 transition-[transform,filter] duration-300 group-hover:scale-[1.03] sm:w-40 ${
@@ -112,7 +112,7 @@ export default function BrandNavbar() {
             <>
               <span className="relative inline-flex items-center">
                 <span className="font-display text-lg font-extrabold tracking-[0.14em] uppercase text-[var(--color-ink)] sm:text-xl">
-                  KARMALU
+                  RULE
                 </span>
                 <span className="ml-0.5 w-1.5 h-1.5 rounded-full bg-[var(--brand)] translate-y-1.5 transition-transform duration-300 group-hover:scale-150" />
               </span>

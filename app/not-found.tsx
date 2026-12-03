@@ -16,7 +16,7 @@ export default function NotFound() {
           className="pl-[0.22em] text-base font-extrabold uppercase tracking-[0.22em] text-white transition-colors hover:text-white/70"
           style={{ fontFamily: "var(--font-display)" }}
         >
-          KARMALU
+          RULE
         </Link>
       </header>
 
@@ -29,14 +29,14 @@ export default function NotFound() {
             ? []
             : [
                 { href: "/living-decor", label: "Living & Decor" },
-                { href: "/originals", label: "Karmalu Originals" },
+                { href: "/originals", label: "Rule" },
               ]
         }
       />
 
       <footer className="relative z-10 flex items-center justify-center border-t border-white/5 px-6 py-5">
         <p className="text-[9px] font-semibold uppercase tracking-[0.3em] text-white/20">
-          © {new Date().getFullYear()} KARMALU · Two collections, one soul
+          © {new Date().getFullYear()} RULE · Two collections, one soul
         </p>
       </footer>
     </div>

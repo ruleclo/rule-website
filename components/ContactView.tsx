@@ -11,7 +11,7 @@ const PHONE_DISPLAY = "+977 9768990584";
 const PHONE_TEL = "+9779768990584";
 const LOCATION = "Teku, Kathmandu";
 /** What Google Maps searches for — the shop's listing name plus area. */
-const MAP_QUERY = "Karmalu Living & Decor, Teku, Kathmandu";
+const MAP_QUERY = "Rule Living & Decor, Teku, Kathmandu";
 const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_QUERY)}`;
 const MAP_EMBED = `https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&output=embed`;
 const WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP_BUSINESS_NUMBER ?? "").replace(/\D/g, "");
@@ -21,7 +21,7 @@ const TOPICS = ["An order", "Sizing & fit", "Collaboration", "Something else"] a
 const SOCIALS = [
   { label: "Instagram", handle: "@karmalu_originals", href: "https://www.instagram.com/karmalu_originals/" },
   { label: "TikTok", handle: "@karmalu.originals", href: "https://www.tiktok.com/@karmalu.originals" },
-  { label: "Facebook", handle: "Karmalu Originals", href: "https://www.facebook.com/profile.php?id=61594093221355" },
+  { label: "Facebook", handle: "Rule", href: "https://www.facebook.com/profile.php?id=61594093221355" },
 ];
 
 /** Input with a label that floats up on focus / when filled. */
@@ -80,7 +80,7 @@ function ContactCard({
   };
 
   return (
-    <div className="group relative flex h-full flex-col rounded-3xl border border-[var(--color-ink)]/8 bg-white p-6 transition-all duration-500 hover:-translate-y-1.5 hover:border-transparent hover:shadow-[0_24px_60px_-28px_rgba(20,16,15,0.35)]">
+    <div className="group relative flex h-full flex-col rounded-3xl border border-[var(--color-ink)]/8 bg-white p-6 transition-all duration-500 hover:-translate-y-1.5 hover:border-transparent hover:shadow-[0_24px_60px_-28px_rgba(17,17,17,0.35)]">
       <div className="flex items-start justify-between gap-3">
         <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--brand-soft)] text-[var(--color-ink)] transition-all duration-500 group-hover:rotate-[-8deg] group-hover:scale-110 group-hover:bg-[var(--brand)] group-hover:text-[var(--brand-contrast)]">
           {icon}
@@ -125,7 +125,7 @@ export default function ContactView() {
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const body = [
-      `Hi Karmalu ${label}!`,
+      `Hi Rule ${label}!`,
       `Topic: ${topic}`,
       `Name: ${form.name}`,
       ...(form.email ? [`Email: ${form.email}`] : []),
@@ -264,7 +264,7 @@ export default function ContactView() {
       {/* ── Form + map ── */}
       <section className="grid gap-6 px-5 py-14 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8 lg:px-14 lg:py-20">
         <Reveal>
-          <div className="rounded-[2rem] border border-[var(--color-ink)]/8 bg-white p-6 shadow-[0_30px_80px_-50px_rgba(20,16,15,0.45)] sm:p-10">
+          <div className="rounded-[2rem] border border-[var(--color-ink)]/8 bg-white p-6 shadow-[0_30px_80px_-50px_rgba(17,17,17,0.45)] sm:p-10">
             {sent ? (
               <div className="animate-fade-in-up flex flex-col items-center gap-4 py-12 text-center">
                 <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-[var(--brand)] text-[var(--brand-contrast)]">

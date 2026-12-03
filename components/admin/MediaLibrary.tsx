@@ -64,7 +64,7 @@ export default function MediaLibrary({ initial }: { initial: MediaAsset[] }) {
               type="button"
               onClick={() => setFilter(f)}
               className={`rounded-xl px-3.5 py-2 text-sm font-medium transition ${
-                filter === f ? "bg-[#14100f] text-white" : "text-black/60 hover:text-black"
+                filter === f ? "bg-[#111111] text-white" : "text-black/60 hover:text-black"
               }`}
             >
               {f === "all" ? `All (${assets.length})` : f === "image" ? "Photos" : "Videos"}

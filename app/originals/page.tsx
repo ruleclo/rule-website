@@ -5,7 +5,7 @@ import { organizationJsonLd, shopPageMeta, websiteJsonLd } from "@/lib/seo";
 export async function generateMetadata() {
   return shopPageMeta("originals", {
     description:
-      "KARMALU Originals is a Nepali clothing brand: everyday hoodies, sweatshirts, jackets, denim, tees and trousers for men and women, delivered across Nepal.",
+      "RULE is a Nepali clothing brand: everyday hoodies, sweatshirts, jackets, denim, tees and trousers for men and women, delivered across Nepal.",
   });
 }
 

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: { default: "Admin", template: "%s | KARMALU Admin" },
+  title: { default: "Admin", template: "%s | RULE Admin" },
   robots: { index: false, follow: false },
 };
 
 export default function AdminRootLayout({ children }: { children: React.ReactNode }) {
-  return <div className="min-h-screen bg-[#f6f5f2] text-[#14100f]">{children}</div>;
+  return <div className="min-h-screen bg-[#f5f5f5] text-[#111111]">{children}</div>;
 }

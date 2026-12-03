@@ -15,7 +15,7 @@ export default function DecorProductActions({ product }: { product: Product }) {
   const wished = wishlist.has(product.id);
   const [bagNote, setBagNote] = useState<string | null>(null);
 
-  // Live stock from Karmify, when it's on for this product (null = not tracked).
+  // Live stock from Rulify, when it's on for this product (null = not tracked).
   const left = stockLeft(product.stock);
   const soldOut = left === 0;
 

@@ -203,7 +203,7 @@ export default async function DecorProductDetail({
         <ProductImage
           preset="banner"
           src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1600&q=80"
-          alt="KARMALU Living & Decor — crafted for real life"
+          alt="RULE Living & Decor — crafted for real life"
           fill
           className="object-cover object-center"
         />

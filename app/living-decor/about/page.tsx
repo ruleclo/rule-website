@@ -10,7 +10,7 @@ export default function DecorAboutPage() {
         eyebrow: "Our story",
         title: "Crafting warmth, one piece at a time",
         intro:
-          "KARMALU Living & Decor began with a simple belief — that a home should feel as good as it looks. We source organic textures and golden tones that bring quiet warmth to everyday living.",
+          "RULE Living & Decor began with a simple belief — that a home should feel as good as it looks. We source organic textures and golden tones that bring quiet warmth to everyday living.",
         image:
           "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1200&q=80",
         story: [

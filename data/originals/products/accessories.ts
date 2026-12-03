@@ -73,8 +73,8 @@ export const accessoriesProducts: Product[] = [
     price: 32,
     sizes: ["One size"],
     colors: [
-      { hex: "#1B1716", label: "Noir" },
-      { hex: "#EDEBDE", label: "Cotton" },
+      { hex: "#1a1a1a", label: "Noir" },
+      { hex: "#ebebeb", label: "Cotton" },
     ],
     image:
       "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=900&h=1125&fit=crop&q=80",

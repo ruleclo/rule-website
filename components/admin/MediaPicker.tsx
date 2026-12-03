@@ -52,7 +52,7 @@ export default function MediaPicker({
         aria-modal="true"
         aria-label="Add photos and videos"
         onClick={(e) => e.stopPropagation()}
-        className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-3xl bg-[#f6f5f2] sm:rounded-3xl"
+        className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-3xl bg-[#f5f5f5] sm:rounded-3xl"
       >
         <div className="flex items-center justify-between gap-4 border-b border-black/[0.07] bg-white px-6 py-4">
           <h2 className="font-semibold">Add photos &amp; videos</h2>
@@ -86,12 +86,12 @@ export default function MediaPicker({
                       onClick={() => toggle(a.id)}
                       aria-pressed={order >= 0}
                       className={`relative block w-full overflow-hidden rounded-xl ring-offset-2 transition ${
-                        order >= 0 ? "ring-2 ring-[#59634a]" : "hover:opacity-85"
+                        order >= 0 ? "ring-2 ring-[#3d3d3d]" : "hover:opacity-85"
                       }`}
                     >
                       <MediaThumb url={a.url} type={a.type} className="aspect-square" />
                       {order >= 0 && (
-                        <span className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-[#59634a] text-xs font-semibold text-white">
+                        <span className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-[#3d3d3d] text-xs font-semibold text-white">
                           {order + 1}
                         </span>
                       )}

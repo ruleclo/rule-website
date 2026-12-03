@@ -89,7 +89,7 @@ export default function ProductOrderManager({
               setShop(s.value);
             }}
             className={`rounded-xl px-3.5 py-2 text-sm font-medium transition ${
-              shop === s.value ? "bg-[#14100f] text-white" : "text-black/60 hover:text-black"
+              shop === s.value ? "bg-[#111111] text-white" : "text-black/60 hover:text-black"
             }`}
           >
             {s.label}
@@ -128,7 +128,7 @@ export default function ProductOrderManager({
                   dragIndex === i
                     ? "border-black/[0.07] opacity-40"
                     : overIndex === i && dragIndex !== null
-                      ? "border-[#59634a] ring-1 ring-[#59634a]"
+                      ? "border-[#3d3d3d] ring-1 ring-[#3d3d3d]"
                       : "border-black/[0.07] hover:border-black/20"
                 }`}
               >
@@ -179,7 +179,7 @@ export default function ProductOrderManager({
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-black/[0.07] bg-white/95 px-5 py-3 backdrop-blur lg:left-60">
         <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3">
           <p className={`flex items-center gap-2 text-sm ${dirty ? "text-amber-700" : "text-black/55"}`}>
-            <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${pending ? "animate-ping bg-[#59634a]" : dirty ? "bg-amber-500" : "bg-emerald-500"}`} />
+            <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${pending ? "animate-ping bg-[#3d3d3d]" : dirty ? "bg-amber-500" : "bg-emerald-500"}`} />
             {pending ? "Saving…" : dirty ? "Unsaved changes" : "Saved — this is the order shoppers see"}
           </p>
           <div className="flex gap-2">

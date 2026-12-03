@@ -18,9 +18,9 @@ export const menProducts: Product[] = [
       { size: "XL", chest: 112, waist: 97, hip: 112 },
     ],
     colors: [
-      { hex: "#1B1716", label: "Noir" },
+      { hex: "#1a1a1a", label: "Noir" },
       { hex: "#810100", label: "Cherry" },
-      { hex: "#EDEBDE", label: "Cotton" },
+      { hex: "#ebebeb", label: "Cotton" },
     ],
     image: "/images/originals/men/essential-training-tee/main.jpg",
     hoverImage: "/images/originals/men/essential-training-tee/hover.webp",
@@ -56,8 +56,8 @@ export const menProducts: Product[] = [
       { size: "XL", chest: 112, waist: 97, hip: 112 },
     ],
     colors: [
-      { hex: "#2D2A24", label: "Ink" },
-      { hex: "#EDEBDE", label: "Cotton" },
+      { hex: "#222222", label: "Ink" },
+      { hex: "#ebebeb", label: "Cotton" },
     ],
     image:
       "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=900&h=1125&fit=crop&q=80",
@@ -98,7 +98,7 @@ export const menProducts: Product[] = [
     ],
     colors: [
       { hex: "#810100", label: "Cherry" },
-      { hex: "#1B1716", label: "Noir" },
+      { hex: "#1a1a1a", label: "Noir" },
     ],
     image:
       "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=900&h=1125&fit=crop&q=80",
@@ -139,7 +139,7 @@ export const menProducts: Product[] = [
       { size: "L", chest: 104, waist: 89, hip: 104 },
     ],
     colors: [
-      { hex: "#1B1716", label: "Noir" },
+      { hex: "#1a1a1a", label: "Noir" },
       { hex: "#810100", label: "Cherry" },
       { hex: "#4a3728", label: "Mocha" },
     ],

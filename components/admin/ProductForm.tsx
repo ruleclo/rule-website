@@ -240,7 +240,7 @@ export default function ProductForm({
                   aria-checked={p.brand === s.value}
                   onClick={() => setP((prev) => ({ ...prev, brand: s.value, categorySlug: "" }))}
                   className={`rounded-xl border px-4 py-2 text-sm font-medium transition ${
-                    p.brand === s.value ? "border-[#14100f] bg-[#14100f] text-white" : "border-black/12 hover:border-black/30"
+                    p.brand === s.value ? "border-[#111111] bg-[#111111] text-white" : "border-black/12 hover:border-black/30"
                   }`}
                 >
                   {s.label}
@@ -351,7 +351,7 @@ export default function ProductForm({
                 <span className="text-xs font-medium uppercase tracking-[0.12em] text-emerald-800">Shoppers see</span>
                 <span className="font-semibold">{formatNpr(p.price)}</span>
                 <span className="text-black/55 line-through">{formatNpr(p.oldPrice)}</span>
-                <span className="rounded bg-[#59634a] px-1.5 py-0.5 text-[11px] font-medium text-white">−{discount}%</span>
+                <span className="rounded bg-[#3d3d3d] px-1.5 py-0.5 text-[11px] font-medium text-white">−{discount}%</span>
                 <span className="text-emerald-800">Saves {formatNpr(p.oldPrice - p.price)}</span>
                 <button
                   type="button"
@@ -392,7 +392,7 @@ export default function ProductForm({
                     aria-pressed={on}
                     onClick={() => setSizes(on ? p.sizes.filter((x) => x !== s) : [...p.sizes, s])}
                     className={`min-w-11 rounded-xl border px-3 py-2 text-sm font-medium transition ${
-                      on ? "border-[#14100f] bg-[#14100f] text-white" : "border-black/12 hover:border-black/30"
+                      on ? "border-[#111111] bg-[#111111] text-white" : "border-black/12 hover:border-black/30"
                     }`}
                   >
                     {s}
@@ -470,7 +470,7 @@ export default function ProductForm({
             <button
               type="button"
               className={`${buttonSecondary} self-start`}
-              onClick={() => set("colors", [...p.colors, { hex: "#1B1716", label: "" }])}
+              onClick={() => set("colors", [...p.colors, { hex: "#1a1a1a", label: "" }])}
             >
               + Add colour
             </button>
@@ -576,16 +576,16 @@ export default function ProductForm({
                     }}
                     className={`group relative cursor-grab overflow-hidden rounded-xl border bg-white ${
                       dragIndex === i ? "opacity-40" : ""
-                    } ${i === 0 ? "border-[#59634a] ring-1 ring-[#59634a]" : "border-black/[0.07]"}`}
+                    } ${i === 0 ? "border-[#3d3d3d] ring-1 ring-[#3d3d3d]" : "border-black/[0.07]"}`}
                   >
                     <MediaThumb url={m.url} type={m.type} className="aspect-[4/5]" sizes="110px" />
                     {i === 0 && (
-                      <span className="absolute left-1.5 top-1.5 rounded-full bg-[#59634a] px-2 py-0.5 text-[10px] font-medium text-white">
+                      <span className="absolute left-1.5 top-1.5 rounded-full bg-[#3d3d3d] px-2 py-0.5 text-[10px] font-medium text-white">
                         Main
                       </span>
                     )}
                     {p.hoverUrl === m.url && (
-                      <span className="absolute right-1.5 top-1.5 rounded-full bg-[#14100f] px-2 py-0.5 text-[10px] font-medium text-white">
+                      <span className="absolute right-1.5 top-1.5 rounded-full bg-[#111111] px-2 py-0.5 text-[10px] font-medium text-white">
                         Hover
                       </span>
                     )}
@@ -629,7 +629,7 @@ export default function ProductForm({
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-black/[0.07] bg-white/95 px-5 py-3 backdrop-blur lg:left-60">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
           <p className={`flex items-center gap-2 text-sm ${dirty ? "text-amber-700" : "text-black/55"}`}>
-            <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${saving ? "animate-ping bg-[#59634a]" : dirty ? "bg-amber-500" : "bg-emerald-500"}`} />
+            <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${saving ? "animate-ping bg-[#3d3d3d]" : dirty ? "bg-amber-500" : "bg-emerald-500"}`} />
             {saving ? "Saving…" : dirty ? "Unsaved changes" : p.id ? "All changes saved" : "New product — not saved yet"}
           </p>
           <div className="flex gap-2">

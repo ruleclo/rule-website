@@ -6,7 +6,7 @@ export async function generateMetadata() {
   return shopPageMeta("originals", {
     path: "/faq",
     title: "FAQ",
-    description: "Answers about ordering from KARMALU Originals: sizes, delivery across Nepal, payment, cash on delivery, exchanges and returns.",
+    description: "Answers about ordering from RULE: sizes, delivery across Nepal, payment, cash on delivery, exchanges and returns.",
   });
 }
 

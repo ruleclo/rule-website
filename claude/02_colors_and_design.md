@@ -53,7 +53,7 @@ body {
 |---------|-----------|--------|
 | Landing | cream | cherry + beige cards |
 | Living & Decor | beige | cherry buttons |
-| Karmalu Originals | white/cream | cherry accents |
+| Rule | white/cream | cherry accents |
 
 ## Interaction patterns
 - **Card hover:** lift (`-translate-y-1`) + soft glow (`shadow-lg` / colored shadow) + smooth `transition`.

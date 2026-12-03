@@ -7,7 +7,7 @@ export async function generateMetadata() {
     path: "/shop",
     title: "Shop All",
     description:
-      "Browse the full KARMALU Originals collection: hoodies, sweatshirts, jackets, denim, tees and trousers for men and women, delivered across Nepal.",
+      "Browse the full RULE collection: hoodies, sweatshirts, jackets, denim, tees and trousers for men and women, delivered across Nepal.",
   });
 }
 

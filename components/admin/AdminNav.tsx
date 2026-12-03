@@ -23,7 +23,7 @@ function NavLink({ href, label, pathname, nested = false }: { href: string; labe
       href={href}
       aria-current={active ? "page" : undefined}
       className={`shrink-0 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-medium transition ${nested ? "lg:pl-6" : ""} ${
-        active ? "bg-[#14100f] text-white" : "text-black/65 hover:bg-black/[0.04] hover:text-black"
+        active ? "bg-[#111111] text-white" : "text-black/65 hover:bg-black/[0.04] hover:text-black"
       }`}
     >
       {label}
@@ -45,7 +45,7 @@ export default function AdminNav() {
         <p
           id="admin-nav-display-order"
           className={`shrink-0 whitespace-nowrap px-3 text-[10px] font-semibold uppercase tracking-[0.18em] lg:pb-1 ${
-            inDisplayOrder ? "text-[#59634a]" : "text-black/55"
+            inDisplayOrder ? "text-[#3d3d3d]" : "text-black/55"
           }`}
         >
           <span className="lg:hidden">·</span> Display order

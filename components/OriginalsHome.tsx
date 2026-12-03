@@ -21,7 +21,7 @@ const instagramHighlightUrl = "https://www.instagram.com/stories/highlights/1864
 const storyCover = "/Karmalu-images/main%20image2.jpg";
 // Customer reviews highlight, shown as a matching card just below Community.
 const instagramReviewsUrl = "https://www.instagram.com/stories/highlights/18373617910236029/";
-// Instagram's own profile widget for "A little more Karmalu.": it always shows
+// Instagram's own profile widget for "A little more Rule.": it always shows
 // the newest 6 posts, so nothing here needs updating when you post. (Instagram
 // doesn't share which posts are pinned, so pinned posts can't be shown automatically.)
 const instagramWidgetUrl = "https://www.instagram.com/karmalu_originals/embed/";
@@ -167,7 +167,7 @@ export default async function OriginalsHome() {
             <SectionHeading eyebrow="Just dropped" title="New Arrivals" />
             <Reveal delay={120}>
               <p className="mt-4 max-w-md text-sm leading-relaxed text-[var(--aw-ink-muted)]">
-                Meet the newest pieces in the Karmalu Originals collection.
+                Meet the newest pieces in the Rule collection.
               </p>
             </Reveal>
           </div>
@@ -230,7 +230,7 @@ export default async function OriginalsHome() {
               <div aria-hidden className="absolute inset-0 scale-110 opacity-45 blur-xl">
                 <ProductImage preset="thumb" src={storyCover} alt="" fill sizes="64px" className="object-cover" />
               </div>
-              <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(20,16,15,0.7)_100%)]" />
+              <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(17,17,17,0.7)_100%)]" />
               <div className="relative">
                 <InstagramStoryCard
                   href={instagramHighlightUrl}
@@ -243,10 +243,10 @@ export default async function OriginalsHome() {
             </div>
           </Reveal>
           <div className="flex flex-col items-start">
-            <SectionHeading eyebrow="The Karmalu community" title="Your style. Your everyday." />
+            <SectionHeading eyebrow="The Rule community" title="Your style. Your everyday." />
             <Reveal delay={150}>
               <p className="mt-6 max-w-md text-[15px] leading-relaxed text-[var(--aw-ink-muted)]">
-                Karmalu Originals is made to be part of your life. Wear it your
+                Rule is made to be part of your life. Wear it your
                 way, share your look, and find inspiration from the community.
               </p>
             </Reveal>
@@ -270,7 +270,7 @@ export default async function OriginalsHome() {
             <SectionHeading id="reviews-heading" eyebrow="Customer reviews" title="Real people. Real reviews." />
             <Reveal delay={150}>
               <p className="mt-6 max-w-md text-[15px] leading-relaxed text-[var(--aw-ink-muted)]">
-                See what our customers say about their Karmalu pieces, in the
+                See what our customers say about their Rule pieces, in the
                 reviews they&apos;ve shared with us on Instagram.
               </p>
             </Reveal>
@@ -299,7 +299,7 @@ export default async function OriginalsHome() {
               <div aria-hidden className="absolute inset-0 scale-110 opacity-35 blur-xl">
                 <ProductImage preset="thumb" src={reviewsCover} alt="" fill sizes="64px" className="object-cover" />
               </div>
-              <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(65,74,54,0.8)_100%)]" />
+              <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(31,31,31,0.8)_100%)]" />
               <div className="relative">
                 <InstagramStoryCard
                   href={instagramReviewsUrl}
@@ -319,7 +319,7 @@ export default async function OriginalsHome() {
       <div className="relative isolate overflow-hidden bg-[var(--aw-accent)]">
         <div
           aria-hidden
-          className="real-glow animate-light absolute -left-40 top-[4%] -z-10 h-[30rem] w-[30rem] [--glow:rgba(201,162,75,0.38)] sm:h-[40rem] sm:w-[40rem]"
+          className="real-glow animate-light absolute -left-40 top-[4%] -z-10 h-[30rem] w-[30rem] [--glow:rgba(154,154,154,0.38)] sm:h-[40rem] sm:w-[40rem]"
         />
         <div
           aria-hidden
@@ -340,7 +340,7 @@ export default async function OriginalsHome() {
             <SectionHeading
               id="instagram-heading"
               eyebrow="From our Instagram"
-              title="A little more Karmalu."
+              title="A little more Rule."
               light
             />
             <Reveal delay={120}>
@@ -356,7 +356,7 @@ export default async function OriginalsHome() {
                 rel="noreferrer"
                 className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-white px-8 text-[10px] font-medium uppercase tracking-[0.22em] text-[var(--aw-ink)] transition-all duration-300 hover:bg-[var(--aw-highlight)] hover:text-white active:scale-[0.97]"
               >
-                Follow Karmalu Originals
+                Follow Rule
                 <ArrowRight
                   size={14}
                   className="transition-transform duration-300 group-hover:translate-x-1"
@@ -391,7 +391,7 @@ export default async function OriginalsHome() {
             </p>
             <h2 className="mt-5 font-display text-4xl font-medium leading-[1.02] tracking-[-0.03em] text-white sm:text-6xl">
               Notes from{" "}
-              <em className="font-serif font-normal italic">Karmalu.</em>
+              <em className="font-serif font-normal italic">Rule.</em>
             </h2>
           </Reveal>
           <Reveal delay={120}>

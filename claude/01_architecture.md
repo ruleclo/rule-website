@@ -3,8 +3,8 @@
 ## Routes
 ```
 /                    → Landing page (2 cards)
-/living-decor        → KARMALU Living & Decor (product grid)
-/originals           → KARMALU Originals (home, shop, categories, product pages)
+/living-decor        → RULE Living & Decor (product grid)
+/originals           → RULE (home, shop, categories, product pages)
 /admin               → Catalogue admin (products, categories, photos, home page)
 ```
 
@@ -33,7 +33,7 @@ karmalu/
 ├── types/
 │   └── index.ts
 ├── public/images/
-│   ├── originals/              # Karmalu Originals images
+│   ├── originals/              # Rule images
 │   └── ld/                     # living & decor images
 ├── tailwind.config.ts
 ├── tsconfig.json
@@ -63,7 +63,7 @@ karmalu/
   the server. Don't read descriptions/size charts/galleries via `useCatalog()`.
 - **Embeds:** heavy iframes (Instagram) go through `components/LazyEmbed.tsx`, which
   mounts them near the viewport, in idle time. Native `loading="lazy"` loads them
-  with the hero. The Originals home "A little more Karmalu." section uses Instagram's
+  with the hero. The Originals home "A little more Rule." section uses Instagram's
   profile widget (`instagram.com/karmalu_originals/embed/`, newest 6 posts; Instagram
   doesn't expose pinned posts). Its height is sized to the widget (header 147px, 158px
   from 481px wide, + 2 rows of tiles = 66.667cqw); the frame runs taller with
@@ -104,7 +104,7 @@ karmalu/
 
 ## Ad tracking (Nov 2026)
 - **Meta Pixel:** `lib/pixel.ts` + `components/SiteTracking.tsx` (root layout). Pixel ID 1152206474068184
-  (Karmalu Business) is in the code; `NEXT_PUBLIC_META_PIXEL_ID` overrides it. Loads async after the page
+  (Rule Business) is in the code; `NEXT_PUBLIC_META_PIXEL_ID` overrides it. Loads async after the page
   paints, never on /admin, and only on the live address (the `NEXT_PUBLIC_SITE_URL` host or a subdomain such as
   www.), so local dev servers, test builds and Vercel preview links don't report fake visits or purchases. Events: PageView (every route), ViewContent (ProductActions),
   AddToCart (cart store `add`), InitiateCheckout (CheckoutView), Purchase (after the order
@@ -112,5 +112,5 @@ karmalu/
   doesn't accept NPR. CSP allows connect.facebook.net / www.facebook.com.
 - **Where orders came from:** `lib/attribution.ts` remembers the last non-direct visit
   (UTM tags, fbclid, referrer) for 30 days in localStorage; checkout sends it as `source`,
-  the API keeps a cleaned copy in `address.source`, and Karmify stores it as `Sale.referral`
+  the API keeps a cleaned copy in `address.source`, and Rulify stores it as `Sale.referral`
   ("From Instagram ad" badge, "From an ad" filter).

@@ -59,24 +59,24 @@ export default function BrandFooter() {
       ? [
           {
             href: "https://www.instagram.com/karmalu_originals/",
-            label: "Follow Karmalu Originals on Instagram",
+            label: "Follow Rule on Instagram",
             icon: <InstagramIcon />,
           },
           {
             href: "https://www.tiktok.com/@karmalu.originals",
-            label: "Follow Karmalu Originals on TikTok",
+            label: "Follow Rule on TikTok",
             icon: <TikTokIcon />,
           },
           {
             href: "https://www.facebook.com/profile.php?id=61594093221355",
-            label: "Follow Karmalu Originals on Facebook",
+            label: "Follow Rule on Facebook",
             icon: <FacebookIcon />,
           },
         ]
       : [
-          { href: "https://instagram.com/karmalu", label: "Follow KARMALU on Instagram", icon: <InstagramIcon /> },
-          { href: "https://tiktok.com/@karmalu", label: "Follow KARMALU on TikTok", icon: <TikTokIcon /> },
-          { href: "https://pinterest.com/karmalu", label: "Follow KARMALU on Pinterest", icon: <PinterestIcon /> },
+          { href: "https://instagram.com/karmalu", label: "Follow RULE on Instagram", icon: <InstagramIcon /> },
+          { href: "https://tiktok.com/@karmalu", label: "Follow RULE on TikTok", icon: <TikTokIcon /> },
+          { href: "https://pinterest.com/karmalu", label: "Follow RULE on Pinterest", icon: <PinterestIcon /> },
         ];
 
   return (
@@ -88,17 +88,17 @@ export default function BrandFooter() {
           <div className="flex flex-col gap-1">
             {brand === "originals" ? (
               <Image
-                src="/logos/karmalu%20originals%20logo.png"
-                alt="Karmalu Originals"
-                width={1845}
-                height={553}
+                src="/logos/rule-logo.svg"
+                alt="Rule"
+                width={1517}
+                height={380}
                 sizes="160px"
                 className="h-auto w-40"
               />
             ) : (
               <>
                 <span className="font-display text-lg font-bold tracking-[0.12em] uppercase text-[var(--color-ink)]">
-                  KARMALU
+                  RULE
                 </span>
                 <span className="text-xs font-semibold tracking-widest uppercase text-[var(--brand)]">
                   {label}
@@ -204,7 +204,7 @@ export default function BrandFooter() {
       {/* Bottom bar */}
       <div className="border-t border-[var(--color-ink)]/8 px-6 py-4 w-full flex items-center justify-between flex-wrap gap-3">
         <p className="text-xs text-[var(--color-ink-muted)]">
-          © {year} KARMALU {label}. All rights reserved.
+          © {year} RULE {label}. All rights reserved.
         </p>
         <div className="flex items-center gap-4">
           {brand !== "originals" && (

@@ -1,15 +1,15 @@
 # 00 — README & Working Instructions
 
 ## What this is
-KARMALU is a **Next.js 14 (App Router) monolith** in TypeScript + Tailwind CSS.
+RULE is a **Next.js 14 (App Router) monolith** in TypeScript + Tailwind CSS.
 One codebase hosts a landing page and **two sub-brands**:
 
-- **KARMALU Living & Decor** (`/living-decor`)
-- **KARMALU Originals** (`/originals`): everyday clothing. It started as "Active Wear" at `/activewear`, which now redirects.
+- **RULE Living & Decor** (`/living-decor`)
+- **RULE** (`/originals`): everyday clothing. It started as "Active Wear" at `/activewear`, which now redirects.
 
 Phase 1 is **fully static** — no database, no API routes, hardcoded data.
 
-**Current state (Nov 2026):** the catalogue, orders and home page settings live in Supabase and are managed at `/admin` (see `07_admin.md`). Photos are on Cloudinary. Orders are sent to Karmify and delivery is priced with Upaya (see `08_delivery_and_karmify.md`). The Phase 1 notes below are kept for history.
+**Current state (Nov 2026):** the catalogue, orders and home page settings live in Supabase and are managed at `/admin` (see `07_admin.md`). Photos are on Cloudinary. Orders are sent to Rulify and delivery is priced with Upaya (see `08_delivery_and_karmify.md`). The Phase 1 notes below are kept for history.
 
 ## How to use this folder
 This `claude/` folder is the **single source of truth**. Read all files 00→06

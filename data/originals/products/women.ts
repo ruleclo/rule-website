@@ -20,8 +20,8 @@ export const womenProducts: Product[] = [
     ],
     colors: [
       { hex: "#810100", label: "Cherry" },
-      { hex: "#1B1716", label: "Noir" },
-      { hex: "#c9a24b", label: "Gold" },
+      { hex: "#1a1a1a", label: "Noir" },
+      { hex: "#9a9a9a", label: "Gold" },
     ],
     image:
       "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=900&h=1125&fit=crop&q=80",
@@ -63,7 +63,7 @@ export const womenProducts: Product[] = [
     ],
     colors: [
       { hex: "#810100", label: "Cherry" },
-      { hex: "#EDEBDE", label: "Cotton" },
+      { hex: "#ebebeb", label: "Cotton" },
     ],
     image:
       "https://images.unsplash.com/photo-1538805060514-97d9cc17730c?w=900&h=1125&fit=crop&q=80",
@@ -103,8 +103,8 @@ export const womenProducts: Product[] = [
       { size: "XL", chest: 109, waist: 91, hip: 117 },
     ],
     colors: [
-      { hex: "#EDEBDE", label: "Cotton" },
-      { hex: "#2D2A24", label: "Ink" },
+      { hex: "#ebebeb", label: "Cotton" },
+      { hex: "#222222", label: "Ink" },
       { hex: "#810100", label: "Cherry" },
     ],
     image:
@@ -146,7 +146,7 @@ export const womenProducts: Product[] = [
     ],
     colors: [
       { hex: "#810100", label: "Cherry" },
-      { hex: "#1B1716", label: "Noir" },
+      { hex: "#1a1a1a", label: "Noir" },
     ],
     image:
       "https://images.unsplash.com/photo-1550345332-09e3ac987658?w=900&h=1125&fit=crop&q=80",

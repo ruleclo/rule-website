@@ -1,4 +1,4 @@
--- KARMALU — product catalogue, media library and admin access
+-- RULE — product catalogue, media library and admin access
 -- Run this in the Supabase SQL editor (Dashboard → SQL → New query). Then sign
 -- in at /admin and press "Import current products" once to copy the products
 -- that ship in the code into these tables.
@@ -81,7 +81,7 @@ create table if not exists public.catalog_products (
   hover_url          text,             -- optional second photo shown on card hover
   status             text not null default 'draft' check (status in ('draft', 'published', 'archived')),
   position           int  not null default 0,
-  karmify_product_id text,             -- link to Karmify inventory (future)
+  karmify_product_id text,             -- link to Rulify inventory (future)
   created_at         timestamptz not null default now(),
   updated_at         timestamptz not null default now(),
   unique (brand, slug)

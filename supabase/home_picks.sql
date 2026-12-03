@@ -1,4 +1,4 @@
--- KARMALU — hand-picked, ordered products for the home pages
+-- RULE — hand-picked, ordered products for the home pages
 -- ("New Arrivals" on Originals, "Featured this season" on Living & Decor).
 -- Run once in the Supabase SQL editor. Safe to run again.
 --

@@ -1,17 +1,17 @@
 # 06 — Page Requirements
 
-> **Historical Phase 1 spec.** "Active Wear" is now **Karmalu Originals** at `/originals` (old `/activewear` links redirect). Current types are `Product` and `Category` in `types/index.ts`, and the live catalogue comes from Supabase via `/admin` (see `07_admin.md`).
+> **Historical Phase 1 spec.** "Active Wear" is now **Rule** at `/originals` (old `/activewear` links redirect). Current types are `Product` and `Category` in `types/index.ts`, and the live catalogue comes from Supabase via `/admin` (see `07_admin.md`).
 
 ---
 
 ## Landing — `app/page.tsx`
-**Theme:** cream background, KARMALU brand hero.
+**Theme:** cream background, RULE brand hero.
 
-- **Hero:** large "KARMALU" wordmark + tagline (e.g. "Two worlds, one soul.").
+- **Hero:** large "RULE" wordmark + tagline (e.g. "Two worlds, one soul.").
 - **Two cards side-by-side** (stack vertically on mobile):
   - **Card 1 — Living & Decor:** beige theme, links to `/living-decor`.
     Short blurb ("Warm, organic pieces for the home.") + CTA.
-  - **Card 2 — Karmalu Originals:** cherry-cola **gradient** theme, white text,
+  - **Card 2 — Rule:** cherry-cola **gradient** theme, white text,
     links to `/originals`. Blurb ("Modern gear for every sport.") + CTA.
 - **Hover:** each card lifts + subtle glow.
 - Responsive: `grid-cols-1 md:grid-cols-2`, generous gap.
@@ -31,10 +31,10 @@
 
 ---
 
-## Karmalu Originals (was Active Wear) — `app/originals/page.tsx`
+## Rule (was Active Wear) — `app/originals/page.tsx`
 **Theme:** modern, energetic, athletic. White/cream backgrounds, cherry accents.
 
-- Page header: "Karmalu Originals" + intro line.
+- Page header: "Rule" + intro line.
 - **Category filter (UI only):** `CategoryFilter` with options
   `ALL, GYM, RUNNING, BOXING, YOGA, NORMAL`.
   - Filtering happens client-side over `data/originals/` by `sport`.

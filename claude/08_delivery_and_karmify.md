@@ -1,8 +1,8 @@
-# 08 — Delivery pricing and Karmify
+# 08 — Delivery pricing and Rulify
 
 ## Delivery pricing (Originals only)
 - Checkout step 1 asks only for first name, last name and phone. Step 2 asks for the full address and an Upaya hub location (`components/DeliveryAreaPicker.tsx`). An order stores just that address and hub location.
-- `lib/upaya.ts` reads areas and prices. It is server-only and never books a parcel; bookings are made from Karmify.
+- `lib/upaya.ts` reads areas and prices. It is server-only and never books a parcel; bookings are made from Rulify.
 - `lib/delivery.ts` → `quoteDelivery()` decides the charge. `/api/orders` calls it again, so the browser can't set a price.
 - Orders at or over `FREE_SHIPPING_THRESHOLD` in `lib/currency.ts` are free.
 - If Upaya has no price (some destinations return server errors) or the customer can't find their area, the order still goes through (delivery method `PHONE_CONFIRM_DELIVERY_METHOD`) and the team calls the customer to confirm the charge.
@@ -24,51 +24,51 @@
 - The API still names the phone field `whatsappNumber`, and orders are stored with status "Pending WhatsApp";
   both are internal names only.
 
-## Orders appearing in Karmify
-- After an order is saved, `/api/orders` calls `lib/karmify.ts`, which posts it to Karmify's `/api/website-orders`. Karmify tags it Website.
-- It's safe to repeat: Karmify ignores an order id it already has.
-- The customer's order never depends on this. Karmify's Sync Website button catches up on anything missed.
-- **Stock only moves for items Karmify recognises.** Each line is matched to a Karmify product by a SKU equal to the
+## Orders appearing in Rulify
+- After an order is saved, `/api/orders` calls `lib/karmify.ts`, which posts it to Rulify's `/api/website-orders`. Rulify tags it Website.
+- It's safe to repeat: Rulify ignores an order id it already has.
+- The customer's order never depends on this. Rulify's Sync Website button catches up on anything missed.
+- **Stock only moves for items Rulify recognises.** Each line is matched to a Rulify product by a SKU equal to the
   website's URL name (e.g. `dual-tone-hoodie`), else by product name, ignoring capitals, spaces and punctuation
   (karmify `lib/websiteOrders.ts`). Anything else becomes an "Unmatched Website Item" placeholder, stock isn't
-  reduced, and Karmify shows a "Website item not in inventory" warning.
-- Each Karmify sale item keeps its size/colour as text (`SaleItem.variant`, "L · Navy", size first) and the sale keeps
+  reduced, and Rulify shows a "Website item not in inventory" warning.
+- Each Rulify sale item keeps its size/colour as text (`SaleItem.variant`, "L · Navy", size first) and the sale keeps
   the customer's note. Receipts, labels, the POS, customer pages and notifications spell it out as
   "Colour: Navy · Size: L" (`itemOptionsText()` / `itemName()` in karmify `lib/orders.ts`). On the website, the cart
   drawer, cart page and checkout show the full name with "Colour ● Navy  Size L" (`components/CartItemOptions.tsx`).
 
 ## Product names come from the admin
-- Saving a product in `/admin` calls `syncProductToKarmify()` (`lib/karmify.ts`) → Karmify's `/api/website-products`.
-  Karmify updates that product's name, price and photo (found by `catalog_products.karmify_product_id`, else
-  SKU = URL name), or creates it with stock 0. Stock and cost price stay Karmify's own. A failed sync never
+- Saving a product in `/admin` calls `syncProductToKarmify()` (`lib/karmify.ts`) → Rulify's `/api/website-products`.
+  Rulify updates that product's name, price and photo (found by `catalog_products.karmify_product_id`, else
+  SKU = URL name), or creates it with stock 0. Stock and cost price stay Rulify's own. A failed sync never
   blocks the save; saving the product again retries it.
-- `/admin/products` lists Karmify products that aren't on the website yet ("In Karmify, not on the website yet"):
-  `GET /api/website-products` on Karmify, minus any linked by `karmify_product_id`, whose SKU equals a website URL
+- `/admin/products` lists Rulify products that aren't on the website yet ("In Rulify, not on the website yet"):
+  `GET /api/website-products` on Rulify, minus any linked by `karmify_product_id`, whose SKU equals a website URL
   name, or with the same name. "Add to website" opens `/admin/products/new?karmify=<id>` with the name, URL name and
-  price filled in and the Karmify link set, so saving updates that Karmify product instead of creating a second one.
+  price filled in and the Rulify link set, so saving updates that Rulify product instead of creating a second one.
 
 ## Sizes, colours and live stock
-- Karmify keeps stock per size/colour in `ProductVariant` (karmify `lib/variants.ts`); a product's `Stock` row is the
+- Rulify keeps stock per size/colour in `ProductVariant` (karmify `lib/variants.ts`); a product's `Stock` row is the
   sum of its variants. Website orders and POS sales take from the exact size/colour (`SaleItem.variantId`).
-  Admin product saves send `sizes`/`colors`; Karmify creates the missing combinations at 0 (not for a product that
+  Admin product saves send `sizes`/`colors`; Rulify creates the missing combinations at 0 (not for a product that
   has stock but no sizes yet: staff get a notification to split it).
-- **Names must match the website** (e.g. `M`, `Noir`). A website order for a size/colour Karmify doesn't have
+- **Names must match the website** (e.g. `M`, `Noir`). A website order for a size/colour Rulify doesn't have
   reduces nothing and raises "Website size not in inventory".
 - Live stock on the website: `KARMIFY_LIVE_STOCK` in `.env.local`: `true` = every product, a comma-separated list of
   URL names (e.g. `pu-leather-jacket`) = just those, to try it before every product's stock is entered (a product
   with nothing entered would show as sold out), `false` = off (`liveStockFor()` in `lib/karmify.ts`).
-  Then `getCatalog()` attaches each product's stock (Karmify list cached 30 s), cards and product pages show
+  Then `getCatalog()` attaches each product's stock (Rulify list cached 30 s), cards and product pages show
   sold-out sizes/colours (`lib/stock.ts`), and `/api/orders` re-checks fresh stock and answers 409 when something
-  sold out. If Karmify can't be reached, products show as available and orders go through.
+  sold out. If Rulify can't be reached, products show as available and orders go through.
 - Below 5 left (`LOW_STOCK` = 4, `isLowStock()`): size buttons get an "N left" badge, the picked size/colour says
   "Almost sold out · only N left in L, Black" (else "In stock"), and the phone buy bar shows "Only N left". Add to bag
   stops at what's left ("The last one is already in your bag."). Living & Decor's page does the same for the product
-  as a whole. Karmify's size × colour table shades the same counts amber.
+  as a whole. Rulify's size × colour table shades the same counts amber.
 
-## Shop switch in Karmify
-- The top bar switches Karmify between All shops, Originals and Living & Decor (karmify `lib/shop.ts`, saved per
+## Shop switch in Rulify
+- The top bar switches Rulify between All shops, Originals and Living & Decor (karmify `lib/shop.ts`, saved per
   browser). `useResources` filters products, sales, stock and movements by shop, so every page follows it.
-- A product's shop is its `brand` ("Karmalu Originals" / "Karmalu Living & Decor"); a sale's is `Sale.brand`
+- A product's shop is its `brand` ("Rule" / "Rule Living & Decor"); a sale's is `Sale.brand`
   (website orders and new POS sales set it), else its "[Originals]" address tag, else its products.
 
 ## Order numbers
@@ -83,7 +83,7 @@ Local settings: `karmalu/.env.local` and `karmify/.env` (names required by Next.
 live in Vercel (projects `karmalu-webapp` and `karmify`); `karmalu/.env.prod` and `karmify/.env.prod` are
 git-ignored copies for pasting into Vercel. Change values in Vercel, then Redeploy.
 
-## Karmify's side (`karmify/.env`)
+## Rulify's side (`karmify/.env`)
 | Variable | Purpose |
 |----------|---------|
 | `WEBSITE_ORDERS_SECRET` | Equals the website's `KARMIFY_WEBSITE_SECRET`; without it every order is rejected (401) |
@@ -97,6 +97,6 @@ git-ignored copies for pasting into Vercel. Change values in Vercel, then Redepl
 |----------|---------|
 | `UPAYA_API_KEY` | Upaya key |
 | `UPAYA_BASE_URL` | Upaya API address |
-| `KARMIFY_ORDERS_URL` | Karmify's `/api/website-orders` address |
-| `KARMIFY_WEBSITE_SECRET` | Must equal `WEBSITE_ORDERS_SECRET` in Karmify |
+| `KARMIFY_ORDERS_URL` | Rulify's `/api/website-orders` address |
+| `KARMIFY_WEBSITE_SECRET` | Must equal `WEBSITE_ORDERS_SECRET` in Rulify |
 | `SUPABASE_SECRET_KEY` | Website Supabase project's secret key (Settings → API Keys); checkout saves orders with it |

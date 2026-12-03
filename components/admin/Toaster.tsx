@@ -32,7 +32,7 @@ const ToastContext = createContext<ToastApi | null>(null);
 const STYLE: Record<ToastKind, { ring: string; icon: string; symbol: string }> = {
   success: { ring: "border-emerald-200", icon: "bg-emerald-600 text-white", symbol: "✓" },
   error: { ring: "border-red-200", icon: "bg-red-600 text-white", symbol: "!" },
-  info: { ring: "border-black/10", icon: "bg-[#14100f] text-white", symbol: "i" },
+  info: { ring: "border-black/10", icon: "bg-[#111111] text-white", symbol: "i" },
 };
 
 const EXIT_MS = 220;
@@ -92,7 +92,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             <div
               key={t.id}
               role={t.kind === "error" ? "alert" : "status"}
-              className={`pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-2xl border bg-white p-4 shadow-[0_18px_50px_-20px_rgba(20,16,15,0.45)] ${s.ring} ${
+              className={`pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-2xl border bg-white p-4 shadow-[0_18px_50px_-20px_rgba(17,17,17,0.45)] ${s.ring} ${
                 t.leaving ? "animate-[toast-out_0.22s_ease-in_both]" : "animate-[toast-in_0.35s_cubic-bezier(0.22,1,0.36,1)_both]"
               }`}
             >
@@ -100,7 +100,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 {s.symbol}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-[#14100f]">{t.title}</p>
+                <p className="text-sm font-semibold text-[#111111]">{t.title}</p>
                 {t.description && <p className="mt-0.5 text-[13px] leading-5 text-black/60">{t.description}</p>}
                 {t.action &&
                   (t.action.external ? (
@@ -108,12 +108,12 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                       href={t.action.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-1.5 inline-block text-[13px] font-medium text-[#59634a] hover:underline"
+                      className="mt-1.5 inline-block text-[13px] font-medium text-[#3d3d3d] hover:underline"
                     >
                       {t.action.label} ↗
                     </a>
                   ) : (
-                    <Link href={t.action.href} className="mt-1.5 inline-block text-[13px] font-medium text-[#59634a] hover:underline">
+                    <Link href={t.action.href} className="mt-1.5 inline-block text-[13px] font-medium text-[#3d3d3d] hover:underline">
                       {t.action.label}
                     </Link>
                   ))}

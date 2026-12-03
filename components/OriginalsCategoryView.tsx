@@ -142,7 +142,7 @@ function SortMenu({ value, onChange }: { value: Sort; onChange: (s: Sort) => voi
       <ul
         role="listbox"
         aria-label="Sort products"
-        className={`absolute right-0 top-[calc(100%+6px)] z-40 w-56 origin-top-right rounded-2xl bg-[var(--aw-bg)] p-1.5 shadow-[0_24px_60px_-20px_rgba(20,16,15,0.35)] ring-1 ring-[var(--aw-ink)]/[0.06] transition-[opacity,transform] duration-200 ${
+        className={`absolute right-0 top-[calc(100%+6px)] z-40 w-56 origin-top-right rounded-2xl bg-[var(--aw-bg)] p-1.5 shadow-[0_24px_60px_-20px_rgba(17,17,17,0.35)] ring-1 ring-[var(--aw-ink)]/[0.06] transition-[opacity,transform] duration-200 ${
           open ? "scale-100 opacity-100" : "pointer-events-none scale-95 opacity-0"
         }`}
       >
@@ -359,7 +359,7 @@ export default function OriginalsCategoryView({
           </ol>
         </nav>
         {/* Page title for search engines and screen readers (the breadcrumb and tabs show it visually). */}
-        <h1 className="sr-only">{isAll ? "Shop all" : category.name} — Karmalu Originals</h1>
+        <h1 className="sr-only">{isAll ? "Shop all" : category.name} — Rule</h1>
       </header>
 
       {/* ── Categories ── */}
@@ -578,7 +578,7 @@ export default function OriginalsCategoryView({
       )}
 
       {/* ── How ordering works (all true for this shop: see data/faqs.ts and checkout) ── */}
-      <section aria-label="Ordering with Karmalu" className="bg-[var(--aw-accent)] px-5 py-12 text-white sm:px-8 lg:px-14">
+      <section aria-label="Ordering with Rule" className="bg-[var(--aw-accent)] px-5 py-12 text-white sm:px-8 lg:px-14">
         <ul className="grid gap-8 sm:grid-cols-3 sm:gap-6">
           {[
             { Icon: Truck, title: `Free delivery over ${formatNpr(FREE_SHIPPING_THRESHOLD)}`, text: "Delivery charges for smaller orders are shown at checkout." },

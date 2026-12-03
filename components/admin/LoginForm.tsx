@@ -26,7 +26,7 @@ export default function LoginForm({ next, initialError }: { next?: string; initi
       <button
         type="submit"
         disabled={pending}
-        className="mt-1 rounded-xl bg-[#14100f] py-3 text-sm font-medium text-white transition hover:bg-[#59634a] disabled:opacity-60"
+        className="mt-1 rounded-xl bg-[#111111] py-3 text-sm font-medium text-white transition hover:bg-[#3d3d3d] disabled:opacity-60"
       >
         {pending ? "Signing in…" : "Sign in"}
       </button>

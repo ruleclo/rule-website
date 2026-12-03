@@ -2,7 +2,7 @@ import type { StoredSizeChart } from "@/lib/size-chart";
 
 export type Brand = "decor" | "originals";
 
-/** Stock from Karmify: the total, and per size/colour for clothing. */
+/** Stock from Rulify: the total, and per size/colour for clothing. */
 export interface ProductStock {
   total: number;
   variants: { size: string; color: string; quantity: number }[];
@@ -50,9 +50,9 @@ export interface Product {
   /** Either chart format — read it with normalizeSizeChart() from lib/size-chart. */
   sizeChart?: StoredSizeChart;
   colors?: { hex: string; label: string }[];
-  /** The linked Karmify inventory product (set by the admin sync). */
+  /** The linked Rulify inventory product (set by the admin sync). */
   karmifyProductId?: string;
-  /** Live stock from Karmify, when KARMIFY_LIVE_STOCK is on. Missing = not tracked (always available). */
+  /** Live stock from Rulify, when KARMIFY_LIVE_STOCK is on. Missing = not tracked (always available). */
   stock?: ProductStock;
   /** Live webcam try-on settings (database products only). */
   tryOn?: TryOn;

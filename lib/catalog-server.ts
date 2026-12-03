@@ -168,7 +168,7 @@ export const getCatalogData = cache(async (): Promise<CatalogData> => {
 });
 
 /**
- * Adds Karmify's stock to each product when live stock is on. If Karmify can't
+ * Adds Rulify's stock to each product when live stock is on. If Rulify can't
  * be reached, products show as available (the shop keeps selling).
  */
 async function withLiveStock(data: CatalogData): Promise<CatalogData> {

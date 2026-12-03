@@ -22,7 +22,7 @@ interface HeroCopy {
 }
 
 /**
- * Living & Decor home — mirrors the Karmalu-web-main reference design
+ * Living & Decor home — mirrors the Rule-web-main reference design
  * language: split serif hero, image-card category grid, featured edit,
  * values strip and a warm newsletter band. Wired to the real decor catalog.
  */

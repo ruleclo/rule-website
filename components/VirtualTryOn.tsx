@@ -243,7 +243,7 @@ export default function VirtualTryOn({
   const tune = (patch: Partial<TryOn>) => onTune?.({ ...tryOn, ...patch });
 
   return createPortal(
-    <div role="dialog" aria-modal="true" aria-label={`Try on ${productName}`} className="fixed inset-0 z-[90] flex flex-col bg-[#0d0b0a] text-white">
+    <div role="dialog" aria-modal="true" aria-label={`Try on ${productName}`} className="fixed inset-0 z-[90] flex flex-col bg-[#0d0d0d] text-white">
       <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <div className="min-w-0">
           <p className="text-[10px] font-medium uppercase tracking-[0.25em] text-white/50">Live try-on</p>

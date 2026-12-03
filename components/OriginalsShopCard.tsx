@@ -165,7 +165,7 @@ export default function OriginalsShopCard({
                           ? "ring-2 ring-offset-1 ring-[var(--aw-ink)]"
                           : "hover:ring-1 hover:ring-offset-1 hover:ring-[var(--aw-ink)]/40"
                       }`}
-                      style={{ backgroundColor: c.hex, border: c.hex === "#EDEBDE" ? "1px solid rgba(0,0,0,0.15)" : "none" }}
+                      style={{ backgroundColor: c.hex, border: c.hex === "#ebebeb" ? "1px solid rgba(0,0,0,0.15)" : "none" }}
                     />
                   ))}
                 </div>
@@ -259,7 +259,7 @@ export default function OriginalsShopCard({
                       ? "ring-2 ring-offset-1 ring-[var(--aw-ink)]"
                       : ""
                   }`}
-                  style={{ backgroundColor: c.hex, border: c.hex === "#EDEBDE" ? "1px solid rgba(0,0,0,0.15)" : "none" }}
+                  style={{ backgroundColor: c.hex, border: c.hex === "#ebebeb" ? "1px solid rgba(0,0,0,0.15)" : "none" }}
                 />
               ))}
             </div>

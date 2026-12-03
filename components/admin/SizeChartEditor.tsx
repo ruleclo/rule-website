@@ -4,7 +4,7 @@ import { COLUMN_PRESETS, convertSizeChart, MAX_COLUMNS, type SizeChart, type Siz
 import { buttonSecondary } from "@/lib/admin-ui";
 
 const cell =
-  "w-full min-w-0 rounded-lg border border-black/12 bg-white px-2.5 py-2 text-sm outline-none transition focus:border-[#59634a] focus:shadow-[0_0_0_3px_rgba(89,99,74,0.15)]";
+  "w-full min-w-0 rounded-lg border border-black/12 bg-white px-2.5 py-2 text-sm outline-none transition focus:border-[#3d3d3d] focus:shadow-[0_0_0_3px_rgba(61,61,61,0.15)]";
 
 /**
  * Editable size chart. Rows mirror the selected sizes (managed by the form);
@@ -104,7 +104,7 @@ export default function SizeChartEditor({
               onClick={() => onChange(convertSizeChart(chart, u))}
               title={chart.unit === u ? undefined : `Switch to ${u === "in" ? "inches" : "cm"} (converts the numbers)`}
               className={`rounded-lg px-3 py-1 text-xs font-semibold transition ${
-                chart.unit === u ? "bg-white text-[#14100f] shadow-sm" : "text-black/55 hover:text-black"
+                chart.unit === u ? "bg-white text-[#111111] shadow-sm" : "text-black/55 hover:text-black"
               }`}
             >
               {u}
@@ -154,7 +154,7 @@ export default function SizeChartEditor({
                   disabled={columns.length >= MAX_COLUMNS}
                   aria-label="Add column"
                   title={columns.length >= MAX_COLUMNS ? `Up to ${MAX_COLUMNS} columns` : "Add column"}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-dashed border-black/20 text-black/55 transition hover:border-[#59634a] hover:text-[#59634a] disabled:opacity-30"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-dashed border-black/20 text-black/55 transition hover:border-[#3d3d3d] hover:text-[#3d3d3d] disabled:opacity-30"
                 >
                   +
                 </button>
@@ -165,7 +165,7 @@ export default function SizeChartEditor({
             {rows.map((row, r) => (
               <tr key={row.size} className="border-t border-black/[0.05]">
                 <td className="px-3 py-1.5">
-                  <span className="inline-flex min-w-9 items-center justify-center rounded-lg bg-[#14100f] px-2 py-1 text-xs font-semibold text-white">
+                  <span className="inline-flex min-w-9 items-center justify-center rounded-lg bg-[#111111] px-2 py-1 text-xs font-semibold text-white">
                     {row.size}
                   </span>
                 </td>

@@ -87,12 +87,12 @@ function DecorOverlay({ phone = false }: { phone?: boolean }) {
     : { inset: 5, width: 59.6, pad: 3.1, gap: 1.3, eyebrow: 1.9, title: 4.4, text: 1.9, titleW: [48, 34], textW: [52, 50, 28] };
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0">
-      <div className="absolute inset-0 bg-gradient-to-t from-[#14100f]/55 via-[#14100f]/10 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/55 via-[#111111]/10 to-transparent" />
       <div
         className="absolute flex flex-col rounded-lg bg-white/90 shadow-xl"
         style={{ left: `${s.inset}cqw`, bottom: `${s.inset}cqw`, width: `${s.width}cqw`, padding: `${s.pad}cqw`, gap: `${s.gap}cqw` }}
       >
-        <Bar w={s.titleW[1] / 2} h={s.eyebrow} className="bg-[#59634a]/45" />
+        <Bar w={s.titleW[1] / 2} h={s.eyebrow} className="bg-[#3d3d3d]/45" />
         {s.titleW.map((w, i) => (
           <Bar key={`t${i}`} w={w} h={s.title} className="bg-black/25" style={i === 0 ? { marginTop: `${s.gap}cqw` } : undefined} />
         ))}

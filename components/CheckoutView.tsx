@@ -218,7 +218,7 @@ function OrderSummaryBar({ subtotal, delivery }: { subtotal: number; delivery: D
 }
 
 /* ── Order placed: a celebration card with the order, the cash-on-delivery amount and delivery times ── */
-const CONFETTI_COLORS = ["#59634a", "#8f9c72", "#E5CB90", "#c79a3c", "#9e2a2b", "#2f2a28"];
+const CONFETTI_COLORS = ["#3d3d3d", "#8a8a8a", "#d4d4d4", "#9a9a9a", "#2b2b2b", "#2a2a2a"];
 
 function OrderPlaced({
   basePath,
@@ -255,7 +255,7 @@ function OrderPlaced({
 
       <section
         aria-labelledby="order-placed-title"
-        className="animate-pop-in relative mx-auto w-full max-w-lg rounded-[1.75rem] border border-[var(--color-ink)]/8 bg-white p-5 shadow-[0_40px_90px_-40px_rgba(20,16,15,0.45)] sm:p-7 md:max-w-4xl"
+        className="animate-pop-in relative mx-auto w-full max-w-lg rounded-[1.75rem] border border-[var(--color-ink)]/8 bg-white p-5 shadow-[0_40px_90px_-40px_rgba(17,17,17,0.45)] sm:p-7 md:max-w-4xl"
       >
         {/* Tick, thanks and order number */}
         <div className="flex flex-col items-center text-center md:flex-row md:gap-5 md:text-left">
@@ -517,7 +517,7 @@ export default function CheckoutView() {
     setSubmitting(true);
 
     try {
-      // Saved on the server, which prices it and passes it to Karmify.
+      // Saved on the server, which prices it and passes it to Rulify.
       const res = await fetch("/api/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -541,7 +541,7 @@ export default function CheckoutView() {
           deliveryMethod: selectedMethod.label,
           paymentMethod: "Cash on delivery",
           areaId: isUpayaDelivery && !skipArea ? area?.areaId : undefined,
-          // Where they came from (an ad, Instagram…), so Karmify can show what the ad sold.
+          // Where they came from (an ad, Instagram…), so Rulify can show what the ad sold.
           source: readVisitSource() ?? undefined,
         }),
       });

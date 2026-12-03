@@ -1,6 +1,6 @@
 # 03 — Data Models (TypeScript Interfaces)
 
-> **Historical Phase 1 spec.** "Active Wear" is now **Karmalu Originals** at `/originals` (old `/activewear` links redirect). Current types are `Product` and `Category` in `types/index.ts`, and the live catalogue comes from Supabase via `/admin` (see `07_admin.md`).
+> **Historical Phase 1 spec.** "Active Wear" is now **Rule** at `/originals` (old `/activewear` links redirect). Current types are `Product` and `Category` in `types/index.ts`, and the live catalogue comes from Supabase via `/admin` (see `07_admin.md`).
 
 All interfaces live in `types/index.ts`.
 

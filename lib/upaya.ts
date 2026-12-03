@@ -4,14 +4,14 @@ import type { ShippingArea } from "@/lib/shipping";
 
 // Reads delivery areas and prices from the Upaya courier. The key stays on the
 // server: this file can't be imported by browser code, and nothing here books
-// a parcel. Bookings are made from Karmify.
+// a parcel. Bookings are made from Rulify.
 
 const PRODUCTION_URL = "https://portal-api.upaya.com.np/api/v1/client";
 const AREAS_MS = 24 * 60 * 60 * 1000;
 const PRICE_MS = 6 * 60 * 60 * 1000;
 // Some destinations fail on Upaya's side, so a failure is only remembered briefly.
 const FAILED_PRICE_MS = 10 * 60 * 1000;
-// Upaya allows 100 requests a minute, shared with Karmify.
+// Upaya allows 100 requests a minute, shared with Rulify.
 const MAX_PRICE_CALLS_PER_MINUTE = 40;
 const MAX_CACHED_PRICES = 5000;
 

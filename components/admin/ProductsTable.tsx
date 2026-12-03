@@ -100,7 +100,7 @@ export default function ProductsTable({
               type="button"
               onClick={() => setShop(s)}
               className={`rounded-xl px-3.5 py-2 text-sm font-medium transition ${
-                shop === s ? "bg-[#14100f] text-white" : "text-black/60 hover:text-black"
+                shop === s ? "bg-[#111111] text-white" : "text-black/60 hover:text-black"
               }`}
             >
               {s === "all" ? "All shops" : SHOP_LABEL[s]}
@@ -114,10 +114,10 @@ export default function ProductsTable({
             onChange={setStatus}
             className="sm:w-56"
             options={[
-              { value: "active", label: "Live & drafts", count: counts.active, dot: "bg-[#14100f]" },
+              { value: "active", label: "Live & drafts", count: counts.active, dot: "bg-[#111111]" },
               { value: "published", label: "Published", count: counts.published, dot: "bg-emerald-500" },
               { value: "draft", label: "Drafts", count: counts.draft, dot: "bg-amber-400" },
-              { value: "sale", label: "On sale", count: counts.sale, dot: "bg-[#59634a]", dividerBefore: true },
+              { value: "sale", label: "On sale", count: counts.sale, dot: "bg-[#3d3d3d]", dividerBefore: true },
               { value: "archived", label: "Archived", count: counts.archived, dot: "bg-black/25", dividerBefore: true },
             ]}
           />
@@ -168,7 +168,7 @@ export default function ProductsTable({
                     {discountPercent(Number(p.price), p.old_price === null ? null : Number(p.old_price)) > 0 && (
                       <>
                         <span className="ml-1.5 text-xs text-black/55 line-through">{formatNpr(Number(p.old_price))}</span>
-                        <span className="ml-1.5 rounded bg-[#59634a] px-1.5 py-0.5 text-[10px] font-medium text-white">
+                        <span className="ml-1.5 rounded bg-[#3d3d3d] px-1.5 py-0.5 text-[10px] font-medium text-white">
                           −{discountPercent(Number(p.price), Number(p.old_price))}%
                         </span>
                       </>

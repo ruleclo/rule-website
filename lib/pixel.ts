@@ -1,12 +1,12 @@
 // Meta (Facebook/Instagram) Pixel: tells Ads Manager what ad visitors do on the
-// shop. Uses the Karmalu Business pixel below (NEXT_PUBLIC_META_PIXEL_ID overrides it).
+// shop. Uses the Rule Business pixel below (NEXT_PUBLIC_META_PIXEL_ID overrides it).
 
 type Fbq = ((...args: unknown[]) => void) & { callMethod?: (...a: unknown[]) => void; queue: unknown[][]; loaded: boolean; version: string; push: unknown };
 declare global {
   interface Window { fbq?: Fbq; _fbq?: Fbq }
 }
 
-/** Karmalu Business → Datasets & pixels. Public by nature (every visitor sees it); an env var can override it. */
+/** Rule Business → Datasets & pixels. Public by nature (every visitor sees it); an env var can override it. */
 export const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim() || "1152206474068184";
 
 /**

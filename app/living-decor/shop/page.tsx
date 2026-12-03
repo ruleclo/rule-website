@@ -5,7 +5,7 @@ import CategoryView from "@/components/CategoryView";
 
 export const metadata: Metadata = {
   title: "Shop All",
-  description: "Browse the full KARMALU Living & Decor collection — rugs, cushions, vases, wall art, lamps and more.",
+  description: "Browse the full RULE Living & Decor collection — rugs, cushions, vases, wall art, lamps and more.",
 };
 
 export default async function DecorShopPage() {

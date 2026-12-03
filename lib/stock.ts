@@ -1,6 +1,6 @@
 import type { ProductStock } from "@/types";
 
-// Live stock from Karmify, shared by the product page, cards and checkout.
+// Live stock from Rulify, shared by the product page, cards and checkout.
 
 const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
 
@@ -28,7 +28,7 @@ export const isLowStock = (left: number | null | undefined): left is number =>
 
 /**
  * Sold out for everything the website offers: none of its sizes × colours has
- * stock (Karmify rows under other names don't count). Not tracked = available.
+ * stock (Rulify rows under other names don't count). Not tracked = available.
  */
 export function soldOutOnSite(
   stock: ProductStock | undefined,

@@ -1,4 +1,4 @@
-# KARMALU Admin — Setup Guide
+# RULE Admin — Setup Guide
 
 This guide takes the admin panel from "built" to "fully working": you'll be able to sign in,
 edit products, upload photos and videos, and see changes on the live shop.
@@ -28,7 +28,7 @@ The Supabase address currently in `.env.local` no longer responds, which means t
 fixed, the admin can't sign in **and website orders are not being saved**.
 
 1. Go to <https://supabase.com/dashboard> and sign in.
-2. Look for your KARMALU project in the list.
+2. Look for your RULE project in the list.
    - **If it shows "Paused"** → open it and click **Restore project**. Wait until it says it's
      healthy (a few minutes). Continue to step 3.
    - **If there's no project** → click **New project**, name it `karmalu`, choose the region

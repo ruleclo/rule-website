@@ -19,7 +19,7 @@ const worlds = [
     href: "/originals",
     num: "02",
     label: "Collection 02",
-    title: "Karmalu\nOriginals",
+    title: "Rule\nOriginals",
     sub: "Thoughtful clothing and everyday essentials for men and women, made for wherever the day takes you.",
     cta: "Explore",
     accent: "var(--color-world-originals)",
@@ -31,17 +31,17 @@ const worlds = [
 
 export default function LandingExperience() {
   return (
-    <div className="flex flex-col min-h-screen bg-[#faf8f5]">
+    <div className="flex flex-col min-h-screen bg-[#f8f8f8]">
       <PuzzleIntro id="landing" />
       {/* ── Header ── */}
       <header className="relative z-20 flex items-center justify-between px-6 sm:px-10 h-14 border-b border-black/[0.06]">
-        <span className="text-[9px] font-bold tracking-[0.35em] uppercase text-black/30">Karmalu Nepal</span>
+        <span className="text-[9px] font-bold tracking-[0.35em] uppercase text-black/30">Rule Nepal</span>
         <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-2">
           <span
             className="text-base font-extrabold tracking-[0.22em] uppercase text-ink"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            KARMALU
+            RULE
           </span>
           <span className="w-1.5 h-1.5 rounded-full bg-world-originals animate-pulse-soft" />
         </div>
@@ -56,7 +56,7 @@ export default function LandingExperience() {
           Choose a collection
         </p>
         <p className="text-center text-sm text-black/55">
-          Two collections, one soul. Find your Karmalu.
+          Two collections, one soul. Find your Rule.
         </p>
         <div className="flex items-center gap-3 text-black/15">
           <span className="h-px w-14 bg-current" />
@@ -72,7 +72,7 @@ export default function LandingExperience() {
             <Link
               key={w.href}
               href={w.href}
-              className="group relative overflow-hidden rounded-3xl aspect-[4/5] md:aspect-[3/4] flex flex-col justify-end focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf8f5] shadow-[0_8px_32px_-8px_rgba(45,42,36,0.18)] hover:shadow-[0_16px_48px_-10px_rgba(45,42,36,0.28)] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 active:scale-[0.97] active:duration-150"
+              className="group relative overflow-hidden rounded-3xl aspect-[4/5] md:aspect-[3/4] flex flex-col justify-end focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8f8f8] shadow-[0_8px_32px_-8px_rgba(34,34,34,0.18)] hover:shadow-[0_16px_48px_-10px_rgba(34,34,34,0.28)] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 active:scale-[0.97] active:duration-150"
               style={{
                 "--accent": w.accent,
                 "--tw-ring-color": w.accent,
@@ -161,7 +161,7 @@ export default function LandingExperience() {
       {/* ── Footer ── */}
       <footer className="px-6 py-5 flex items-center justify-between border-t border-black/[0.06]">
         <span className="text-[9px] font-semibold tracking-[0.3em] uppercase text-black/25">
-          © {new Date().getFullYear()} KARMALU
+          © {new Date().getFullYear()} RULE
         </span>
         <span className="text-[9px] font-semibold tracking-[0.3em] uppercase text-black/25">
           Two collections, one soul

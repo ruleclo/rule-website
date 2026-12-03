@@ -148,7 +148,7 @@ export default function CategoriesManager({
                 setDeleting(null);
               }}
               className={`rounded-xl px-3.5 py-2 text-sm font-medium transition ${
-                shop === s.value ? "bg-[#14100f] text-white" : "text-black/60 hover:text-black"
+                shop === s.value ? "bg-[#111111] text-white" : "text-black/60 hover:text-black"
               }`}
             >
               {s.label}

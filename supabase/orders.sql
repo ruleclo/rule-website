@@ -1,4 +1,4 @@
--- KARMALU / Karmify — orders table + secure insert RPC
+-- RULE / Rulify — orders table + secure insert RPC
 -- After this, run security_lockdown.sql too (it adds the order checks).
 -- Run this in the Supabase SQL editor (Dashboard → SQL → New query).
 

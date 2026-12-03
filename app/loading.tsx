@@ -25,7 +25,7 @@ export default function RootLoading() {
             className="pl-[0.4em] text-sm font-extrabold uppercase tracking-[0.4em] text-white/85"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            KARMALU
+            RULE
           </span>
           <span className="relative h-px w-28 overflow-hidden bg-white/10">
             <span className="loader-bar absolute inset-y-0 left-0 w-2/5 bg-white/60" />

@@ -15,7 +15,7 @@ import { convertMeasurement, hasMeasurements, normalizeSizeChart, type SizeChart
 /** 38 → "38", 38.25 → "38.3". */
 const formatMeasurement = (n: number) => String(Math.round(n * 10) / 10);
 
-const FALLBACK_COLOUR = { hex: "#1B1716", label: "Noir" };
+const FALLBACK_COLOUR = { hex: "#1a1a1a", label: "Noir" };
 
 function SizeGuideModal({
   sizeChart,
@@ -186,7 +186,7 @@ export default function ProductActions({ product }: { product: Product }) {
       return;
     }
     setSizeError(false);
-    // Never more in the bag than Karmify has left of this size and colour.
+    // Never more in the bag than Rulify has left of this size and colour.
     const inBag =
       cart.items.find((i) => i.productId === product.id && (i.size ?? null) === selectedSize && i.color === selectedColour.label)?.qty ?? 0;
     if (leftNow !== null && inBag >= leftNow) {
@@ -226,7 +226,7 @@ export default function ProductActions({ product }: { product: Product }) {
                   ? "ring-2 ring-offset-2 ring-[var(--color-ink)]"
                   : "hover:ring-1 hover:ring-offset-1 hover:ring-[var(--color-ink)]/40"
               } ${colourLeft(c.label) === 0 ? "opacity-35" : ""}`}
-              style={{ backgroundColor: c.hex, border: c.hex === "#EDEBDE" ? "1px solid rgba(45,42,36,0.15)" : "none" }}
+              style={{ backgroundColor: c.hex, border: c.hex === "#ebebeb" ? "1px solid rgba(34,34,34,0.15)" : "none" }}
             />
           ))}
         </div>
@@ -286,7 +286,7 @@ export default function ProductActions({ product }: { product: Product }) {
         </div>
       )}
 
-      {/* Stock for the chosen size and colour (when Karmify's live stock is on) */}
+      {/* Stock for the chosen size and colour (when Rulify's live stock is on) */}
       {choiceDone && leftNow !== null && leftNow > 0 && (
         isLowStock(leftNow) ? (
           <p role="status" className="-mt-2 flex items-center gap-2 text-xs font-semibold text-[var(--color-cherry)]">

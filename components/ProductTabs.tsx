@@ -68,7 +68,7 @@ export default function ProductTabs({ product }: { product: Product }) {
                 Delivery
               </h3>
               <ul className="flex flex-col gap-3 text-sm text-[var(--color-ink-muted)]">
-                <li className="rounded-xl bg-[#f8f7f3] p-4 leading-6">
+                <li className="rounded-xl bg-[#f7f7f7] p-4 leading-6">
                   Inside Kathmandu Valley: delivered within 24 hours. Outside the valley: 2–3 days at most.
                 </li>
                 <li className="text-xs leading-5">

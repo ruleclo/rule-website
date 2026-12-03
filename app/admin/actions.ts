@@ -150,7 +150,7 @@ function toRow(input: AdminProductInput) {
     // Only sent when the form knows about try-on, so saves work before try_on.sql is run.
     ...(input.tryOn !== undefined ? { tryon: normalizeTryOn(input.tryOn) } : {}),
     status: input.status,
-    // Only when started from a Karmify suggestion; otherwise the stored link is left alone.
+    // Only when started from a Rulify suggestion; otherwise the stored link is left alone.
     ...(input.karmifyProductId && /^[0-9a-f-]{36}$/i.test(input.karmifyProductId)
       ? { karmify_product_id: input.karmifyProductId }
       : {}),
@@ -199,8 +199,8 @@ export async function saveProduct(input: AdminProductInput): Promise<ActionResul
     await supabase.from("catalog_products").update({ home_rank: null }).eq("id", data.id).not("home_rank", "is", null);
   }
 
-  // Karmify takes its product names (and price, photo) from here. Linked by id
-  // once known, so renames update the same Karmify product. Never blocks the save.
+  // Rulify takes its product names (and price, photo) from here. Linked by id
+  // once known, so renames update the same Rulify product. Never blocks the save.
   const { data: linked } = await supabase.from("catalog_products").select("karmify_product_id").eq("id", data.id).single();
   const karmifyId = await syncProductToKarmify({
     karmifyProductId: linked?.karmify_product_id ?? null,

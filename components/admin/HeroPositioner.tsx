@@ -157,7 +157,7 @@ function Frame({
         onPointerCancel={endDrag}
         onKeyDown={onKeyDown}
         style={{ aspectRatio: String(frame.ratio), containerType: "inline-size" }}
-        className={`relative w-full touch-none select-none overflow-hidden rounded-xl bg-black/[0.06] outline-none ring-1 ring-black/10 focus-visible:ring-2 focus-visible:ring-[#59634a] ${
+        className={`relative w-full touch-none select-none overflow-hidden rounded-xl bg-black/[0.06] outline-none ring-1 ring-black/10 focus-visible:ring-2 focus-visible:ring-[#3d3d3d] ${
           canMove ? (dragging ? "cursor-grabbing" : "cursor-grab") : ""
         }`}
       >

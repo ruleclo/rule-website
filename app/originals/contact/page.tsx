@@ -5,7 +5,7 @@ export async function generateMetadata() {
   return shopPageMeta("originals", {
     path: "/contact",
     title: "Contact",
-    description: "Contact KARMALU Originals on WhatsApp, by phone or by email about sizes, orders and delivery across Nepal.",
+    description: "Contact RULE on WhatsApp, by phone or by email about sizes, orders and delivery across Nepal.",
   });
 }
 

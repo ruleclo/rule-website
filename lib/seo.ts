@@ -11,10 +11,10 @@ import { DELIVERY_TIME } from "@/lib/shipping";
 // a preview image for WhatsApp/Facebook/Instagram links, and a full description.
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://karmaluoriginals.com";
-export const SHOP_NAME: Record<Brand, string> = { originals: "KARMALU Originals", decor: "KARMALU Living & Decor" };
+export const SHOP_NAME: Record<Brand, string> = { originals: "RULE", decor: "RULE Living & Decor" };
 export const SHOP_HOME_TITLE: Record<Brand, string> = {
-  originals: "KARMALU Originals — Everyday Clothing Brand in Nepal",
-  decor: "KARMALU Living & Decor — Home Decor in Nepal",
+  originals: "RULE — Everyday Clothing Brand in Nepal",
+  decor: "RULE Living & Decor — Home Decor in Nepal",
 };
 const DESCRIPTION_LIMIT = 160;
 
@@ -50,7 +50,7 @@ export async function shopPageMeta(
   const preview = image || (await getHomeHero(brand)).image;
   const shareTitle = title ? `${title} | ${SHOP_NAME[brand]}` : SHOP_HOME_TITLE[brand];
   return {
-    // The shop's home: its full title as is (not run through the site-wide "… | KARMALU").
+    // The shop's home: its full title as is (not run through the site-wide "… | RULE").
     title: title ?? { absolute: SHOP_HOME_TITLE[brand] },
     description,
     alternates: { canonical: url },
@@ -180,12 +180,12 @@ export function productJsonLd(product: Product, photos: string[]) {
 }
 
 /**
- * Other names people search the brand by. Google matches "Karmalu" on its own
+ * Other names people search the brand by. Google matches "Rule" on its own
  * to the site through these, and may show one of them as the site's name.
  */
 const ALSO_KNOWN_AS: Record<Brand, string[]> = {
-  originals: ["Karmalu", "KARMALU", "Karmalu Originals", "Karmalu Nepal"],
-  decor: ["Karmalu", "KARMALU", "Karmalu Living & Decor", "Karmalu Decor"],
+  originals: ["Rule", "RULE", "Rule Clothing", "Rule Nepal"],
+  decor: ["Rule", "RULE", "Rule Living & Decor", "Rule Decor"],
 };
 
 /** The shop's own profiles elsewhere: they tie the brand name to this site (and to a knowledge panel). */
@@ -199,8 +199,8 @@ const SOCIAL_PROFILES: Record<Brand, string[]> = {
 };
 
 const SHOP_ABOUT: Record<Brand, string> = {
-  originals: "KARMALU Originals is a Nepali clothing brand making everyday wear for men and women: hoodies, sweatshirts, jackets, denim, tees and trousers, delivered across Nepal.",
-  decor: "KARMALU Living & Decor brings thoughtful home decor to homes across Nepal.",
+  originals: "RULE is a Nepali clothing brand making everyday wear for men and women: hoodies, sweatshirts, jackets, denim, tees and trousers, delivered across Nepal.",
+  decor: "RULE Living & Decor brings thoughtful home decor to homes across Nepal.",
 };
 
 /**
@@ -219,7 +219,7 @@ export function organizationJsonLd(brand: Brand) {
     url,
     // Square, so it fits Google's logo slots (the wide wordmark gets cropped there).
     logo: new URL("/icons/icon-512.png", SITE_URL).toString(),
-    image: new URL("/logos/karmalu%20originals%20logo.png", SITE_URL).toString(),
+    image: new URL("/icons/icon-512.png", SITE_URL).toString(),
     description: SHOP_ABOUT[brand],
     ...(sameAs.length > 0 && { sameAs }),
     ...(brand === "originals" && {

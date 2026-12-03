@@ -4,7 +4,7 @@ import path from "node:path";
 import type { CreateOrderInput, Order } from "@/types/order";
 
 /**
- * Order persistence layer (the "Karmify database").
+ * Order persistence layer (the "Rulify database").
  *
  * Source of truth = Supabase when NEXT_PUBLIC_SUPABASE_URL +
  * NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY are set. Until then it transparently

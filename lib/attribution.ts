@@ -1,5 +1,5 @@
 // Where a visitor came from (an ad, Instagram, Google…), remembered in the
-// browser for 30 days and sent with their order, so Karmify can show which
+// browser for 30 days and sent with their order, so Rulify can show which
 // orders an ad brought in. The latest non-direct visit wins: someone who comes
 // back by typing the address keeps the source that brought them first.
 

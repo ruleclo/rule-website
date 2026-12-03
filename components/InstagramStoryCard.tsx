@@ -60,8 +60,8 @@ export default function InstagramStoryCard({
         <span className="shrink-0 rounded-full bg-[conic-gradient(from_210deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75)] p-[2px]">
           <span className="block rounded-full bg-black p-[2px]">
             <span className="relative block h-8 w-8 overflow-hidden rounded-full bg-white">
-              {/* Wide logo file with the K in the middle: cropped to the K, so it renders ~107px wide. */}
-              <Image src="/logos/karmalu%20logo.png" alt="" fill sizes="110px" className="object-cover" />
+              {/* The Rule mark, centred in the round avatar. */}
+              <Image src="/logos/rule-mark.svg" alt="" fill sizes="32px" className="object-contain p-1.5" />
             </span>
           </span>
         </span>

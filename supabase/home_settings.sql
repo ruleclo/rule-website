@@ -1,4 +1,4 @@
--- KARMALU — home page settings, one row per shop (the hero photo).
+-- RULE — home page settings, one row per shop (the hero photo).
 -- Run in the Supabase SQL editor. Safe to run again — run it again whenever
 -- this file changes (it only adds what's missing).
 --

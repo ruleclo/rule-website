@@ -24,20 +24,20 @@ export const metadata: Metadata = {
   // Resolves relative share-image and canonical addresses to the live domain.
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://karmaluoriginals.com"),
   title: {
-    default: "KARMALU",
-    template: "%s | KARMALU",
+    default: "RULE",
+    template: "%s | RULE",
   },
   description:
-    "KARMALU is a Nepali brand: everyday clothing from Karmalu Originals, and thoughtful living & decor, delivered across Nepal.",
-  applicationName: "KARMALU",
-  keywords: ["Karmalu", "KARMALU", "Karmalu Originals", "Karmalu Nepal", "clothing brand Nepal", "hoodies Nepal", "everyday clothing"],
+    "RULE is a Nepali brand: everyday clothing from Rule, and thoughtful living & decor, delivered across Nepal.",
+  applicationName: "RULE",
+  keywords: ["Rule", "RULE", "Rule", "Rule Nepal", "clothing brand Nepal", "hoodies Nepal", "everyday clothing"],
   // The favicon set (app/favicon.ico, icon.png, apple-icon.png) is picked up from the app folder.
   // Search Console ownership: set GOOGLE_SITE_VERIFICATION to the code from its "HTML tag" option.
   ...(process.env.GOOGLE_SITE_VERIFICATION && { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }),
   openGraph: {
-    siteName: "KARMALU",
-    title: "KARMALU",
-    description: "Everyday clothing from Karmalu Originals, made in Nepal.",
+    siteName: "RULE",
+    title: "RULE",
+    description: "Everyday clothing from Rule, made in Nepal.",
     type: "website",
     locale: "en_US",
   },

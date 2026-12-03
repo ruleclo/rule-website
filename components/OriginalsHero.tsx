@@ -107,7 +107,7 @@ export default function OriginalsHero({
   return (
     <section
       ref={sectionRef}
-      aria-label="Karmalu Originals introduction"
+      aria-label="Rule introduction"
       className="relative h-[100svh] min-h-[600px] overflow-hidden bg-[var(--aw-accent)]"
     >
       <div ref={mediaRef} className="absolute inset-0 will-change-transform">
@@ -115,7 +115,7 @@ export default function OriginalsHero({
           <ProductImage
             preset="banner"
             src={image}
-            alt="Karmalu Originals everyday fashion"
+            alt="Rule everyday fashion"
             fill
             priority
             sizes="100vw"
@@ -147,7 +147,7 @@ export default function OriginalsHero({
 
           <h1 className="mt-4 font-hero text-[clamp(2.75rem,7vw,5.75rem)] font-normal leading-[0.98] tracking-[-0.015em] text-white">
             {/* The page's main heading names the brand for search engines and screen readers; the design shows only the line. */}
-            <span className="sr-only">KARMALU Originals: </span>
+            <span className="sr-only">RULE: </span>
             {headline.map((line, li) => (
               <span key={li} className="block">
                 {line.map(({ word, em }, wi) => {

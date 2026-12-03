@@ -52,7 +52,7 @@ const played = new Set<string>();
  */
 export default function PuzzleIntro({
   id,
-  mark = "KARMALU",
+  mark = "RULE",
   sub,
 }: {
   /** Which site this intro opens — each plays once per page load. */

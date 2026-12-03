@@ -8,7 +8,7 @@
 -- Why: create_order could be called by anyone holding the public (publishable)
 -- key, which every visitor's browser can see. Someone could skip the website
 -- and save an order with any prices they liked (a jacket for Rs 1), or flood
--- the orders list, and Karmify's "Sync Website" would import those orders
+-- the orders list, and Rulify's "Sync Website" would import those orders
 -- as they are. After this file:
 --   1. Only the website's server (secret key) can save orders. It prices every
 --      order from the catalogue itself.
