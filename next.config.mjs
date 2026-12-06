@@ -34,6 +34,9 @@ const nextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
 
   images: {
+    // Resized by Cloudinary/Unsplash, not Vercel (free-plan limit): lib/image-loader.ts
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
     qualities: [85, 90],
     remotePatterns: [
       {
