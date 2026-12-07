@@ -22,6 +22,8 @@ export interface ProductMedia {
   url: string;
   type: "image" | "video";
   publicId?: string;
+  /** Colour label (from the product's colours) this photo shows; picked in the admin. */
+  color?: string;
 }
 
 export interface Product {

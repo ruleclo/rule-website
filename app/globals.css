@@ -1013,6 +1013,7 @@ html.shop-cursor :is(button:disabled, [aria-disabled="true"]) {
 .admin-dark .border-black\/15{border-color:rgba(255,255,255,0.225)}
 .admin-dark .border-black\/20{border-color:rgba(255,255,255,0.3)}
 .admin-dark .border-black\/\[0\.05\]{border-color:rgba(255,255,255,0.075)}
+.admin-dark .border-black\/\[0\.06\]{border-color:rgba(255,255,255,0.09)}
 .admin-dark .border-black\/\[0\.07\]{border-color:rgba(255,255,255,0.105)}
 .admin-dark .border-black\/\[0\.08\]{border-color:rgba(255,255,255,0.12)}
 .admin-dark .hover\:bg-black\/5:hover{background-color:rgba(255,255,255,0.065)}

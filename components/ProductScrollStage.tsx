@@ -5,6 +5,7 @@ import ZoomSlide from "@/components/ZoomSlide";
 import VideoSlide from "@/components/VideoSlide";
 import type { ProductMedia } from "@/types";
 import { ORIGINALS_STAGE_SIZES } from "@/lib/image";
+import { COLOUR_PICKED_EVENT, photoIndexForColour } from "@/lib/colour-photos";
 
 /** Navbar height once scrolled (h-14) — the stage pins just below it. */
 const HEADER_PX = 56;
@@ -152,6 +153,23 @@ export default function ProductScrollStage({
     if (i === scrollActive) setAutoPhoto(null);
     window.scrollTo({ top: g.photoAt(i), behavior: near ? "instant" : "smooth" });
   };
+
+  // A colour swatch was clicked: bring up the first photo tagged with that colour.
+  useEffect(() => {
+    const onColour = (e: Event) => {
+      const i = photoIndexForColour(live.current.images, (e as CustomEvent<string>).detail);
+      if (i < 0) return;
+      if (window.matchMedia("(min-width: 1024px)").matches) {
+        // Change the photo without moving the page, like autoplay does.
+        setAutoPhoto(i === live.current.scrollActive ? null : i);
+      } else {
+        const carousel = carouselRef.current;
+        carousel?.scrollTo({ left: i * carousel.clientWidth, behavior: "smooth" });
+      }
+    };
+    window.addEventListener(COLOUR_PICKED_EVENT, onColour);
+    return () => window.removeEventListener(COLOUR_PICKED_EVENT, onColour);
+  }, []);
 
   // Desktop: one wheel notch / trackpad swipe = one photo while pinned.
   // The page position jumps instantly (invisible — the stage is pinned) and

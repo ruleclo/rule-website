@@ -4,6 +4,9 @@ import { useRef, useState } from "react";
 import { getUploadSignature, recordUpload } from "@/app/admin/actions";
 import type { MediaAsset } from "@/lib/admin-types";
 import { useToast } from "@/components/admin/Toaster";
+import { shrinkImage } from "@/lib/shrink-image";
+
+const mb = (bytes: number) => `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 
 /** Cloudinary free-plan limits. */
 const MAX_IMAGE_MB = 10;
@@ -67,7 +70,8 @@ export default function Uploader({
       firstError ??= error;
     };
 
-    for (const file of list) {
+    for (const original of list) {
+      let file = original;
       const id = `${file.name}-${file.size}-${file.lastModified}-${Math.random()}`;
       setJobs((js) => [...js, { id, name: file.name, progress: 0 }]);
 
@@ -78,6 +82,17 @@ export default function Uploader({
         continue;
       }
       const limit = isVideo ? MAX_VIDEO_MB : MAX_IMAGE_MB;
+      // Every photo is optimised here in the browser before upload (and brought under the limit).
+      if (isImage) {
+        update(id, { name: `${original.name} (making smaller…)` });
+        try {
+          file = await shrinkImage(file, limit * 1024 * 1024 * 0.95);
+          update(id, { name: file === original ? original.name : `${original.name} (${mb(original.size)} → ${mb(file.size)})` });
+        } catch (e) {
+          fail(id, e instanceof Error ? e.message : "Couldn't make this photo smaller.");
+          continue;
+        }
+      }
       if (file.size > limit * 1024 * 1024) {
         fail(id, `Too large — ${isVideo ? "videos" : "photos"} can be up to ${limit} MB.`);
         continue;
@@ -137,7 +152,7 @@ export default function Uploader({
       >
         <span className="text-sm font-medium">Drop photos or videos here, or click to choose</span>
         <span className="text-xs text-black/55">
-          Photos up to {MAX_IMAGE_MB} MB · videos up to {MAX_VIDEO_MB} MB
+          Photos are made smaller for you before upload · videos up to {MAX_VIDEO_MB} MB
         </span>
       </button>
       <input

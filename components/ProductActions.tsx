@@ -1,4 +1,5 @@
 "use client";
+import { COLOUR_PICKED_EVENT } from "@/lib/colour-photos";
 import { shopHref } from "@/lib/shops";
 
 import { useEffect, useState } from "react";
@@ -167,6 +168,8 @@ export default function ProductActions({ product }: { product: Product }) {
 
   const pickColour = (c: (typeof colours)[number]) => {
     setSelectedColour(c);
+    // The photo stage shows a photo of this colour, if one is tagged in the admin.
+    window.dispatchEvent(new CustomEvent(COLOUR_PICKED_EVENT, { detail: c.label }));
     setBagNote(null);
     // A size sold out in the new colour can't stay picked.
     if (selectedSize && stockLeft(stock, selectedSize, c.label) === 0) setSelectedSize(null);

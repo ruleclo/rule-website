@@ -32,6 +32,7 @@
 - Media can't be deleted while a product still uses it.
 - Product photos: first photo is the main image; an optional "hover" photo shows on cards.
   Videos play in the product page gallery (VideoSlide); the first media item should be a photo.
+  Each photo can be tagged with one of the product's colours (`media[].color`, a colour label; picker under the photo in the product form). Picking that colour on the product page shows its first tagged photo (`lib/colour-photos.ts`, window event from ProductActions → ProductScrollStage), and tapping a colour dot on a shop card swaps the card photo. Stored in the `media` JSON; no SQL needed.
 - Categories: URL name (slug) is fixed after creation; deleting one requires moving its products;
   a shop keeps at least one category (otherwise the storefront falls back to built-in categories).
   Reserved slugs (shop, product, cart, checkout, about, faq, contact, admin, api) are refused.

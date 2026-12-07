@@ -449,12 +449,23 @@ export default function ProductForm({
                   onChange={(e) => {
                     const colors = [...p.colors];
                     colors[i] = { ...c, label: e.target.value };
-                    set("colors", colors);
+                    // Photos tagged with this colour follow the rename.
+                    setP((prev) => ({
+                      ...prev,
+                      colors,
+                      media: prev.media.map((m) => (m.color !== undefined && m.color === c.label ? { ...m, color: e.target.value } : m)),
+                    }));
                   }}
                 />
                 <button
                   type="button"
-                  onClick={() => set("colors", p.colors.filter((_, j) => j !== i))}
+                  onClick={() =>
+                    setP((prev) => ({
+                      ...prev,
+                      colors: prev.colors.filter((_, j) => j !== i),
+                      media: prev.media.map((m) => (m.color === c.label ? { ...m, color: undefined } : m)),
+                    }))
+                  }
                   className="px-2 text-sm text-red-600 hover:underline"
                 >
                   Remove
@@ -555,7 +566,7 @@ export default function ProductForm({
             </p>
           </Section>
 
-          <Section title="Photos & videos" hint="Drag to reorder. The first photo is the main one.">
+          <Section title="Photos & videos" hint="Drag to reorder. The first photo is the main one. Pick a colour under a photo to show it when shoppers choose that colour.">
             {p.media.length > 0 && (
               <ul className="grid grid-cols-3 gap-2">
                 {p.media.map((m, i) => (
@@ -572,7 +583,18 @@ export default function ProductForm({
                       dragIndex === i ? "opacity-40" : ""
                     } ${i === 0 ? "border-[#3d3d3d] ring-1 ring-[#3d3d3d]" : "border-black/[0.07]"}`}
                   >
-                    <MediaThumb url={m.url} type={m.type} className="aspect-[4/5]" sizes="110px" />
+                    <div className="relative">
+                      <MediaThumb url={m.url} type={m.type} className="aspect-[4/5]" sizes="110px" />
+                      {m.type === "image" && i !== 0 && (
+                        <button
+                          type="button"
+                          onClick={() => set("hoverUrl", p.hoverUrl === m.url ? null : m.url)}
+                          className="absolute inset-x-1.5 bottom-1.5 rounded-lg bg-white/90 py-1 text-[10px] font-medium opacity-0 backdrop-blur transition group-hover:opacity-100 focus:opacity-100"
+                        >
+                          {p.hoverUrl === m.url ? "Remove hover" : "Use on hover"}
+                        </button>
+                      )}
+                    </div>
                     {i === 0 && (
                       <span className="absolute left-1.5 top-1.5 rounded-full bg-[#3d3d3d] px-2 py-0.5 text-[10px] font-medium text-white">
                         Main
@@ -596,14 +618,33 @@ export default function ProductForm({
                         ✕
                       </button>
                     </div>
-                    {m.type === "image" && i !== 0 && (
-                      <button
-                        type="button"
-                        onClick={() => set("hoverUrl", p.hoverUrl === m.url ? null : m.url)}
-                        className="absolute inset-x-1.5 bottom-8 rounded-lg bg-white/90 py-1 text-[10px] font-medium opacity-0 backdrop-blur transition group-hover:opacity-100 focus:opacity-100"
-                      >
-                        {p.hoverUrl === m.url ? "Remove hover" : "Use on hover"}
-                      </button>
+                    {m.type === "image" && p.colors.some((c) => c.label.trim()) && (
+                      <label className="flex items-center gap-1 border-t border-black/[0.06] px-1.5 py-1 text-[10px]">
+                        <span
+                          aria-hidden
+                          className="h-2.5 w-2.5 shrink-0 rounded-full border border-black/15"
+                          style={{ backgroundColor: p.colors.find((c) => c.label === m.color)?.hex ?? "transparent" }}
+                        />
+                        <select
+                          value={m.color ?? ""}
+                          aria-label={`Colour shown in photo ${i + 1}`}
+                          onChange={(e) => {
+                            const media = [...p.media];
+                            media[i] = { ...m, color: e.target.value || undefined };
+                            set("media", media);
+                          }}
+                          className="min-w-0 flex-1 cursor-pointer bg-transparent text-black/70 outline-none"
+                        >
+                          <option value="">Any colour</option>
+                          {p.colors
+                            .filter((c) => c.label.trim())
+                            .map((c) => (
+                              <option key={c.label} value={c.label}>
+                                {c.label}
+                              </option>
+                            ))}
+                        </select>
+                      </label>
                     )}
                   </li>
                 ))}

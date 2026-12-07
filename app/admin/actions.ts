@@ -144,7 +144,11 @@ function toRow(input: AdminProductInput) {
     sizes: input.sizes,
     size_chart: cleanSizeChart(input.sizeChart, input.sizes),
     colors: input.colors.map((c) => ({ hex: c.hex.toUpperCase(), label: c.label.trim() })),
-    media: input.media.map(({ url, type, publicId }) => ({ url, type, ...(publicId ? { publicId } : {}) })),
+    media: input.media.map(({ url, type, publicId, color }) => {
+      // Keep a colour tag only on photos, and only for a colour the product still has.
+      const tag = type === "image" && color && input.colors.some((c) => c.label.trim() === color.trim()) ? color.trim() : null;
+      return { url, type, ...(publicId ? { publicId } : {}), ...(tag ? { color: tag } : {}) };
+    }),
     hover_url: input.hoverUrl,
     // Only sent when the form knows about try-on, so saves work before try_on.sql is run.
     ...(input.tryOn !== undefined ? { tryon: normalizeTryOn(input.tryOn) } : {}),

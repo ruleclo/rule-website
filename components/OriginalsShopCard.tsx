@@ -1,5 +1,6 @@
 "use client";
 
+import { photoIndexForColour } from "@/lib/colour-photos";
 import ProductImage from "@/components/ProductImage";
 import Link from "next/link";
 import { useState } from "react";
@@ -37,6 +38,8 @@ export default function OriginalsShopCard({
   const sizes = product.sizes ?? [];
   const colors = product.colors ?? [];
   const [pickedColor, setPickedColor] = useState(colors[0]?.label);
+  /** Photo tagged in the admin with the colour the shopper tapped (none until they tap one). */
+  const [colourPhoto, setColourPhoto] = useState<string | null>(null);
 
   const addToCart = (size?: string, color?: string) => {
     cart.add(product, 1, size, color);
@@ -58,6 +61,8 @@ export default function OriginalsShopCard({
   const handlePickColor = (e: React.MouseEvent, label: string) => {
     e.preventDefault();
     setPickedColor(label);
+    const i = photoIndexForColour(product.media, label);
+    if (i >= 0) setColourPhoto(product.media![i].url);
     if (sizes.length === 0) addToCart(undefined, label);
   };
 
@@ -87,7 +92,7 @@ export default function OriginalsShopCard({
       >
         <ProductImage
           preset="card"
-          src={product.image}
+          src={colourPhoto ?? product.image}
           alt={product.name}
           fill
           sizes={imageSizes}
