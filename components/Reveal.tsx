@@ -38,7 +38,10 @@ export default function Reveal({
           observer.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+      // Start a little before the element reaches the screen. Waiting until it was
+      // 12% visible (and 8% clear of the bottom edge) left blank space on screen
+      // during a quick scroll on phones, as content only faded in afterwards.
+      { threshold: 0, rootMargin: "0px 0px 15% 0px" },
     );
     observer.observe(el);
     return () => observer.disconnect();

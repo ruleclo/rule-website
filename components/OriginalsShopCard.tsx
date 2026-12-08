@@ -165,12 +165,12 @@ export default function OriginalsShopCard({
                       onClick={(e) => handlePickColor(e, c.label)}
                       aria-label={c.label}
                       title={c.label}
-                      className={`w-6 h-6 rounded-full transition-all ${
+                      className={`w-6 h-6 rounded-full border border-[var(--aw-ink)]/25 transition-all ${
                         pickedColor === c.label
                           ? "ring-2 ring-offset-1 ring-[var(--aw-ink)]"
                           : "hover:ring-1 hover:ring-offset-1 hover:ring-[var(--aw-ink)]/40"
                       }`}
-                      style={{ backgroundColor: c.hex, border: c.hex === "#ebebeb" ? "1px solid rgba(0,0,0,0.15)" : "none" }}
+                      style={{ backgroundColor: c.hex }}
                     />
                   ))}
                 </div>
@@ -182,7 +182,7 @@ export default function OriginalsShopCard({
                       key={s}
                       onClick={(e) => handlePickSize(e, s)}
                       disabled={sizeSoldOut(s)}
-                      className="min-w-[2.25rem] px-2 py-1.5 text-center rounded text-[11px] font-bold text-[var(--aw-ink)] border border-[var(--aw-ink)]/20 hover:bg-[var(--aw-ink)] hover:text-[var(--aw-bg)] hover:border-[var(--aw-ink)] transition-colors disabled:opacity-30 disabled:line-through disabled:pointer-events-none"
+                      className="min-w-[2.25rem] px-2 py-1.5 text-center rounded text-xs font-bold text-[var(--aw-ink)] border border-[var(--aw-ink)]/20 hover:bg-[var(--aw-ink)] hover:text-[var(--aw-bg)] hover:border-[var(--aw-ink)] transition-colors disabled:opacity-30 disabled:line-through disabled:pointer-events-none"
                     >
                       {s}
                     </button>
@@ -194,7 +194,7 @@ export default function OriginalsShopCard({
           <button
             onClick={handleAdd}
             disabled={soldOut}
-            className="w-full py-3 bg-[var(--aw-ink)] text-[var(--aw-bg)] text-[11px] font-medium uppercase tracking-[0.2em] flex items-center justify-center gap-2 hover:bg-[var(--aw-maroon)] transition-colors active:scale-[0.98] cursor-pointer"
+            className="w-full py-3 bg-[var(--aw-ink)] text-[var(--aw-bg)] text-xs font-medium uppercase tracking-[0.2em] flex items-center justify-center gap-2 hover:bg-[var(--aw-maroon)] transition-colors active:scale-[0.98] cursor-pointer"
           >
             {added ? (
               <>
@@ -215,7 +215,7 @@ export default function OriginalsShopCard({
       <div className="pt-4 flex flex-col gap-1">
         <Link href={href} className="block">
           <span className="flex items-center justify-between gap-2">
-            <span className="truncate text-[10px] text-[var(--aw-ink-muted)] uppercase tracking-[0.2em]">
+            <span className="truncate text-[11px] text-[var(--aw-ink-muted)] uppercase tracking-[0.2em]">
               {product.category}
             </span>
             {/* Available colours, so shoppers see the options before opening the product */}
@@ -225,11 +225,11 @@ export default function OriginalsShopCard({
                   <span
                     key={c.hex + c.label}
                     title={c.label}
-                    className="h-2.5 w-2.5 rounded-full ring-1 ring-inset ring-black/15"
+                    className="h-2.5 w-2.5 rounded-full ring-1 ring-inset ring-[var(--aw-ink)]/25"
                     style={{ backgroundColor: c.hex }}
                   />
                 ))}
-                {colors.length > 4 && <span className="text-[10px] text-[var(--aw-ink-muted)]">+{colors.length - 4}</span>}
+                {colors.length > 4 && <span className="text-[11px] text-[var(--aw-ink-muted)]">+{colors.length - 4}</span>}
               </span>
             )}
           </span>
@@ -259,12 +259,12 @@ export default function OriginalsShopCard({
                   onClick={(e) => handlePickColor(e, c.label)}
                   aria-label={c.label}
                   title={c.label}
-                  className={`w-7 h-7 rounded-full transition-all ${
+                  className={`w-7 h-7 rounded-full border border-[var(--aw-ink)]/25 transition-all ${
                     pickedColor === c.label
                       ? "ring-2 ring-offset-1 ring-[var(--aw-ink)]"
                       : ""
                   }`}
-                  style={{ backgroundColor: c.hex, border: c.hex === "#ebebeb" ? "1px solid rgba(0,0,0,0.15)" : "none" }}
+                  style={{ backgroundColor: c.hex }}
                 />
               ))}
             </div>
@@ -275,7 +275,7 @@ export default function OriginalsShopCard({
                 <button
                   key={s}
                   onClick={(e) => handlePickSize(e, s)}
-                  className="min-w-[2.25rem] px-2 py-1.5 text-center rounded text-[11px] font-bold text-[var(--aw-ink)] border border-[var(--aw-ink)]/20 active:scale-95 transition-transform disabled:opacity-30 disabled:line-through disabled:pointer-events-none"
+                  className="min-w-[2.25rem] px-2 py-1.5 text-center rounded text-xs font-bold text-[var(--aw-ink)] border border-[var(--aw-ink)]/20 active:scale-95 transition-transform disabled:opacity-30 disabled:line-through disabled:pointer-events-none"
                 >
                   {s}
                 </button>
@@ -285,7 +285,7 @@ export default function OriginalsShopCard({
           <button
             onClick={handleAdd}
             disabled={soldOut}
-            className="w-full py-2.5 border border-[var(--aw-ink)] text-[var(--aw-ink)] text-[11px] font-medium uppercase tracking-[0.2em] flex items-center justify-center gap-2 active:scale-[0.98] transition-transform cursor-pointer"
+            className="w-full py-2.5 border border-[var(--aw-ink)] text-[var(--aw-ink)] text-xs font-medium uppercase tracking-[0.2em] flex items-center justify-center gap-2 active:scale-[0.98] transition-transform cursor-pointer"
           >
             {added ? (
               <>

@@ -38,6 +38,7 @@ export default function BrandNavbar() {
   const { getCategories } = useCatalog();
   const categories = getCategories(brand);
 
+  // Originals keeps the bar to Shop and Contact; About and FAQ are linked from the footer.
   const links =
     brand === "originals"
       ? [{ href: `${basePath}/contact`, label: "Contact" }]
@@ -54,10 +55,18 @@ export default function BrandNavbar() {
     pathname.startsWith(`${basePath}/shop`) ||
     categories.some((c) => pathname.startsWith(`${basePath}/${c.slug}`));
 
-  // Shrink + solidify on scroll
+  // Shrink + solidify on scroll. On most pages the bar sits in the page flow, so
+  // shrinking it (about 40px: the announcement folds away and the nav gets
+  // shorter) moves the page by that much. With one threshold that move crossed
+  // it back and the bar flickered between sizes near the top (on phones it never
+  // stopped). So it shrinks past SHRINK_AT and grows again only at the very top:
+  // the gap between the two is wider than the bar's change in height.
   useEffect(() => {
+    const SHRINK_AT = 56;
+    const GROW_AT = 2;
     const onScroll = () => {
-      setScrolled(window.scrollY > 12);
+      const y = window.scrollY;
+      setScrolled((was) => (was ? y > GROW_AT : y > SHRINK_AT));
       // Originals home: switch from the see-through hero style once the
       // full-screen hero has scrolled out from under the bar.
       setPastHero(window.scrollY > window.innerHeight - 64);
@@ -97,7 +106,7 @@ export default function BrandNavbar() {
             scrolled ? "max-h-0 border-transparent opacity-0" : "max-h-9 opacity-100"
           } ${overHero ? "border-white/15 bg-black/25" : "border-[var(--color-ink)]/10 bg-[#111111]"}`}
         >
-          <p className="px-4 py-2 text-[11px] font-medium tracking-wide text-white sm:text-xs">
+          <p className="px-4 py-2 text-xs font-medium tracking-wide text-white">
             Free delivery on orders over Rs. {FREE_SHIPPING_THRESHOLD.toLocaleString("en-IN")}
           </p>
         </div>
@@ -221,14 +230,14 @@ export default function BrandNavbar() {
         <div className="px-4 pt-3 flex flex-col gap-3">
           {/* Shop section */}
           <div>
-            <div className="flex items-center justify-between px-4 mb-1">
-              <p className="text-[11px] font-semibold tracking-widest uppercase text-[var(--color-ink-muted)]">
+            <div className="flex items-center justify-between pl-4 pr-1 mb-1">
+              <p className="text-xs font-semibold tracking-widest uppercase text-[var(--color-ink-muted)]">
                 Shop
               </p>
               <Link
                 href={`${basePath}/shop`}
                 onClick={() => setMobileOpen(false)}
-                className="text-[10px] font-bold uppercase tracking-widest text-[var(--brand)]"
+                className="inline-flex min-h-10 items-center px-3 text-xs font-bold uppercase tracking-widest text-[var(--brand)]"
               >
                 All →
               </Link>

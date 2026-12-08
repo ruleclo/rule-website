@@ -5,7 +5,7 @@ import { Check, MapPin, Search } from "@/components/icons";
 import type { ShippingArea } from "@/lib/shipping";
 
 const field =
-  "w-full pl-10 pr-4 py-3 rounded-xl border border-[var(--color-ink)]/15 bg-white text-sm text-[var(--color-ink)] placeholder:text-[var(--color-ink)]/35 outline-none focus:ring-2 focus:ring-[var(--brand)]/50 transition";
+  "w-full pl-10 pr-4 py-3 rounded-xl border border-[var(--color-ink)]/15 bg-white text-base sm:text-sm text-[var(--color-ink)] placeholder:text-[var(--color-ink)]/35 outline-none focus:ring-2 focus:ring-[var(--brand)]/50 transition";
 
 async function loadAreas(params: string): Promise<ShippingArea[] | null> {
   try {
@@ -130,7 +130,7 @@ export default function DeliveryAreaPicker({
               <MapPin size={14} className="text-[var(--color-ink)]/40 shrink-0" />
               <span className="min-w-0 flex-1 truncate">{option.title}</span>
               {option.hub && (
-                <span className="max-w-[35%] truncate text-[11px] text-[var(--color-ink-muted)]">{option.hub}</span>
+                <span className="max-w-[35%] truncate text-xs text-[var(--color-ink-muted)]">{option.hub}</span>
               )}
             </button>
           ))}

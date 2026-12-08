@@ -160,7 +160,7 @@ export default function CartDrawer() {
                 <span>Products subtotal</span>
                 <span>{formatNpr(subtotal)}</span>
               </div>
-              <p className="text-[11px] leading-5 text-[var(--color-ink-muted)]">
+              <p className="text-xs leading-5 text-[var(--color-ink-muted)]">
                 {brand === "originals"
                   ? "Delivery is calculated from your area at checkout."
                   : "Delivery charges are confirmed before your request is accepted."}

@@ -202,7 +202,7 @@ export default function ProductActions({ product }: { product: Product }) {
       {/* Colour swatches */}
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-semibold uppercase tracking-widest text-[var(--color-ink)]/70">
+          <span className="text-xs font-semibold uppercase tracking-widest text-[var(--color-ink)]/70">
             Colour
           </span>
           <span className="text-xs font-medium text-[var(--color-ink)]">
@@ -217,12 +217,14 @@ export default function ProductActions({ product }: { product: Product }) {
               aria-pressed={selectedColour.hex === c.hex}
               aria-label={colourLeft(c.label) === 0 ? `${c.label} (sold out)` : c.label}
               title={colourLeft(c.label) === 0 ? `${c.label}: sold out` : c.label}
-              className={`relative w-7 h-7 rounded-full transition-all duration-150 ${
+              // The outline keeps colours close to the page's own (black on the dark
+              // theme, white on a light one) visible.
+              className={`relative w-7 h-7 rounded-full border border-[var(--color-ink)]/25 transition-all duration-150 ${
                 selectedColour.hex === c.hex
                   ? "ring-2 ring-offset-2 ring-[var(--color-ink)]"
                   : "hover:ring-1 hover:ring-offset-1 hover:ring-[var(--color-ink)]/40"
               } ${colourLeft(c.label) === 0 ? "opacity-35" : ""}`}
-              style={{ backgroundColor: c.hex, border: c.hex === "#ebebeb" ? "1px solid rgba(34,34,34,0.15)" : "none" }}
+              style={{ backgroundColor: c.hex }}
             />
           ))}
         </div>
@@ -232,7 +234,7 @@ export default function ProductActions({ product }: { product: Product }) {
       {sizes.length > 0 && (
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-widest text-[var(--color-ink)]/70">
+            <span className="text-xs font-semibold uppercase tracking-widest text-[var(--color-ink)]/70">
               Select Size
             </span>
             {sizeChart && (
@@ -313,7 +315,7 @@ export default function ProductActions({ product }: { product: Product }) {
         type="button"
         onClick={handleAddToBag}
         disabled={soldOut}
-        className={`w-full py-4 text-[11px] font-medium uppercase tracking-[0.22em] transition-all duration-200 flex items-center justify-center gap-2.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 ${
+        className={`w-full py-4 text-xs font-medium uppercase tracking-[0.22em] transition-all duration-200 flex items-center justify-center gap-2.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2 ${
           added
             ? "bg-green-600 text-white"
             : soldOut
@@ -352,7 +354,7 @@ export default function ProductActions({ product }: { product: Product }) {
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-black/10 bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-10px_30px_-20px_rgba(0,0,0,0.35)] backdrop-blur lg:hidden">
         <div className="mx-auto flex max-w-lg items-center gap-3">
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[10px] font-semibold uppercase tracking-wider text-[var(--color-ink-muted)]">
+            <p className="truncate text-xs font-semibold uppercase tracking-wider text-[var(--color-ink-muted)]">
               {sizes.length === 0
                 ? selectedColour.label
                 : selectedSize
@@ -362,7 +364,7 @@ export default function ProductActions({ product }: { product: Product }) {
             <p className="text-sm font-medium text-[var(--color-ink)]">
               {formatNpr(product.price)}
               {choiceDone && isLowStock(leftNow) && (
-                <span className="ml-2 text-[11px] font-semibold text-[var(--color-cherry)]">Only {leftNow} left</span>
+                <span className="ml-2 text-xs font-semibold text-[var(--color-cherry)]">Only {leftNow} left</span>
               )}
             </p>
           </div>
@@ -371,7 +373,7 @@ export default function ProductActions({ product }: { product: Product }) {
             onClick={handleAddToBag}
             disabled={soldOut}
             aria-describedby={sizeError ? "size-error" : undefined}
-            className="disabled:opacity-40 flex min-h-12 flex-1 items-center justify-center gap-2 bg-[var(--color-ink)] px-4 text-[11px] font-medium uppercase tracking-[0.2em] text-white transition-colors hover:bg-[var(--brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2"
+            className="disabled:opacity-40 flex min-h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap bg-[var(--color-ink)] px-4 text-xs font-medium uppercase tracking-[0.2em] text-white transition-colors hover:bg-[var(--brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-2"
           >
             {added ? <Check size={16} /> : <Cart size={16} />}
             {added ? "Added" : soldOut ? "Sold out" : bagNote ? "All in bag" : "Add to bag"}

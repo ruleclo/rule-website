@@ -328,7 +328,7 @@ export default function OriginalsCategoryView({
         onChange={(e) => update({ q: e.target.value })}
         placeholder={`Search ${isAll ? "the collection" : category.name.toLowerCase()}`}
         aria-label="Search products"
-        className="h-10 w-full border-b border-[var(--aw-ink)]/15 bg-transparent pl-6 pr-2 text-sm text-[var(--aw-ink)] outline-none transition-colors placeholder:text-[var(--aw-ink-muted)] focus:border-[var(--aw-ink)]"
+        className="h-10 w-full border-b border-[var(--aw-ink)]/15 bg-transparent pl-6 pr-2 text-base sm:text-sm text-[var(--aw-ink)] outline-none transition-colors placeholder:text-[var(--aw-ink-muted)] focus:border-[var(--aw-ink)]"
       />
     </label>
   );

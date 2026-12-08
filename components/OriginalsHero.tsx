@@ -130,13 +130,16 @@ export default function OriginalsHero({
       <div ref={shadeRef} aria-hidden className="absolute inset-0 bg-black opacity-0" />
 
       {/* Phones: full height, text top-left and the "Just dropped" card at the bottom.
-          Tablets/desktop: everything sits along the bottom. */}
+          Tablets/desktop: everything sits along the bottom.
+          pt-28 clears the fixed bar (about 90px with the announcement strip); with
+          pt-20 the "Rule.clo" line sat under it. The phone marks in
+          components/admin/HomeHeroManager.tsx follow this offset. */}
       <div
         ref={contentRef}
-        className="absolute inset-x-0 bottom-0 top-0 z-10 flex flex-col justify-between gap-6 px-6 pb-10 pt-20 will-change-transform sm:gap-10 sm:px-10 sm:pb-16 md:top-auto md:justify-end md:pt-28 lg:flex-row lg:items-end lg:justify-between lg:px-16"
+        className="absolute inset-x-0 bottom-0 top-0 z-10 flex flex-col justify-between gap-6 px-6 pb-10 pt-28 will-change-transform sm:gap-10 sm:px-10 sm:pb-16 md:top-auto md:justify-end md:pt-28 lg:flex-row lg:items-end lg:justify-between lg:px-16"
       >
         <div className="max-w-3xl">
-          <p className="rise-in rise-in-1 text-[11px] font-semibold uppercase tracking-[0.25em] text-white/90 sm:text-xs">
+          <p className="rise-in rise-in-1 text-xs font-semibold uppercase tracking-[0.25em] text-white/90">
             Rule.clo
           </p>
 
@@ -175,7 +178,7 @@ export default function OriginalsHero({
           >
             <Link
               href={shopHref("originals", "/shop")}
-              className="group relative inline-flex min-h-12 items-center justify-center gap-3 overflow-hidden rounded-full bg-white px-8 text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--aw-ink)] transition-transform active:scale-[0.97]"
+              className="group relative inline-flex min-h-12 items-center justify-center gap-3 overflow-hidden rounded-full bg-white px-8 text-xs font-medium uppercase tracking-[0.22em] text-[var(--aw-ink)] transition-transform active:scale-[0.97]"
             >
               <span className="absolute inset-0 origin-left scale-x-0 bg-[var(--aw-highlight)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100" />
               <span className="relative transition-colors duration-300 group-hover:text-white">
@@ -188,7 +191,7 @@ export default function OriginalsHero({
             </Link>
             <a
               href="#categories"
-              className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/40 px-8 text-[11px] font-medium uppercase tracking-[0.22em] text-white backdrop-blur-md transition-colors hover:border-white hover:bg-white/10"
+              className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/40 px-8 text-xs font-medium uppercase tracking-[0.22em] text-white backdrop-blur-md transition-colors hover:border-white hover:bg-white/10"
             >
               Explore categories
             </a>

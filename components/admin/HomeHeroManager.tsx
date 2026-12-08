@@ -39,14 +39,16 @@ const ORIGINALS_MARKS: Record<"computer" | "phone", Mark[]> = {
     { left: 17.1, bottom: 4.4, w: 16, h: 3.3, className: "rounded-full border border-white/45" },
     { right: 4.4, bottom: 4.4, w: 21.1, h: 7.4, className: `rounded-[1.1cqw] ${CARD}` },
   ],
+  // Phone text sits 32px (8.2cqw at 390px) lower since OriginalsHero's top padding
+  // went from pt-20 to pt-28 to clear the bar (2026-12).
   phone: [
-    { left: 6.2, top: 22.8, w: 68.5, h: 2.6, className: "rounded-full bg-white/50" },
-    { left: 6.2, top: 32, w: 36.7, h: 9, className: HEADLINE },
-    { left: 6.2, top: 44.3, w: 39.7, h: 9, className: HEADLINE },
-    { left: 6.2, top: 62.3, w: 77, h: 3, className: BODY_TEXT },
-    { left: 6.2, top: 68.2, w: 49, h: 3, className: BODY_TEXT },
-    { left: 6.2, top: 80.5, w: 43.8, h: 12.3, className: "rounded-full bg-white/60" },
-    { left: 6.2, top: 95.9, w: 59.2, h: 12.3, className: "rounded-full border border-white/45" },
+    { left: 6.2, top: 31, w: 68.5, h: 2.6, className: "rounded-full bg-white/50" },
+    { left: 6.2, top: 40.2, w: 36.7, h: 9, className: HEADLINE },
+    { left: 6.2, top: 52.5, w: 39.7, h: 9, className: HEADLINE },
+    { left: 6.2, top: 70.5, w: 77, h: 3, className: BODY_TEXT },
+    { left: 6.2, top: 76.4, w: 49, h: 3, className: BODY_TEXT },
+    { left: 6.2, top: 88.7, w: 43.8, h: 12.3, className: "rounded-full bg-white/60" },
+    { left: 6.2, top: 104.1, w: 59.2, h: 12.3, className: "rounded-full border border-white/45" },
     { left: 6.2, bottom: 10.3, w: 73.8, h: 20.5, className: `rounded-[4cqw] ${CARD}` },
   ],
 };

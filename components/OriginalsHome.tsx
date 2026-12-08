@@ -187,7 +187,9 @@ export default async function OriginalsHome() {
           {newArrivals.map((product, i) => (
             <Reveal
               key={product.id}
-              delay={i * 120}
+              // A short stagger: at 120ms a card each, the fourth waited 360ms more
+              // before it even started to fade in.
+              delay={Math.min(i, 3) * 60}
               // Automatic mode shows 4 so 2-col rows fill; the 4th hides on the 3-col desktop grid.
               className={!curated && i === 3 ? "lg:hidden" : undefined}
             >

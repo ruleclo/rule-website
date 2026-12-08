@@ -75,7 +75,7 @@ function Field({
 } & React.InputHTMLAttributes<HTMLInputElement> &
   React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
   const control =
-    "peer w-full rounded-2xl border border-[var(--color-ink)]/12 bg-white px-4 pb-2.5 pt-6 text-sm text-[var(--color-ink)] outline-none transition-all duration-300 placeholder:text-transparent hover:border-[var(--color-ink)]/30 focus:border-[var(--brand)] focus:shadow-[0_0_0_4px_var(--brand-soft)]";
+    "peer w-full rounded-2xl border border-[var(--color-ink)]/12 bg-white px-4 pb-2.5 pt-6 text-base sm:text-sm text-[var(--color-ink)] outline-none transition-all duration-300 placeholder:text-transparent hover:border-[var(--color-ink)]/30 focus:border-[var(--brand)] focus:shadow-[0_0_0_4px_var(--brand-soft)]";
   return (
     <label className="relative block">
       {textarea ? (

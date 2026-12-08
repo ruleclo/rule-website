@@ -36,7 +36,7 @@ function WearWithCard({
         />
       </div>
       <div>
-        <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--aw-ink-muted)]">
+        <p className="text-[11px] uppercase tracking-[0.2em] text-[var(--aw-ink-muted)]">
           {product.category}
         </p>
         <p className="mt-1 line-clamp-2 font-display text-sm leading-snug text-[var(--aw-ink)] transition-colors group-hover:text-[var(--aw-maroon)]">
@@ -111,7 +111,7 @@ export default async function ProductDetail({
           <div className="rise-in">
             <Link
               href={`${basePath}/${product.categorySlug}`}
-              className="group inline-flex items-center gap-1.5 text-[11px] text-[var(--aw-ink-muted)] transition-colors hover:text-[var(--aw-ink)]"
+              className="group inline-flex items-center gap-1.5 text-xs text-[var(--aw-ink-muted)] transition-colors hover:text-[var(--aw-ink)]"
             >
               <ArrowLeft size={12} className="transition-transform group-hover:-translate-x-0.5" />
               Back to {product.category}
@@ -122,7 +122,7 @@ export default async function ProductDetail({
                 Rule
               </p>
               {product.badge && (
-                <span className="border border-[var(--aw-ink)]/15 px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.18em] text-[var(--aw-ink)]">
+                <span className="border border-[var(--aw-ink)]/15 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--aw-ink)]">
                   {product.badge}
                 </span>
               )}
@@ -177,7 +177,7 @@ export default async function ProductDetail({
               </div>
             )} */}
 
-            <ol className="mt-7 flex flex-col gap-2 border-t border-[var(--aw-ink)]/10 pt-5 text-[11px] leading-5 text-[var(--aw-ink-muted)]">
+            <ol className="mt-7 flex flex-col gap-2 border-t border-[var(--aw-ink)]/10 pt-5 text-xs leading-5 text-[var(--aw-ink-muted)]">
               {[
                 "Choose your colour and size",
                 "Place your order and pay cash on delivery",

@@ -55,7 +55,11 @@ export default function BrandFooter() {
   const year = new Date().getFullYear();
   const companyLinks =
     brand === "originals"
-      ? [{ href: `${basePath}/contact`, label: "Contact" }]
+      ? [
+          { href: `${basePath}/about`, label: "About" },
+          { href: `${basePath}/faq`, label: "FAQ" },
+          { href: `${basePath}/contact`, label: "Contact" },
+        ]
       : [
           { href: `${basePath}/about`, label: "About" },
           { href: `${basePath}/faq`, label: "FAQ" },
@@ -176,7 +180,7 @@ export default function BrandFooter() {
                 placeholder="your@email.com"
                 autoComplete="email"
                 required
-                className="flex-1 min-w-0 px-3 py-2 rounded-full border border-[var(--color-ink)]/15 bg-white text-sm outline-none focus:ring-2 focus:ring-[var(--brand)] transition placeholder:text-[var(--color-ink-muted)]/60"
+                className="flex-1 min-w-0 px-3 py-2 rounded-full border border-[var(--color-ink)]/15 bg-white text-base sm:text-sm outline-none focus:ring-2 focus:ring-[var(--brand)] transition placeholder:text-[var(--color-ink-muted)]/60"
               />
               <button
                 type="submit"

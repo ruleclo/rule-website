@@ -18,7 +18,7 @@ import { DELIVERY_TIME, deliveryRegion, type DeliveryQuote, type DeliveryRegion,
 
 /* ── helpers ── */
 const field =
-  "w-full px-4 py-3 rounded-xl border border-[var(--color-ink)]/15 bg-white text-sm text-[var(--color-ink)] placeholder:text-[var(--color-ink)]/35 outline-none focus:ring-2 focus:ring-[var(--brand)]/50 transition";
+  "w-full px-4 py-3 rounded-xl border border-[var(--color-ink)]/15 bg-white text-base sm:text-sm text-[var(--color-ink)] placeholder:text-[var(--color-ink)]/35 outline-none focus:ring-2 focus:ring-[var(--brand)]/50 transition";
 
 function Label({ children }: { children: React.ReactNode }) {
   return (
@@ -173,7 +173,7 @@ function SummaryBody({ subtotal, delivery }: { subtotal: number; delivery: Deliv
         </div>
       </div>
 
-      <p className="flex items-center gap-2 rounded-xl bg-[var(--brand)]/5 px-3 py-2 text-[11px] font-semibold text-[var(--color-ink)]">
+      <p className="flex items-center gap-2 rounded-xl bg-[var(--brand)]/5 px-3 py-2 text-xs font-semibold text-[var(--color-ink)]">
         <Truck size={14} className="shrink-0 text-[var(--brand)]" />
         {delivery.kind === "confirm" ? "Cash on delivery · we'll call to confirm the delivery charge" : "Cash on delivery: pay when it arrives"}
       </p>
