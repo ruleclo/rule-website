@@ -24,7 +24,7 @@ const instagramHandle = instagramUrl.replace(/\/$/, "").split("/").pop() ?? "";
 // embed highlights, so the card opens it (the profile, while this is empty);
 // change the link or cover photo here.
 const instagramHighlightUrl: string = "";
-const storyCover = "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=900&q=85";
+const storyCover = "https://res.cloudinary.com/kuixtkzo/image/upload/v1796820848/rule/lrfmpudq4arj0evkip1j.jpg";
 // Customer reviews highlight. The Customer reviews section below Community stays
 // hidden until this is set, so it never promises reviews that aren't there.
 const instagramReviewsUrl: string = "";
@@ -247,7 +247,7 @@ export default async function OriginalsHome() {
                 <InstagramStoryCard
                   href={instagramHighlightUrl || instagramUrl}
                   cover={storyCover}
-                  coverPosition="58% 30%"
+                  coverPosition="50% 50%"
                   handle={instagramHandle}
                   title="Watch our story"
                 />
