@@ -34,6 +34,8 @@ export const metadata: Metadata = {
   // The favicon set (app/favicon.ico, icon.png, apple-icon.png) is picked up from the app folder.
   // Search Console ownership: set GOOGLE_SITE_VERIFICATION to the code from its "HTML tag" option.
   ...(process.env.GOOGLE_SITE_VERIFICATION && { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }),
+  // Pinterest website claim (Pinterest → Claim your website → "Add HTML tag").
+  other: { "p:domain_verify": "faa4daa7c3be0ee2ae33f9035b3c2a66" },
   openGraph: {
     siteName: "RULE",
     title: "RULE",
