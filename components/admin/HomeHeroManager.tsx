@@ -25,41 +25,39 @@ const HEADLINE = "rounded-full bg-white/30";
 const BODY_TEXT = "rounded-full bg-white/25";
 const CARD = "border border-white/20 bg-white/15";
 
-/* Measured from OriginalsHero + JustDroppedCard (2026-11, "Rule your everyday."
-   in Instrument Serif). Computers: text bottom-left, "Just dropped" card
-   bottom-right. Phones: text top-left (under the menu), card at the bottom. */
+/* Measured from OriginalsHero + JustDroppedCard on the photo area, which starts
+   under the menu bar (2026-12, "For those who dare"; computer 1440×810, phone
+   390×755). Everything sits along the bottom. Computers: text bottom-left,
+   "Just dropped" card bottom-right. Phones: text, two equal buttons, then the card. */
 const ORIGINALS_MARKS: Record<"computer" | "phone", Mark[]> = {
   computer: [
-    { left: 4.4, bottom: 29.75, w: 18.7, h: 0.7, className: "rounded-full bg-white/50" },
-    { left: 4.4, bottom: 22.6, w: 20.8, h: 5.2, className: HEADLINE },
-    { left: 4.4, bottom: 15.3, w: 22.4, h: 5.2, className: HEADLINE },
-    { left: 4.4, bottom: 11.9, w: 29.6, h: 1, className: BODY_TEXT },
-    { left: 4.4, bottom: 10.2, w: 4.7, h: 1, className: BODY_TEXT },
-    { left: 4.4, bottom: 4.4, w: 11.9, h: 3.3, className: "rounded-full bg-white/60" },
-    { left: 17.1, bottom: 4.4, w: 16, h: 3.3, className: "rounded-full border border-white/45" },
-    { right: 4.4, bottom: 4.4, w: 21.1, h: 7.4, className: `rounded-[1.1cqw] ${CARD}` },
+    { left: 4.4, bottom: 27, w: 5.6, h: 0.7, className: "rounded-full bg-white/50" },
+    { left: 4.4, bottom: 19.6, w: 41, h: 5.2, className: HEADLINE },
+    { left: 4.4, bottom: 13, w: 13.8, h: 5.2, className: HEADLINE },
+    { left: 4.4, bottom: 10.3, w: 30.8, h: 1, className: BODY_TEXT },
+    { left: 4.4, bottom: 4.4, w: 12.4, h: 3.3, className: "rounded-full bg-white/60" },
+    { left: 17.7, bottom: 4.4, w: 17.1, h: 3.3, className: "rounded-full border border-white/45" },
+    { right: 4.4, bottom: 4.4, w: 21.1, h: 8, className: `rounded-[1.1cqw] ${CARD}` },
   ],
-  // Phone text sits 32px (8.2cqw at 390px) lower since OriginalsHero's top padding
-  // went from pt-20 to pt-28 to clear the bar (2026-12).
   phone: [
-    { left: 6.2, top: 31, w: 68.5, h: 2.6, className: "rounded-full bg-white/50" },
-    { left: 6.2, top: 40.2, w: 36.7, h: 9, className: HEADLINE },
-    { left: 6.2, top: 52.5, w: 39.7, h: 9, className: HEADLINE },
-    { left: 6.2, top: 70.5, w: 77, h: 3, className: BODY_TEXT },
-    { left: 6.2, top: 76.4, w: 49, h: 3, className: BODY_TEXT },
-    { left: 6.2, top: 88.7, w: 43.8, h: 12.3, className: "rounded-full bg-white/60" },
-    { left: 6.2, top: 104.1, w: 59.2, h: 12.3, className: "rounded-full border border-white/45" },
-    { left: 6.2, bottom: 10.3, w: 73.8, h: 20.5, className: `rounded-[4cqw] ${CARD}` },
+    { left: 5.1, bottom: 95.6, w: 20.8, h: 2.6, className: "rounded-full bg-white/50" },
+    { left: 5.1, bottom: 80.5, w: 75.5, h: 9, className: HEADLINE },
+    { left: 5.1, bottom: 68.3, w: 25.2, h: 9, className: HEADLINE },
+    { left: 5.1, bottom: 59.5, w: 69.9, h: 3, className: BODY_TEXT },
+    { left: 5.1, bottom: 54.5, w: 21.4, h: 3, className: BODY_TEXT },
+    { left: 5.1, bottom: 34.9, w: 43.3, h: 12.3, className: "rounded-full bg-white/60" },
+    { left: 51.6, bottom: 34.9, w: 43.3, h: 12.3, className: "rounded-full border border-white/45" },
+    { left: 5.1, bottom: 8.2, w: 73.8, h: 20.5, className: `rounded-[4cqw] ${CARD}` },
   ],
 };
 
 function OriginalsOverlay({ phone = false }: { phone?: boolean }) {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0">
-      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/30" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.35)_100%)]" />
-      {/* Same top fade the site adds on phones behind the text. */}
-      {phone && <div className="absolute inset-x-0 top-0 h-3/5 bg-gradient-to-b from-black/70 via-black/30 to-transparent" />}
+      {/* Same bottom fade the site adds on phones behind the text. */}
+      {phone && <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />}
       {ORIGINALS_MARKS[phone ? "phone" : "computer"].map((m, i) => (
         <span
           key={i}
@@ -83,7 +81,7 @@ const SHOPS: { value: Brand; label: string; path: string; tip: string; frames: H
     value: "originals",
     label: "Originals",
     path: "/originals",
-    tip: "A wide landscape photo (about 2400px across) works best. The headline sits bottom-left on computers and top-left on phones.",
+    tip: "A wide landscape photo (about 2400px across) works best. It starts below the menu bar, so nothing at the top is hidden. The headline and buttons sit along the bottom, so keep faces in the top half.",
     frames: [
       {
         label: "Computer",
@@ -92,7 +90,7 @@ const SHOPS: { value: Brand; label: string; path: string; tip: string; frames: H
         sizes: "(max-width: 1024px) 90vw, 800px",
         overlay: <OriginalsOverlay />,
       },
-      { label: "Phone", ratio: 390 / 700, className: "w-36 shrink-0 sm:w-44", sizes: "180px", overlay: <OriginalsOverlay phone /> },
+      { label: "Phone", ratio: 390 / 755, className: "w-36 shrink-0 sm:w-44", sizes: "180px", overlay: <OriginalsOverlay phone /> },
     ],
   },
 ];

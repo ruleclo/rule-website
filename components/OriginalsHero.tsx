@@ -107,9 +107,14 @@ export default function OriginalsHero({
     <section
       ref={sectionRef}
       aria-label="Rule introduction"
-      className="relative h-[100svh] min-h-[600px] overflow-hidden bg-[var(--aw-accent)]"
+      className="relative h-[100svh] min-h-[600px] overflow-hidden bg-black"
     >
-      <div ref={mediaRef} className="absolute inset-0 will-change-transform">
+      {/* The photo starts under the fixed bar (89px on phones, 97px from sm, with
+          the announcement strip), so the bar never hides the top of it. The bar is
+          solid over the hero, so the parallax gap above the photo stays behind it.
+          The phone and computer marks in components/admin/HomeHeroManager.tsx
+          follow this layout. */}
+      <div ref={mediaRef} className="absolute inset-x-0 bottom-0 top-[89px] will-change-transform sm:top-[97px]">
         <div className="absolute inset-0 animate-hero-zoom">
           <ProductImage
             preset="banner"
@@ -123,20 +128,19 @@ export default function OriginalsHero({
           />
         </div>
       </div>
-      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/30" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.35)_100%)]" />
-      {/* Phones put the text at the top, so darken the top for legibility on any photo. */}
-      <div aria-hidden className="absolute inset-x-0 top-0 h-3/5 bg-gradient-to-b from-black/70 via-black/30 to-transparent md:hidden" />
+      {/* Phones stack the text and the card along the bottom: a deeper fade there
+          keeps them readable on any photo and leaves the top of it clear. */}
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/80 via-black/40 to-transparent md:hidden" />
       <div ref={shadeRef} aria-hidden className="absolute inset-0 bg-black opacity-0" />
 
-      {/* Phones: full height, text top-left and the "Just dropped" card at the bottom.
-          Tablets/desktop: everything sits along the bottom.
-          pt-28 clears the fixed bar (about 90px with the announcement strip); with
-          pt-20 the "Rule.clo" line sat under it. The phone marks in
-          components/admin/HomeHeroManager.tsx follow this offset. */}
+      {/* Everything sits along the bottom, so the top of the photo stays clear.
+          Phones: text, buttons, then the "Just dropped" card. From lg the card
+          moves to the right of the text. */}
       <div
         ref={contentRef}
-        className="absolute inset-x-0 bottom-0 top-0 z-10 flex flex-col justify-between gap-6 px-6 pb-10 pt-28 will-change-transform sm:gap-10 sm:px-10 sm:pb-16 md:top-auto md:justify-end md:pt-28 lg:flex-row lg:items-end lg:justify-between lg:px-16"
+        className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-6 px-5 pb-8 will-change-transform sm:gap-10 sm:px-10 sm:pb-16 lg:flex-row lg:items-end lg:justify-between lg:px-16"
       >
         <div className="max-w-3xl">
           <p className="rise-in rise-in-1 text-xs font-semibold uppercase tracking-[0.25em] text-white/90">
@@ -172,13 +176,16 @@ export default function OriginalsHero({
             Breaking the norms. Setting the standard.
           </p>
 
+          {/* Phones: two equal buttons side by side. Shop now is solid white, the one
+              thing that stands out on the photo (bg-white turns dark grey in the
+              Originals theme, so the white comes from --brand-contrast). */}
           <div
-            className="rise-in mt-8 flex flex-wrap items-center gap-3"
+            className="rise-in mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:flex sm:flex-wrap sm:items-center"
             style={{ animationDelay: "0.9s" }}
           >
             <Link
               href={shopHref("originals", "/shop")}
-              className="group relative inline-flex min-h-12 items-center justify-center gap-3 overflow-hidden rounded-full bg-white px-8 text-xs font-medium uppercase tracking-[0.22em] text-[var(--aw-ink)] transition-transform active:scale-[0.97]"
+              className="group relative inline-flex min-h-12 items-center justify-center gap-2.5 overflow-hidden rounded-full bg-[var(--brand-contrast)] px-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#0a0a0a] transition-transform active:scale-[0.97] sm:gap-3 sm:px-8 sm:tracking-[0.22em]"
             >
               <span className="absolute inset-0 origin-left scale-x-0 bg-[var(--aw-highlight)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100" />
               <span className="relative transition-colors duration-300 group-hover:text-white">
@@ -191,18 +198,21 @@ export default function OriginalsHero({
             </Link>
             <a
               href="#categories"
-              className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/40 px-8 text-xs font-medium uppercase tracking-[0.22em] text-white backdrop-blur-md transition-colors hover:border-white hover:bg-white/10"
+              className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/60 px-4 text-xs font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-md transition-colors hover:border-white hover:bg-white/10 sm:px-8 sm:tracking-[0.22em]"
             >
-              Explore categories
+              {/* "Explore categories" doesn't fit half a phone screen. */}
+              <span className="sm:hidden">Categories</span>
+              <span className="hidden sm:inline">Explore categories</span>
             </a>
           </div>
         </div>
 
         {features.length > 0 && (
-          // Hidden on very short screens (landscape phones), where it would push the headline under the menu.
+          // Hidden on short screens (small phones, landscape), where it would push the
+          // text up over the photo or under the menu.
           <JustDroppedCard
             items={features}
-            className="rise-in shrink-0 [@media(max-height:620px)]:hidden"
+            className="rise-in shrink-0 [@media(max-height:700px)]:hidden"
             style={{ animationDelay: "1.1s" }}
           />
         )}

@@ -92,7 +92,8 @@ export default function BrandNavbar() {
           : "sticky top-0"
       } z-50 w-full transition-all duration-300 ${
         overHero
-          ? "bg-white/[0.08] backdrop-blur-2xl"
+          ? // Solid over the hero: the photo starts below the bar (see OriginalsHero).
+            "bg-[#0a0a0a]"
           : scrolled
             ? "backdrop-blur-xs bg-[var(--page-bg)]/85 border-b border-[var(--color-ink)]/10 shadow-[0_4px_24px_-12px_rgba(34,34,34,0.25)]"
             : "backdrop-blur-xs bg-[var(--page-bg)]/60 border-b border-transparent"
@@ -104,7 +105,7 @@ export default function BrandNavbar() {
         <div
           className={`overflow-hidden border-b text-center transition-all duration-300 ${
             scrolled ? "max-h-0 border-transparent opacity-0" : "max-h-9 opacity-100"
-          } ${overHero ? "border-white/15 bg-black/25" : "border-[var(--color-ink)]/10 bg-[#111111]"}`}
+          } ${overHero ? "border-white/10 bg-[#111111]" : "border-[var(--color-ink)]/10 bg-[#111111]"}`}
         >
           <p className="px-4 py-2 text-xs font-medium tracking-wide text-white">
             Free delivery on orders over Rs. {FREE_SHIPPING_THRESHOLD.toLocaleString("en-IN")}
