@@ -8,7 +8,14 @@ import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { CATALOG_TAG } from "@/lib/catalog-server";
 import { createUploadSignature, destroyAsset, isOwnCloudinaryUrl } from "@/lib/cloudinary";
 import { staticCatalogData } from "@/data/catalog";
-import { HOME_PICKS_LIMIT, NEW_BADGE } from "@/lib/home-picks";
+import {
+  canBeIn,
+  HOME_COLLECTION_KEYS,
+  HOME_COLLECTIONS,
+  HOME_PICKS_LIMIT,
+  NEW_BADGE,
+  type HomeCollection,
+} from "@/lib/home-picks";
 import { hasMeasurements, MAX_COLUMNS, normalizeSizeChart, type SizeChart } from "@/lib/size-chart";
 import type { ActionResult, AdminProductInput, MediaAsset, ProductStatus } from "@/lib/admin-types";
 import { normalizeTryOn } from "@/lib/try-on";
@@ -170,7 +177,16 @@ export async function saveProduct(input: AdminProductInput): Promise<ActionResul
   if (shopCategories?.length && !shopCategories.some((c) => c.slug === input.categorySlug))
     return fail("That category doesn't exist in this shop any more — choose another.");
 
-  const row = toRow(input);
+  // "Also show in" categories go in `tags`, which the shop already reads as
+  // extra categories. Ones that no longer exist, and the main one, are dropped.
+  const extra = [...new Set(Array.isArray(input.extraCategories) ? input.extraCategories : [])].filter(
+    (slug) =>
+      typeof slug === "string" &&
+      SLUG.test(slug) &&
+      slug !== input.categorySlug &&
+      (!shopCategories?.length || shopCategories.some((c) => c.slug === slug)),
+  );
+  const row = { ...toRow(input), tags: extra.slice(0, 10) };
   let query;
   if (input.id) {
     query = supabase.from("catalog_products").update(row).eq("id", input.id).select("id").single();
@@ -201,6 +217,10 @@ export async function saveProduct(input: AdminProductInput): Promise<ActionResul
   if (input.badge !== NEW_BADGE) {
     await supabase.from("catalog_products").update({ home_rank: null }).eq("id", data.id).not("home_rank", "is", null);
   }
+  // Same for Sale once the product is back at full price (ignored before home_collections.sql).
+  if (!canBeIn({ badge: input.badge ?? undefined, price: input.price, oldPrice: input.oldPrice ?? undefined }, "sale")) {
+    await supabase.from("catalog_products").update({ sale_rank: null }).eq("id", data.id).not("sale_rank", "is", null);
+  }
 
   // Rulify takes its product names (and price, photo) from here. Linked by id
   // once known, so renames update the same Rulify product. Never blocks the save.
@@ -221,7 +241,7 @@ export async function saveProduct(input: AdminProductInput): Promise<ActionResul
 
   refreshStorefront();
   revalidatePath("/admin/products");
-  revalidatePath("/admin/new-arrivals");
+  for (const key of HOME_COLLECTION_KEYS) revalidatePath(HOME_COLLECTIONS[key].adminPath);
   return { ok: true, data: { id: data.id as string } };
 }
 
@@ -429,6 +449,21 @@ export async function deleteCategory(brand: Brand, slug: string, moveTo?: string
     if (moveError) return fail(moveError.message);
   }
 
+  // Take it out of every product's "Also show in" list too.
+  const { data: alsoIn, error: alsoError } = await supabase
+    .from("catalog_products")
+    .select("id, tags")
+    .eq("brand", brand)
+    .contains("tags", [slug]);
+  if (alsoError) return fail(alsoError.message);
+  for (const p of alsoIn ?? []) {
+    const { error: tagError } = await supabase
+      .from("catalog_products")
+      .update({ tags: (p.tags as string[]).filter((t) => t !== slug) })
+      .eq("id", p.id);
+    if (tagError) return fail(tagError.message);
+  }
+
   const { error } = await supabase.from("catalog_categories").delete().eq("brand", brand).eq("slug", slug);
   if (error) return fail(error.message);
 
@@ -482,55 +517,65 @@ export async function saveProductOrder(brand: Brand, ids: string[]): Promise<Act
 
 /* ── Home page picks ──────────────────────────────────────────────── */
 
-const HOME_PICKS_MIGRATION_HINT =
-  "The database needs a small update first: run supabase/home_picks.sql in the Supabase SQL editor, then try again.";
+const migrationHint = (collection: HomeCollection) =>
+  `The database needs a small update first: run ${HOME_COLLECTIONS[collection].sql} in the Supabase SQL editor, then try again.`;
 
 function isMissingColumn(error: { code?: string; message?: string }) {
-  return error.code === "42703" || error.code === "PGRST204" || /home_rank/.test(error.message ?? "");
+  return error.code === "42703" || error.code === "PGRST204" || /_rank/.test(error.message ?? "");
 }
 
 /**
  * Sets which published products appear in a shop's home page section
- * ("New Arrivals" / "Featured this season") and in what order.
+ * (New Arrivals, Bestsellers, Essentials or Sale) and in what order.
  * An empty list switches the section back to automatic.
  */
-export async function saveHomePicks(brand: Brand, ids: string[]): Promise<ActionResult> {
+export async function saveHomePicks(brand: Brand, ids: string[], collection: HomeCollection = "new"): Promise<ActionResult> {
   const { supabase } = await requireAdmin();
   if (!BRANDS.includes(brand)) return fail("Choose a shop.");
+  if (!HOME_COLLECTION_KEYS.includes(collection)) return fail("Unknown home page section.");
+  const { column, title, adminPath } = HOME_COLLECTIONS[collection];
   const unique = [...new Set(ids)];
   if (unique.length > HOME_PICKS_LIMIT) return fail(`Pick up to ${HOME_PICKS_LIMIT} products.`);
 
   if (unique.length) {
     const { data, error } = await supabase
       .from("catalog_products")
-      .select("id, name, status, badge")
+      .select("id, name, status, badge, price, old_price")
       .eq("brand", brand)
       .in("id", unique);
     if (error) return fail(error.message);
     if ((data ?? []).length !== unique.length) return fail("Some of these products no longer exist in this shop.");
     const hidden = (data ?? []).filter((p) => p.status !== "published");
     if (hidden.length) return fail(`Only published products can be shown: ${hidden.map((p) => p.name).join(", ")}.`);
-    const notNew = (data ?? []).filter((p) => p.badge !== NEW_BADGE);
-    if (notNew.length)
-      return fail(`Only products tagged “New” can be in New Arrivals: ${notNew.map((p) => p.name).join(", ")}.`);
+    const notAllowed = (data ?? []).filter(
+      (p) =>
+        !canBeIn(
+          { badge: p.badge ?? undefined, price: Number(p.price), oldPrice: p.old_price === null ? undefined : Number(p.old_price) },
+          collection,
+        ),
+    );
+    if (notAllowed.length) {
+      const why = collection === "sale" ? "Only products on sale" : "Only products tagged “New”";
+      return fail(`${why} can be in ${title}: ${notAllowed.map((p) => p.name).join(", ")}.`);
+    }
   }
 
   // Clear the shop's current picks, then number the new ones in order.
   const cleared = await supabase
     .from("catalog_products")
-    .update({ home_rank: null })
+    .update({ [column]: null })
     .eq("brand", brand)
-    .not("home_rank", "is", null);
-  if (cleared.error) return fail(isMissingColumn(cleared.error) ? HOME_PICKS_MIGRATION_HINT : cleared.error.message);
+    .not(column, "is", null);
+  if (cleared.error) return fail(isMissingColumn(cleared.error) ? migrationHint(collection) : cleared.error.message);
 
   const results = await Promise.all(
-    unique.map((id, rank) => supabase.from("catalog_products").update({ home_rank: rank }).eq("id", id).eq("brand", brand)),
+    unique.map((id, rank) => supabase.from("catalog_products").update({ [column]: rank }).eq("id", id).eq("brand", brand)),
   );
   const failed = results.find((r) => r.error);
-  if (failed?.error) return fail(isMissingColumn(failed.error) ? HOME_PICKS_MIGRATION_HINT : failed.error.message);
+  if (failed?.error) return fail(isMissingColumn(failed.error) ? migrationHint(collection) : failed.error.message);
 
   refreshStorefront();
-  revalidatePath("/admin/new-arrivals");
+  revalidatePath(adminPath);
   return { ok: true };
 }
 

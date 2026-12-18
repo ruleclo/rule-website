@@ -31,6 +31,10 @@ export type ProductRow = {
   old_price: number | string | null;
   /** Missing until supabase/home_picks.sql has been run. */
   home_rank?: number | null;
+  /** Missing until supabase/home_collections.sql has been run. */
+  bestseller_rank?: number | null;
+  essential_rank?: number | null;
+  sale_rank?: number | null;
   description: string;
   details: string[];
   badge: string | null;
@@ -90,6 +94,9 @@ export function rowToProduct(row: ProductRow, categoryName?: string): Product {
     sizeChart: row.size_chart ?? undefined,
     colors: row.colors?.length ? row.colors : undefined,
     homeRank: row.home_rank ?? undefined,
+    bestsellerRank: row.bestseller_rank ?? undefined,
+    essentialRank: row.essential_rank ?? undefined,
+    saleRank: row.sale_rank ?? undefined,
     tryOn: normalizeTryOn(row.tryon) ?? undefined,
   };
 }

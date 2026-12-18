@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { saveHomePicks } from "@/app/admin/actions";
 import type { CategoryRow, ProductRow } from "@/lib/catalog-server";
-import { HOME_PICKS_LIMIT, NEW_BADGE } from "@/lib/home-picks";
+import { canBeIn, HOME_COLLECTIONS, HOME_PICKS_LIMIT, type HomeCollection } from "@/lib/home-picks";
 import { discountPercent } from "@/lib/pricing";
 import { formatNpr } from "@/lib/currency";
 import { buttonPrimary, buttonSecondary, inputClass } from "@/lib/admin-ui";
@@ -13,17 +13,62 @@ import MediaThumb from "@/components/admin/MediaThumb";
 import { useToast } from "@/components/admin/Toaster";
 import type { Brand } from "@/types";
 
-const SHOPS: { value: Brand; label: string; section: string; path: string; perRow: number }[] = [
-  { value: "originals", label: "Rule", section: "New Arrivals", path: "/", perRow: 3 },
+const SHOPS: { value: Brand; label: string; path: string; perRow: number }[] = [
+  { value: "originals", label: "Rule", path: "/", perRow: 3 },
 ];
 
-const isNew = (p: ProductRow) => p.badge === NEW_BADGE;
+/** Wording that differs per section. */
+const COPY: Record<
+  HomeCollection,
+  { automatic: string; listTitle: string; listHint: string; emptyTitle: string; emptyHint: string; allAdded: string }
+> = {
+  new: {
+    automatic: "The shop shows its “New” products by itself.",
+    listTitle: "Products tagged “New”",
+    listHint: "Only published products with the New badge can be added. Set it under Badge when editing a product.",
+    emptyTitle: "No products are tagged “New” yet.",
+    emptyHint: "Open a product, set Badge → New, save it, and it will appear here.",
+    allAdded: "Every “New” product is already in the section.",
+  },
+  bestseller: {
+    automatic: "The home page shows up to 4 products with the “Bestseller” badge.",
+    listTitle: "Published products",
+    listHint: "Any published product can be added, whatever its badge.",
+    emptyTitle: "No published products yet.",
+    emptyHint: "Publish a product and it will appear here.",
+    allAdded: "Every product is already in the section.",
+  },
+  essential: {
+    automatic: "The home page shows up to 4 products with the “Essential” badge, and hides the section if there are none.",
+    listTitle: "Published products",
+    listHint: "Any published product can be added, whatever its badge.",
+    emptyTitle: "No published products yet.",
+    emptyHint: "Publish a product and it will appear here.",
+    allAdded: "Every product is already in the section.",
+  },
+  sale: {
+    automatic: "The home page shows up to 4 products on sale, and hides the section if none are on sale.",
+    listTitle: "Products on sale",
+    listHint: "Only products on sale can be added: open a product and type a Discount % (or an original price).",
+    emptyTitle: "No products are on sale yet.",
+    emptyHint: "Open a product, type a Discount %, save it, and it will appear here. Until then the Sale section stays hidden.",
+    allAdded: "Every product on sale is already in the section.",
+  },
+};
 
-/** Saved order per shop — only products that are still tagged "New". */
-function picksFrom(products: ProductRow[]): Record<Brand, string[]> {
+/** The row in the shape the section rules read. */
+const asProduct = (p: ProductRow) => ({
+  badge: p.badge ?? undefined,
+  price: Number(p.price),
+  oldPrice: p.old_price === null ? undefined : Number(p.old_price),
+});
+
+/** Saved order per shop — only products that can still be in the section. */
+function picksFrom(products: ProductRow[], collection: HomeCollection): Record<Brand, string[]> {
+  const column = HOME_COLLECTIONS[collection].column;
   const ranked = products
-    .filter((p) => typeof p.home_rank === "number" && isNew(p))
-    .sort((a, b) => a.home_rank! - b.home_rank!);
+    .filter((p) => typeof p[column] === "number" && canBeIn(asProduct(p), collection))
+    .sort((a, b) => (a[column] as number) - (b[column] as number));
   return {
     originals: ranked.filter((p) => p.brand === "originals").map((p) => p.id),
   };
@@ -32,14 +77,18 @@ function picksFrom(products: ProductRow[]): Record<Brand, string[]> {
 export default function HomePicksManager({
   products,
   categories,
+  collection = "new",
 }: {
   products: ProductRow[];
   categories: Pick<CategoryRow, "brand" | "slug" | "name">[];
+  collection?: HomeCollection;
 }) {
+  const section = HOME_COLLECTIONS[collection].title;
+  const copy = COPY[collection];
   const router = useRouter();
   const toast = useToast();
   const [shop, setShop] = useState<Brand>("originals");
-  const saved = useMemo(() => picksFrom(products), [products]);
+  const saved = useMemo(() => picksFrom(products, collection), [products, collection]);
   const [picks, setPicks] = useState(saved);
   const [query, setQuery] = useState("");
   const [dragIndex, setDragIndex] = useState<number | null>(null);
@@ -54,9 +103,9 @@ export default function HomePicksManager({
   const dirty = JSON.stringify(picks[shop]) !== JSON.stringify(saved[shop]);
   const full = current.length >= HOME_PICKS_LIMIT;
 
-  const taggedNew = products.filter((p) => p.brand === shop && isNew(p));
+  const eligible = products.filter((p) => p.brand === shop && canBeIn(asProduct(p), collection));
   const q = query.trim().toLowerCase();
-  const available = taggedNew.filter((p) => !picks[shop].includes(p.id) && (!q || p.name.toLowerCase().includes(q)));
+  const available = eligible.filter((p) => !picks[shop].includes(p.id) && (!q || p.name.toLowerCase().includes(q)));
 
   const setShopPicks = (ids: string[]) => setPicks((all) => ({ ...all, [shop]: ids }));
   const move = (from: number, to: number) => {
@@ -71,20 +120,20 @@ export default function HomePicksManager({
     start(async () => {
       let res: Awaited<ReturnType<typeof saveHomePicks>>;
       try {
-        res = await saveHomePicks(shop, picks[shop]);
+        res = await saveHomePicks(shop, picks[shop], collection);
       } catch {
-        toast.error("Couldn't save New Arrivals", "The connection dropped. Check your internet and try again.");
+        toast.error(`Couldn't save ${section}`, "The connection dropped. Check your internet and try again.");
         return;
       }
       if (!res.ok) {
-        toast.error("Couldn't save New Arrivals", res.error);
+        toast.error(`Couldn't save ${section}`, res.error);
         return;
       }
       toast.success(
-        picks[shop].length ? `${info.section} updated` : `${info.section} set to automatic`,
+        picks[shop].length ? `${section} updated` : `${section} set to automatic`,
         picks[shop].length
           ? `${picks[shop].length} product${picks[shop].length === 1 ? "" : "s"} in your chosen order.`
-          : "The shop shows its “New” products by itself again.",
+          : copy.automatic,
         { action: { label: "View home page", href: info.path, external: true } },
       );
       router.refresh();
@@ -122,7 +171,7 @@ export default function HomePicksManager({
         {/* The section, in order */}
         <section className="rounded-3xl border border-black/[0.07] bg-white p-5 sm:p-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="font-semibold">“{info.section}” on the {info.label} home page</h2>
+            <h2 className="font-semibold">“{section}” on the {info.label} home page</h2>
             <span className="text-xs text-black/55">
               {current.length}/{HOME_PICKS_LIMIT} · {info.perRow} per row on desktop
             </span>
@@ -132,8 +181,7 @@ export default function HomePicksManager({
             <div className="mt-4 rounded-2xl border border-dashed border-black/15 px-5 py-8 text-center">
               <p className="text-sm font-medium">Automatic</p>
               <p className="mx-auto mt-1 max-w-sm text-xs text-black/55">
-                The shop shows its “New” products by itself. Add products on the right to choose which ones appear and
-                in what order.
+                {copy.automatic} Add products on the right to choose which ones appear and in what order.
               </p>
             </div>
           ) : (
@@ -191,25 +239,20 @@ export default function HomePicksManager({
               Tip: {info.perRow * Math.ceil(current.length / info.perRow)} products fills the last row on desktop.
             </p>
           )}
-          {shop === "originals" && current.length > 0 && (
+          {collection === "new" && shop === "originals" && current.length > 0 && (
             <p className="mt-2 text-xs text-black/55">The first product is also shown on the hero&apos;s “Just dropped” card.</p>
           )}
         </section>
 
-        {/* Products tagged "New" that can be added */}
+        {/* Products that can be added */}
         <section className="rounded-3xl border border-black/[0.07] bg-white p-5 sm:p-6">
-          <h2 className="font-semibold">Products tagged “New”</h2>
-          <p className="mt-0.5 text-xs text-black/55">
-            Only published products with the <strong>New</strong> badge can be added. Set it under{" "}
-            <em>Badge</em> when editing a product.
-          </p>
+          <h2 className="font-semibold">{copy.listTitle}</h2>
+          <p className="mt-0.5 text-xs text-black/55">{copy.listHint}</p>
 
-          {taggedNew.length === 0 ? (
+          {eligible.length === 0 ? (
             <div className="mt-4 rounded-2xl bg-amber-50 px-4 py-4 text-sm text-amber-900">
-              <p className="font-medium">No {info.label} products are tagged “New” yet.</p>
-              <p className="mt-1 text-amber-900/80">
-                Open a product, set <strong>Badge → New</strong>, save it, and it will appear here.
-              </p>
+              <p className="font-medium">{copy.emptyTitle}</p>
+              <p className="mt-1 text-amber-900/80">{copy.emptyHint}</p>
               <Link href="/admin/products" className="mt-2 inline-block font-medium underline">
                 Go to products →
               </Link>
@@ -247,7 +290,7 @@ export default function HomePicksManager({
                 ))}
                 {available.length === 0 && (
                   <li className="py-6 text-center text-sm text-black/55">
-                    {q ? "No matches." : "Every “New” product is already in the section."}
+                    {q ? "No matches." : copy.allAdded}
                   </li>
                 )}
               </ul>

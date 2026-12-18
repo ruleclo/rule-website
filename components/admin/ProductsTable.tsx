@@ -156,7 +156,11 @@ export default function ProductsTable({
                       </span>
                       <span className="min-w-0">
                         <span className="block truncate font-medium group-hover:underline">{p.name}</span>
-                        <span className="block truncate text-xs text-black/55">{categoryName(p)}</span>
+                        <span className="block truncate text-xs text-black/55">
+                          {categoryName(p)}
+                          {(p.tags ?? []).filter((t) => t !== p.category_slug).length > 0 &&
+                            ` +${(p.tags ?? []).filter((t) => t !== p.category_slug).length} more`}
+                        </span>
                       </span>
                     </Link>
                   </td>

@@ -57,6 +57,9 @@ function clientCatalog(data: CatalogData, brand: Brand): CatalogData {
     image: p.image,
     hoverImage: p.hoverImage,
     badge: p.badge,
+    // For the shop's Bestsellers / Essentials filters (picked in the admin).
+    bestsellerRank: p.bestsellerRank,
+    essentialRank: p.essentialRank,
     rating: p.rating,
     reviews: p.reviews,
     sizes: p.sizes,

@@ -137,6 +137,12 @@ alter table public.catalog_products add column if not exists home_rank int;
 create index if not exists catalog_products_home_rank_idx
   on public.catalog_products (brand, home_rank) where home_rank is not null;
 
+-- ── Bestsellers / Essentials / Sale picks (also in home_collections.sql for existing setups) ─
+alter table public.catalog_products
+  add column if not exists bestseller_rank int,
+  add column if not exists essential_rank int,
+  add column if not exists sale_rank int;
+
 -- ── Live webcam try-on (also in try_on.sql for existing setups) ──────
 alter table public.catalog_products add column if not exists tryon jsonb;
 

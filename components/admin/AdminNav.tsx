@@ -13,6 +13,9 @@ const MAIN = [
 const DISPLAY_ORDER = [
   { href: "/admin/categories", label: "Categories" },
   { href: "/admin/new-arrivals", label: "New Arrivals" },
+  { href: "/admin/bestsellers", label: "Bestsellers" },
+  { href: "/admin/essentials", label: "Essentials" },
+  { href: "/admin/sale", label: "Sale" },
   { href: "/admin/product-order", label: "All products" },
 ];
 

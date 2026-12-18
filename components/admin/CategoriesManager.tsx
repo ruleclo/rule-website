@@ -14,7 +14,8 @@ import { useToast } from "@/components/admin/Toaster";
 import { CENTER_FOCUS, heroObjectPosition, toFocus, type HeroFocus } from "@/lib/home-hero";
 import type { Brand } from "@/types";
 
-export type CategoryUsage = Record<string, { live: number; total: number }>;
+/** Per category: products whose main category it is (live / all), and live ones that only list it under "Also show in". */
+export type CategoryUsage = Record<string, { live: number; total: number; also: number }>;
 
 const SHOPS: { value: Brand; label: string; path: string }[] = [
   { value: "originals", label: "Rule", path: "/" },
@@ -52,7 +53,7 @@ export default function CategoriesManager({
   const shopInfo = SHOPS.find((s) => s.value === shop)!;
   const bySlug = new Map(categories.filter((c) => c.brand === shop).map((c) => [c.slug, c]));
   const list = order[shop].map((slug) => bySlug.get(slug)).filter((c): c is CategoryRow => Boolean(c));
-  const count = (slug: string) => usage[`${shop}:${slug}`] ?? { live: 0, total: 0 };
+  const count = (slug: string) => usage[`${shop}:${slug}`] ?? { live: 0, total: 0, also: 0 };
 
   /* ── Reorder ── */
   const move = (index: number, dir: -1 | 1) => {
@@ -192,6 +193,7 @@ export default function CategoriesManager({
                 <p className="text-sm text-black/60">
                   <span className="font-medium text-black">{n.live}</span> live
                   {n.total > n.live && <span className="text-black/55"> · {n.total - n.live} hidden</span>}
+                  {n.also > 0 && <span className="text-black/55"> · +{n.also} also shown here</span>}
                 </p>
                 <div className="flex gap-3 text-[13px]">
                   <a href={`${shopInfo.path}/${c.slug}`} target="_blank" rel="noreferrer" className="text-black/60 hover:underline">

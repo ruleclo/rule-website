@@ -10,6 +10,8 @@ export interface AdminProductInput {
   name: string;
   slug: string;
   categorySlug: string;
+  /** More categories the product also appears in (stored in `tags`), besides its main one. */
+  extraCategories: string[];
   price: number;
   oldPrice: number | null;
   description: string;
@@ -44,7 +46,7 @@ export type ActionResult<T = undefined> =
   | ({ ok: true } & (T extends undefined ? object : { data: T }))
   | { ok: false; error: string };
 
-export const BADGES = ["New", "Bestseller", "Sale"] as const;
+export const BADGES = ["New", "Bestseller", "Essential", "Sale"] as const;
 export const COMMON_SIZES = ["XS", "S", "M", "L", "XL", "XXL", "Free size"] as const;
 
 export function slugify(text: string) {

@@ -10,7 +10,7 @@ export default async function AdminCategoriesPage() {
   const { supabase } = await requireAdmin();
   const [categories, products] = await Promise.all([
     supabase.from("catalog_categories").select("*").order("position"),
-    supabase.from("catalog_products").select("brand, category_slug, status"),
+    supabase.from("catalog_products").select("brand, category_slug, tags, status"),
   ]);
 
   const error = categories.error ?? products.error;
@@ -18,13 +18,21 @@ export default async function AdminCategoriesPage() {
   // The photo-position columns arrive with supabase/category_focus.sql.
   const focusReady = rows.length === 0 || "image_focus_x" in rows[0];
 
-  // Product counts per category: { "originals:jacket": { live, total } }
+  // Product counts per category: { "originals:jacket": { live, total, also } }
   const usage: CategoryUsage = {};
   for (const p of products.data ?? []) {
     const key = `${p.brand}:${p.category_slug}`;
-    usage[key] ??= { live: 0, total: 0 };
+    usage[key] ??= { live: 0, total: 0, also: 0 };
     usage[key].total++;
     if (p.status === "published") usage[key].live++;
+    // Also listed here through "Also show in" on the product.
+    if (p.status !== "published") continue;
+    for (const slug of (p.tags as string[] | null) ?? []) {
+      if (slug === p.category_slug) continue;
+      const extra = `${p.brand}:${slug}`;
+      usage[extra] ??= { live: 0, total: 0, also: 0 };
+      usage[extra].also++;
+    }
   }
 
   return (

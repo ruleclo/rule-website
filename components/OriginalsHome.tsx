@@ -11,7 +11,8 @@ import Reveal from "@/components/Reveal";
 import { ArrowRight } from "@/components/icons";
 import { getCatalog, getHomeHero } from "@/lib/catalog-server";
 import { formatNpr, FREE_SHIPPING_THRESHOLD } from "@/lib/currency";
-import { homePicks } from "@/lib/home-picks";
+import { collectionPicks, homePicks, HOME_COLLECTIONS } from "@/lib/home-picks";
+import type { Product } from "@/types";
 import { INSTAGRAM } from "@/lib/contact";
 
 const basePath = SHOP_BASE.originals;
@@ -104,6 +105,57 @@ function SweepLink({
   );
 }
 
+/** A home page product section (New Arrivals, Bestsellers, Essentials, Sale). */
+function ProductSection({
+  eyebrow,
+  title,
+  blurb,
+  href,
+  items,
+  curated,
+  tinted = false,
+}: {
+  eyebrow: string;
+  title: string;
+  blurb: string;
+  href: string;
+  items: Product[];
+  curated: boolean;
+  tinted?: boolean;
+}) {
+  return (
+    <section
+      className={`px-5 py-20 sm:px-8 sm:py-24 lg:px-14 lg:py-32 ${tinted ? "bg-[var(--aw-secondary)]" : ""}`}
+    >
+      <div className="mb-10 flex flex-wrap items-end justify-between gap-6 sm:mb-14">
+        <div>
+          <SectionHeading eyebrow={eyebrow} title={title} />
+          <Reveal delay={120}>
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-[var(--aw-ink-muted)]">{blurb}</p>
+          </Reveal>
+        </div>
+        <Reveal delay={200}>
+          <SweepLink href={href}>Shop all</SweepLink>
+        </Reveal>
+      </div>
+      <div className="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 lg:grid-cols-3 lg:gap-x-7">
+        {items.map((product, i) => (
+          <Reveal
+            key={product.id}
+            // A short stagger: at 120ms a card each, the fourth waited 360ms more
+            // before it even started to fade in.
+            delay={Math.min(i, 3) * 60}
+            // Automatic mode shows 4 so 2-col rows fill; the 4th hides on the 3-col desktop grid.
+            className={!curated && i === 3 ? "lg:hidden" : undefined}
+          >
+            <OriginalsShopCard product={product} />
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default async function OriginalsHome() {
   const [{ getCategories, getProducts }, hero] = await Promise.all([
     getCatalog(),
@@ -117,6 +169,11 @@ export default async function OriginalsHome() {
   const { items: newArrivals, curated } = homePicks(products, () =>
     [...products.filter((p) => p.badge === "New"), ...products.filter((p) => p.badge !== "New")].slice(0, 4),
   );
+  // Bestsellers / Essentials / Sale below the categories: picked in the admin,
+  // else by badge (Sale: everything on sale). Empty ones are left out.
+  const moreSections = (["bestseller", "essential", "sale"] as const)
+    .map((key) => ({ key, ...collectionPicks(products, key) }))
+    .filter((s) => s.items.length > 0);
   // Reviews card cover: a piece that isn't already on the hero card, preferring
   // its on-body (hover) photo; the built-in hero photo if the shop is empty.
   const reviewsPick = products.find((p) => !newArrivals.slice(0, 3).includes(p)) ?? products[0];
@@ -169,35 +226,14 @@ export default async function OriginalsHome() {
       </div>
 
       {/* New arrivals */}
-      <section className="px-5 py-20 sm:px-8 sm:py-24 lg:px-14 lg:py-32">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-6 sm:mb-14">
-          <div>
-            <SectionHeading eyebrow="Just dropped" title="New Arrivals" />
-            <Reveal delay={120}>
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-[var(--aw-ink-muted)]">
-                Meet the newest pieces in the Rule collection.
-              </p>
-            </Reveal>
-          </div>
-          <Reveal delay={200}>
-            <SweepLink href={`${basePath}/shop`}>Shop all</SweepLink>
-          </Reveal>
-        </div>
-        <div className="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 lg:grid-cols-3 lg:gap-x-7">
-          {newArrivals.map((product, i) => (
-            <Reveal
-              key={product.id}
-              // A short stagger: at 120ms a card each, the fourth waited 360ms more
-              // before it even started to fade in.
-              delay={Math.min(i, 3) * 60}
-              // Automatic mode shows 4 so 2-col rows fill; the 4th hides on the 3-col desktop grid.
-              className={!curated && i === 3 ? "lg:hidden" : undefined}
-            >
-              <OriginalsShopCard product={product} />
-            </Reveal>
-          ))}
-        </div>
-      </section>
+      <ProductSection
+        eyebrow={HOME_COLLECTIONS.new.eyebrow}
+        title={HOME_COLLECTIONS.new.title}
+        blurb={HOME_COLLECTIONS.new.blurb}
+        href={`${basePath}/shop`}
+        items={newArrivals}
+        curated={curated}
+      />
 
       {/* Categories */}
       <section
@@ -229,6 +265,21 @@ export default async function OriginalsHome() {
           }))}
         />
       </section>
+
+      {/* Bestsellers / Essentials / Sale (admin → Home sections) */}
+      {moreSections.map((s, i) => (
+        <ProductSection
+          key={s.key}
+          eyebrow={HOME_COLLECTIONS[s.key].eyebrow}
+          title={HOME_COLLECTIONS[s.key].title}
+          blurb={HOME_COLLECTIONS[s.key].blurb}
+          href={`${basePath}/shop?tag=${HOME_COLLECTIONS[s.key].shopTag}`}
+          items={s.items}
+          curated={s.curated}
+          // Alternate with the tinted categories band above.
+          tinted={i % 2 === 1}
+        />
+      ))}
 
       {showInstagram && (
       <>

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Category, Product } from "@/types";
 import { useCatalog } from "@/store/CatalogProvider";
-import { isOnSale } from "@/lib/pricing";
+import { inCollection } from "@/lib/home-picks";
 import OriginalsShopCard from "@/components/OriginalsShopCard";
 import {
   ArrowRight,
@@ -38,11 +38,12 @@ const SORTS: { val: Sort; label: string }[] = [
 ];
 
 /* ── Filters ── */
-type Flag = "new" | "sale" | "bestseller";
+type Flag = "new" | "sale" | "bestseller" | "essential";
 const FLAGS: { key: Flag; label: string }[] = [
   { key: "new", label: "New in" },
   { key: "sale", label: "On sale" },
   { key: "bestseller", label: "Bestsellers" },
+  { key: "essential", label: "Essentials" },
 ];
 type Filters = { flags: Flag[]; sizes: string[]; colors: string[]; price: string | null; q: string };
 const NO_FILTERS: Filters = { flags: [], sizes: [], colors: [], price: null, q: "" };
@@ -62,8 +63,8 @@ const sizeRank = (s: string) => {
   return i === -1 ? SIZE_ORDER.length : i;
 };
 const colorKey = (c: { hex: string; label: string }) => (c.label.trim() || c.hex).toLowerCase();
-const flagMatch = (p: Product, f: Flag) =>
-  f === "new" ? p.badge === "New" : f === "sale" ? isOnSale(p) : p.badge === "Bestseller";
+// Badge or picked in the admin's home sections (Sale: a real markdown or the Sale badge).
+const flagMatch = (p: Product, f: Flag) => inCollection(p, f);
 
 type Band = { id: string; label: string; min: number; max: number };
 

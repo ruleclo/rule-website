@@ -237,7 +237,7 @@ export default function ProductForm({
                   type="button"
                   role="radio"
                   aria-checked={p.brand === s.value}
-                  onClick={() => setP((prev) => ({ ...prev, brand: s.value, categorySlug: "" }))}
+                  onClick={() => setP((prev) => ({ ...prev, brand: s.value, categorySlug: "", extraCategories: [] }))}
                   className={`rounded-xl border px-4 py-2 text-sm font-medium transition ${
                     p.brand === s.value ? "border-[#111111] bg-[#111111] text-white" : "border-black/12 hover:border-black/30"
                   }`}
@@ -271,8 +271,16 @@ export default function ProductForm({
               />
             </Field>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Category">
-                <select className={inputClass} value={p.categorySlug} onChange={(e) => set("categorySlug", e.target.value)}>
+              <Field label="Main category">
+                <select
+                  className={inputClass}
+                  value={p.categorySlug}
+                  onChange={(e) => {
+                    const main = e.target.value;
+                    // The main category can't also be an extra one.
+                    setP((prev) => ({ ...prev, categorySlug: main, extraCategories: prev.extraCategories.filter((s) => s !== main) }));
+                  }}
+                >
                   <option value="">Choose…</option>
                   {shopCategories.map((c) => (
                     <option key={c.slug} value={c.slug}>
@@ -296,10 +304,44 @@ export default function ProductForm({
                     Can be added to New Arrivals — arrange it →
                   </Link>
                 ) : (
-                  <span className="text-[11px] text-black/55">Choose “New” to make it eligible for New Arrivals.</span>
+                  <span className="text-[11px] text-black/55">
+                    The label on the product card. Choose “New” to make it eligible for New Arrivals. Bestsellers,
+                    Essentials and Sale are picked in their own screens under Display order.
+                  </span>
                 )}
               </Field>
             </div>
+            {shopCategories.length > 1 && (
+              <div className="flex flex-col gap-1.5">
+                <span className={labelClass}>Also show in</span>
+                <div className="flex flex-wrap gap-2">
+                  {shopCategories
+                    .filter((c) => c.slug !== p.categorySlug)
+                    .map((c) => {
+                      const on = p.extraCategories.includes(c.slug);
+                      return (
+                        <button
+                          key={c.slug}
+                          type="button"
+                          aria-pressed={on}
+                          onClick={() =>
+                            set("extraCategories", on ? p.extraCategories.filter((s) => s !== c.slug) : [...p.extraCategories, c.slug])
+                          }
+                          className={`rounded-xl border px-3 py-2 text-sm font-medium transition ${
+                            on ? "border-[#111111] bg-[#111111] text-white" : "border-black/12 hover:border-black/30"
+                          }`}
+                        >
+                          {on ? "✓ " : "+ "}
+                          {c.name}
+                        </button>
+                      );
+                    })}
+                </div>
+                <span className="text-[11px] text-black/55">
+                  Optional. The product is listed in its main category and in every category you pick here.
+                </span>
+              </div>
+            )}
             <div className="grid gap-4 sm:grid-cols-3">
               <Field label={p.oldPrice !== null ? "Sale price (NPR)" : "Price (NPR)"}>
                 <input

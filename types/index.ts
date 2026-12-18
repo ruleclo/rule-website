@@ -43,6 +43,10 @@ export interface Product {
   media?: ProductMedia[];
   /** Position in the home page "New Arrivals" / "Featured" section (hand-picked in the admin). */
   homeRank?: number;
+  /** Positions in the home page Bestsellers / Essentials / Sale sections (picked in the admin). */
+  bestsellerRank?: number;
+  essentialRank?: number;
+  saleRank?: number;
   description: string;
   details: string[];
   badge?: string;
