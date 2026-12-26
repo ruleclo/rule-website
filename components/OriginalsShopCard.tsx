@@ -10,6 +10,7 @@ import { Heart, Check } from "@/components/icons";
 import { formatNpr } from "@/lib/currency";
 import { productDiscount } from "@/lib/pricing";
 import { soldOutOnSite, stockLeft } from "@/lib/stock";
+import { useCanHover } from "@/lib/use-can-hover";
 
 /**
  * Editorial product card (IVL-inspired): generous image tile, quiet
@@ -34,7 +35,9 @@ export default function OriginalsShopCard({
   const [pickingOptions, setPickingOptions] = useState(false);
 
   const href = `${basePath}/product/${product.slug}`;
-  const hasLifestyle = Boolean(product.hoverImage);
+  // The second photo only shows under a mouse, so phones never download it.
+  const canHover = useCanHover();
+  const hasLifestyle = canHover && Boolean(product.hoverImage);
   const sizes = product.sizes ?? [];
   const colors = product.colors ?? [];
   const [pickedColor, setPickedColor] = useState(colors[0]?.label);

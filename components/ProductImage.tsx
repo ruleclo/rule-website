@@ -1,7 +1,7 @@
 "use client";
 
 import Image, { type ImageProps } from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   IMAGE_QUALITY,
   CARD_SIZES,
@@ -44,6 +44,8 @@ type ProductImageProps = Omit<ImageProps, "quality" | "sizes" | "placeholder"> &
   eager?: boolean;
 };
 
+const noSubscription = () => () => {};
+
 /**
  * Thin, typed wrapper around `next/image` that standardizes sizing, quality
  * and loading behavior across product cards, detail galleries and banners.
@@ -65,6 +67,10 @@ export default function ProductImage({
   ...rest
 }: ProductImageProps) {
   const [loaded, setLoaded] = useState(false);
+  // False for photos that arrive in the server's HTML, true for ones React adds
+  // later (moving between pages, hover photos).
+  const inBrowser = useSyncExternalStore(noSubscription, () => true, () => false);
+  const [addedLater] = useState(inBrowser);
   // Fade only images that arrive after mount; ones already cached (or loaded
   // before hydration) appear at once instead of flickering in.
   const [fade, setFade] = useState(false);
@@ -74,9 +80,10 @@ export default function ProductImage({
   }, []);
   const isLocal = typeof rest.src === "string" && rest.src.startsWith("/images/");
   const src = typeof rest.src === "string" ? cloudinarySource(rest.src) : rest.src;
-  // Priority (above-the-fold) images are never hidden behind hydration —
-  // they paint as soon as the bytes arrive, over the skeleton.
-  const hidden = !loaded && !rest.priority;
+  // Photos in the server's HTML, and priority ones, are never hidden: they paint
+  // over the skeleton as soon as the bytes arrive, without waiting for the
+  // page's code. Only photos added later start hidden and fade in.
+  const hidden = addedLater && !loaded && !rest.priority;
 
   return (
     <>
@@ -97,7 +104,7 @@ export default function ProductImage({
         fetchPriority={!rest.priority && eager ? "low" : rest.fetchPriority}
         className={`${hidden ? "opacity-0" : fade ? "img-fade-in" : ""} ${className}`}
         onLoad={(e) => {
-          if (!rest.priority && mountedAt.current && performance.now() - mountedAt.current > 60) setFade(true);
+          if (addedLater && !rest.priority && mountedAt.current && performance.now() - mountedAt.current > 60) setFade(true);
           setLoaded(true);
           onLoad?.(e);
         }}
