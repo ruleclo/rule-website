@@ -13,11 +13,10 @@
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "rule-website" }],
   // Saved pages. KV rather than R2: it is in the free plan (1,000 writes a day).
-  // Replace the two REPLACE_ ids before the first deploy (CLOUDFLARE.md).
-  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "REPLACE_WITH_KV_ID" }],
+  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "cd6f8e6d124a4b47afdaeaf8851fb7e2" }],
   // Remembers when the admin last changed the catalogue, so saved pages refresh.
   "d1_databases": [
-    { "binding": "NEXT_TAG_CACHE_D1", "database_name": "rule-website-tags", "database_id": "REPLACE_WITH_D1_ID" }
+    { "binding": "NEXT_TAG_CACHE_D1", "database_name": "rule-website-tags", "database_id": "6178baab-2e01-4061-b7eb-df5730a558c1" }
   ],
   // Refreshes a page once at a time when its saved copy is old.
   "durable_objects": { "bindings": [{ "name": "NEXT_CACHE_DO_QUEUE", "class_name": "DOQueueHandler" }] },
