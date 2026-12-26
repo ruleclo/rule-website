@@ -143,7 +143,8 @@ export function liveStockFor(slug: string) {
 
 /**
  * Rulify's active products, or why they couldn't be read (shown in the admin and
- * logged). Pages use a copy up to 10 min old; checkout passes `fresh` for right now.
+ * logged). Pages use a copy up to 3 hours old (each refresh
+ * rewrites every page, and Cloudflare's free plan allows 1,000 writes a day); checkout passes `fresh` for right now.
  */
 export async function fetchRulifyProducts({ fresh = false }: { fresh?: boolean } = {}): Promise<
   { products: RulifyProduct[]; problem?: undefined } | { products: null; problem: string }
@@ -157,7 +158,7 @@ export async function fetchRulifyProducts({ fresh = false }: { fresh?: boolean }
       headers: { Authorization: `Bearer ${secret}` },
       // Rulify can take a few seconds when it has been idle.
       signal: AbortSignal.timeout(10_000),
-      ...(fresh ? { cache: "no-store" as const } : { next: { revalidate: 600, tags: ["rulify-stock"] } }),
+      ...(fresh ? { cache: "no-store" as const } : { next: { revalidate: 10800, tags: ["rulify-stock"] } }),
     });
     if (res.ok) return { products: ((await res.json()) as { products: RulifyProduct[] }).products };
     problem =

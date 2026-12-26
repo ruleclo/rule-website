@@ -1,13 +1,15 @@
 import "server-only";
 
-import type { ShippingArea } from "@/lib/shipping";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { DELIVERY_AREAS_PATH, findAreaLine, type DeliveryArea } from "@/lib/delivery-areas";
 
-// Reads delivery areas and prices from the Upaya courier. The key stays on the
+// Reads delivery prices from the Upaya courier (areas: lib/delivery-areas.ts). The key stays on the
 // server: this file can't be imported by browser code, and nothing here books
 // a parcel. Bookings are made from Rulify.
 
 const PRODUCTION_URL = "https://portal-api.upaya.com.np/api/v1/client";
-const AREAS_MS = 24 * 60 * 60 * 1000;
 const PRICE_MS = 6 * 60 * 60 * 1000;
 // Some destinations fail on Upaya's side, so a failure is only remembered briefly.
 const FAILED_PRICE_MS = 10 * 60 * 1000;
@@ -20,7 +22,13 @@ async function upaya<T>(path: string, init: RequestInit, timeoutMs: number): Pro
   if (!key) throw new Error("UPAYA_API_KEY is not set");
   const res = await fetch(`${process.env.UPAYA_BASE_URL || PRODUCTION_URL}${path}`, {
     ...init,
-    headers: { "X-API-Key": key, Accept: "application/json", "Content-Type": "application/json" },
+    headers: {
+      "X-API-Key": key,
+      Accept: "application/json",
+      "Content-Type": "application/json",
+      // Upaya answers 500 without one, and Cloudflare doesn't add it by itself.
+      "User-Agent": "rule-website",
+    },
     signal: AbortSignal.timeout(timeoutMs),
     cache: "no-store",
   });
@@ -28,87 +36,30 @@ async function upaya<T>(path: string, init: RequestInit, timeoutMs: number): Pro
   return (await res.json()) as T;
 }
 
-type RawLocation = {
-  id: number;
-  hubName?: string;
-  hub?: string;
-  areas?: { id: number; name: string; searchTitle?: string }[];
-};
+export type UpayaArea = DeliveryArea;
 
-export type UpayaArea = ShippingArea & { locationId: number };
-type IndexedArea = UpayaArea & { words: Set<string> };
-type AreaIndex = { at: number; areas: IndexedArea[]; byId: Map<number, IndexedArea> };
+let areasFile: Promise<string> | null = null;
 
-let areaIndex: AreaIndex | null = null;
-let areaLoad: Promise<AreaIndex> | null = null;
-
-const wordsIn = (text: string) => text.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((word) => word.length >= 2);
-
-async function fetchAreaIndex(): Promise<AreaIndex> {
-  const { data } = await upaya<{ data: RawLocation[] }>("/locations", { method: "GET" }, 30_000);
-  const areas = data.flatMap((location) =>
-    (location.areas ?? []).map((area) => {
-      const title = area.searchTitle || area.name;
-      const hub = location.hubName ?? location.hub ?? null;
-      return { areaId: area.id, locationId: location.id, title, hub, words: new Set(wordsIn(`${title} ${hub ?? ""}`)) };
-    }),
-  );
-  return { at: Date.now(), areas, byId: new Map(areas.map((area) => [area.areaId, area])) };
-}
-
-/** About 2 MB from Upaya, so it's held here and only matches go to the browser. */
-function loadAreaIndex(): Promise<AreaIndex> {
-  if (areaIndex && Date.now() - areaIndex.at < AREAS_MS) return Promise.resolve(areaIndex);
-  // One retry: the first download on a fresh server sometimes fails.
-  areaLoad ??= fetchAreaIndex()
-    .catch(() => fetchAreaIndex())
-    .then((index) => {
-      areaIndex = index;
-      return index;
-    })
-    .catch((err) => {
-      if (areaIndex) return areaIndex; // Yesterday's list beats no list.
-      throw err;
-    })
-    .finally(() => {
-      areaLoad = null;
-    });
-  return areaLoad;
-}
-
-const toPublic = ({ areaId, title, hub }: IndexedArea): ShippingArea => ({ areaId, title, hub });
-
-export async function searchAreas(query: string, limit = 12): Promise<ShippingArea[]> {
-  const typed = wordsIn(query);
-  if (typed.length === 0) return [];
-  const { areas } = await loadAreaIndex();
-  return areas
-    .filter((area) => typed.every((word) => [...area.words].some((own) => own.startsWith(word))))
-    .sort((a, b) => a.title.length - b.title.length)
-    .slice(0, limit)
-    .map(toPublic);
-}
-
-/** Areas named in a typed address, with rarer place names counting for more. */
-export async function suggestAreas(address: string, limit = 6): Promise<ShippingArea[]> {
-  const words = [...new Set(wordsIn(address).filter((word) => word.length >= 4))];
-  if (words.length === 0) return [];
-  const { areas } = await loadAreaIndex();
-  const weight = new Map(words.map((word) => [word, 1 / Math.max(1, areas.filter((area) => area.words.has(word)).length)]));
-  return areas
-    .map((area) => ({ area, score: words.reduce((sum, word) => sum + (area.words.has(word) ? (weight.get(word) ?? 0) : 0), 0) }))
-    .filter((entry) => entry.score > 0)
-    .sort((a, b) => b.score - a.score || a.area.title.length - b.area.title.length)
-    .slice(0, limit)
-    .map((entry) => toPublic(entry.area));
+/** The saved area list: a static file on Cloudflare, read from public/ in local development. */
+async function readAreasFile(): Promise<string> {
+  let assets: { fetch(url: string): Promise<Response> } | undefined;
+  try {
+    assets = (getCloudflareContext().env as { ASSETS?: typeof assets }).ASSETS;
+  } catch {
+    // Not running on Cloudflare (next dev).
+  }
+  if (!assets) return readFile(path.join(process.cwd(), "public", DELIVERY_AREAS_PATH), "utf8");
+  const res = await assets.fetch(`https://assets.local${DELIVERY_AREAS_PATH}`);
+  if (!res.ok) throw new Error(`Delivery area list returned ${res.status}`);
+  return res.text();
 }
 
 export async function findArea(areaId: number): Promise<UpayaArea | null> {
-  const { byId } = await loadAreaIndex();
-  const area = byId.get(areaId);
-  if (!area) return null;
-  const { locationId, title, hub } = area;
-  return { areaId, locationId, title, hub };
+  areasFile ??= readAreasFile().catch((err) => {
+    areasFile = null;
+    throw err;
+  });
+  return findAreaLine(await areasFile, areaId);
 }
 
 const priceCache = new Map<string, { at: number; charge: number | null }>();

@@ -161,7 +161,7 @@ async function fetchCatalogData(): Promise<CatalogData> {
 
 const cachedCatalogData = unstable_cache(fetchCatalogData, ["catalog-data"], {
   tags: [CATALOG_TAG],
-  revalidate: 3600,
+  revalidate: 86400, // Daily is enough: saving in the admin refreshes it at once (CATALOG_TAG).
 });
 
 /** The storefront catalogue (published products only), cached and shared per request. */
@@ -229,7 +229,7 @@ async function fetchHomeHeroes(): Promise<Record<Brand, HomeHero>> {
 
 const cachedHomeHeroes = unstable_cache(fetchHomeHeroes, ["home-heroes"], {
   tags: [CATALOG_TAG],
-  revalidate: 3600,
+  revalidate: 86400, // Daily is enough: saving in the admin refreshes it at once (CATALOG_TAG).
 });
 
 /** A shop's home page hero photo and its position, as set in the admin (else the built-in photo, centred). */

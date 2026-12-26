@@ -3,6 +3,8 @@
 import { revalidatePath, revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";
+import { after } from "next/server";
+import { clearEdgeCache } from "@/lib/edge-cache";
 import { adminClient, requireAdmin } from "@/lib/admin-auth";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { CATALOG_TAG } from "@/lib/catalog-server";
@@ -30,6 +32,8 @@ const STATUSES: ProductStatus[] = ["draft", "published", "archived"];
 function refreshStorefront() {
   revalidateTag(CATALOG_TAG);
   revalidatePath("/", "layout");
+  // Last, so Cloudflare can't save a page again before the lines above count.
+  after(clearEdgeCache);
 }
 
 function fail(error: string) {

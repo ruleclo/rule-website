@@ -36,9 +36,9 @@ function prune(hits: Map<string, Window>, now: number, windowMs: number) {
   if (hits.size >= MAX_KEYS) hits.clear();
 }
 
-/** The visitor's address. On Vercel these headers are set by Vercel itself, not the visitor. */
+/** The visitor's address. Cloudflare sets cf-connecting-ip itself, so a visitor can't fake it. */
 export function clientIp(headers: Headers) {
-  const ip = headers.get("x-real-ip") || headers.get("x-forwarded-for")?.split(",")[0];
+  const ip = headers.get("cf-connecting-ip") || headers.get("x-real-ip") || headers.get("x-forwarded-for")?.split(",")[0];
   return (ip?.trim() || "unknown").slice(0, 64);
 }
 

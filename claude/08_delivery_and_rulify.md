@@ -2,11 +2,13 @@
 
 ## Delivery pricing (Originals only)
 - Checkout step 1 asks only for first name, last name and phone. Step 2 asks for the full address and an Upaya hub location (`components/DeliveryAreaPicker.tsx`). An order stores just that address and hub location.
-- `lib/upaya.ts` reads areas and prices. It is server-only and never books a parcel; bookings are made from Rulify.
+- Areas are saved to `public/data/delivery-areas.tsv` at each build (`scripts/build-delivery-areas.mjs`) and searched in
+  the browser (`lib/delivery-areas.ts`). `lib/upaya.ts` reads prices. It is server-only and never books a parcel; bookings are made from Rulify.
 - `lib/delivery.ts` → `quoteDelivery()` decides the charge. `/api/orders` calls it again, so the browser can't set a price.
 - Orders at or over `FREE_SHIPPING_THRESHOLD` in `lib/currency.ts` are free.
 - If Upaya has no price (some destinations return server errors) or the customer can't find their area, the order still goes through (delivery method `PHONE_CONFIRM_DELIVERY_METHOD`) and the team calls the customer to confirm the charge.
 - The catalogue has no product weights, so `PIECE_WEIGHT_KG` in `lib/shipping.ts` estimates each piece.
+- Upaya answers 500 to any request without a `User-Agent`; Cloudflare doesn't add one, so `lib/upaya.ts` does.
 - Upaya's `/order-rates` fails unless `length`, `breadth` and `height` are sent, although its documentation says they're optional.
 - Living & Decor (not live) has no Upaya pricing: the team confirms delivery by phone.
 
@@ -58,7 +60,7 @@
 - Live stock on the website: `RULIFY_LIVE_STOCK` in `.env.local`: `true` = every product, a comma-separated list of
   URL names (e.g. `pu-leather-jacket`) = just those, to try it before every product's stock is entered (a product
   with nothing entered would show as sold out), `false` = off (`liveStockFor()` in `lib/rulify.ts`).
-  Then `getCatalog()` attaches each product's stock (Rulify list cached 30 s), cards and product pages show
+  Then `getCatalog()` attaches each product's stock (Rulify list cached 3 hours), cards and product pages show
   sold-out sizes/colours (`lib/stock.ts`), and `/api/orders` re-checks fresh stock and answers 409 when something
   sold out. If Rulify can't be reached, products show as available and orders go through.
 - Below 5 left (`LOW_STOCK` = 4, `isLowStock()`): size buttons get an "N left" badge, the picked size/colour says

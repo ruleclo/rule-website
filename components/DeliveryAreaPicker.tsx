@@ -2,18 +2,24 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Check, MapPin, Search } from "@/components/icons";
+import { DELIVERY_AREAS_PATH, indexAreas, searchAreas, suggestAreas, type IndexedArea } from "@/lib/delivery-areas";
 import type { ShippingArea } from "@/lib/shipping";
 
 const field =
   "w-full pl-10 pr-4 py-3 rounded-xl border border-[var(--color-ink)]/15 bg-white text-base sm:text-sm text-[var(--color-ink)] placeholder:text-[var(--color-ink)]/35 outline-none focus:ring-2 focus:ring-[var(--brand)]/50 transition";
 
-async function loadAreas(params: string): Promise<ShippingArea[] | null> {
+let areaIndex: Promise<IndexedArea[]> | null = null;
+
+/** Downloads the area list once, the first time the customer needs it. */
+async function loadAreas(find: (areas: IndexedArea[]) => ShippingArea[]): Promise<ShippingArea[] | null> {
+  areaIndex ??= fetch(DELIVERY_AREAS_PATH).then(async (res) => {
+    if (!res.ok) throw new Error(`Area list returned ${res.status}`);
+    return indexAreas(await res.text());
+  });
   try {
-    const res = await fetch(`/api/shipping/areas?${params}`);
-    if (!res.ok) return null;
-    const data = (await res.json()) as { areas: ShippingArea[]; unavailable?: boolean };
-    return data.unavailable ? null : data.areas;
+    return find(await areaIndex);
   } catch {
+    areaIndex = null; // Try the download again next time.
     return null;
   }
 }
@@ -44,7 +50,7 @@ export default function DeliveryAreaPicker({
     }
     let current = true;
     const timer = setTimeout(async () => {
-      const areas = await loadAreas(`near=${encodeURIComponent(address)}`);
+      const areas = await loadAreas((all) => suggestAreas(all, address));
       if (!current) return;
       setFailed(areas === null);
       setSuggestions(areas ?? []);
@@ -64,7 +70,7 @@ export default function DeliveryAreaPicker({
     }
     setSearching(true);
     const timer = setTimeout(async () => {
-      const areas = await loadAreas(`q=${encodeURIComponent(term)}`);
+      const areas = await loadAreas((all) => searchAreas(all, term));
       if (id !== latestSearch.current) return;
       setSearching(false);
       setResults(areas ?? []);
