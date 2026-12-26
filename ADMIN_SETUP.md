@@ -180,7 +180,6 @@ be added there too.
    | `CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name |
    | `CLOUDINARY_API_KEY` | Cloudinary API key |
    | `CLOUDINARY_API_SECRET` | Cloudinary API secret |
-   | `NEXT_PUBLIC_SITE_URL` | Your real web address, e.g. `https://www.ruleclo.com` (used for Google's sitemap) |
 
 3. Redeploy the site so it picks up the new settings.
 4. Repeat the **Step 6 check** on the live site: `https://your-site/admin`.

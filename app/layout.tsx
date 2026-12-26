@@ -3,6 +3,7 @@ import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import CustomCursor from "@/components/CustomCursor";
 import SiteTracking from "@/components/SiteTracking";
+import { SITE_URL } from "@/lib/site-url";
 
 // Fonts every page uses. Each shop loads its own extra fonts in its layout
 // (app/originals/fonts.ts), so pages only download
@@ -22,7 +23,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   // Resolves relative share-image and canonical addresses to the live domain.
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ruleclo.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "RULE",
     template: "%s | RULE",

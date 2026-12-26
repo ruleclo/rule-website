@@ -105,7 +105,7 @@ rule website/
 ## Ad tracking (Nov 2026)
 - **Visit source:** `components/SiteTracking.tsx` (root layout) remembers where a visitor came from (`lib/attribution.ts`) and saves it on their order. Rule has no Meta Pixel.
   (Rule Business) is in the code; `NEXT_PUBLIC_META_PIXEL_ID` overrides it. Loads async after the page
-  paints, never on /admin, and only on the live address (the `NEXT_PUBLIC_SITE_URL` host or a subdomain such as
+  paints, never on /admin, and only on the live address (the `lib/site-url.ts` host or a subdomain such as
   www.), so local dev servers, test builds and Vercel preview links don't report fake visits or purchases. Events: PageView (every route), ViewContent (ProductActions),
   AddToCart (cart store `add`), InitiateCheckout (CheckoutView), Purchase (after the order
   saves; eventID = order id). Values are sent in USD (`toUsd`, 137 NPR/USD) because Meta

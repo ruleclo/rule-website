@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { Brand, Category, Product } from "@/types";
 import { shopHref } from "@/lib/shops";
+import { SITE_URL } from "@/lib/site-url";
 import { formatNpr } from "@/lib/currency";
 import { getHomeHero } from "@/lib/catalog-server";
 import { soldOutOnSite } from "@/lib/stock";
@@ -11,7 +12,6 @@ import { CONTACT, SOCIALS } from "@/lib/contact";
 // Search and share details for shop pages: the page's own address (canonical),
 // a preview image for WhatsApp/Facebook/Instagram links, and a full description.
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ruleclo.com";
 export const SHOP_NAME: Record<Brand, string> = { originals: "RULE" };
 export const SHOP_HOME_TITLE: Record<Brand, string> = {
   originals: "RULE — Everyday Clothing Brand in Nepal",
