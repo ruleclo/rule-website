@@ -172,3 +172,32 @@ alter table public.catalog_categories
   add column if not exists image_focus_x real not null default 50 check (image_focus_x between 0 and 100);
 alter table public.catalog_categories
   add column if not exists image_focus_y real not null default 50 check (image_focus_y between 0 and 100);
+
+-- ── Shop events (also in events.sql for existing setups) ─────────────
+create table if not exists public.shop_events (
+  id         uuid primary key default gen_random_uuid(),
+  brand      text not null default 'originals' check (brand in ('decor', 'originals')),
+  name       text not null check (char_length(name) between 1 and 80),
+  status     text not null default 'draft' check (status in ('draft', 'published')),
+  starts_at  timestamptz not null,
+  ends_at    timestamptz not null,
+  settings   jsonb not null default '{}'::jsonb, -- EventSettings in lib/events.ts
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  check (ends_at > starts_at)
+);
+create index if not exists shop_events_dates_idx on public.shop_events (status, starts_at, ends_at);
+alter table public.shop_events enable row level security;
+drop policy if exists "public read live events" on public.shop_events;
+create policy "public read live events" on public.shop_events
+  for select to anon, authenticated
+  using (status = 'published' and starts_at <= now() and ends_at > now());
+drop policy if exists "admins manage events" on public.shop_events;
+create policy "admins manage events" on public.shop_events
+  for all to authenticated using (public.is_admin()) with check (public.is_admin());
+grant select on public.shop_events to anon, authenticated;
+grant insert, update, delete on public.shop_events to authenticated;
+grant select, insert, update, delete on public.shop_events to service_role;
+drop trigger if exists shop_events_touch on public.shop_events;
+create trigger shop_events_touch before update on public.shop_events
+  for each row execute function public.touch_updated_at();

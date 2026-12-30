@@ -6,6 +6,8 @@ import { createCatalog, staticCatalogData, type CatalogData } from "@/data/catal
 import type { StoredSizeChart } from "@/lib/size-chart";
 import { normalizeTryOn } from "@/lib/try-on";
 import { rulifyMatch, listRulifyProducts, liveStockFor, liveStockOn } from "@/lib/rulify";
+import { readShownEvents } from "@/lib/events-record";
+import { applyEventPrices, eventsNeedSetup, eventState, normalizeSettings, offersFrom, type ShopEvent } from "@/lib/events";
 import {
   CENTER_FOCUS,
   DEFAULT_HERO_IMAGES,
@@ -195,8 +197,98 @@ async function withLiveStock(data: CatalogData): Promise<CatalogData> {
   return out;
 }
 
-/** The catalogue with live stock attached (when on), shared per request. */
-export const getCatalogDataWithStock = cache(async () => withLiveStock(await getCatalogData()));
+/* ── Events (admin → Events) ──────────────────────────────────────── */
+
+/** Events live right now, the newest start first. Throws if they can't be read, so a failure is never cached. */
+async function fetchLiveEvents(): Promise<ShopEvent[]> {
+  const supabase = publicClient();
+  if (!supabase) throw new Error("Supabase settings are not set");
+  const now = new Date().toISOString();
+  const { data, error } = await supabase
+    .from("shop_events")
+    .select("id, brand, name, status, starts_at, ends_at, settings, updated_at")
+    .eq("status", "published")
+    .lte("starts_at", now)
+    .gt("ends_at", now)
+    .order("starts_at", { ascending: false })
+    .order("id");
+  if (error) {
+    if (eventsNeedSetup(error)) return []; // supabase/events.sql not run yet
+    throw new Error(error.message);
+  }
+  return (data ?? []).map((row) => ({ ...row, settings: normalizeSettings(row.settings) }) as ShopEvent);
+}
+
+// Cleared by refreshStorefront(), which the timer calls when an event starts or ends.
+const cachedLiveEvents = unstable_cache(fetchLiveEvents, ["live-events"], { tags: [CATALOG_TAG], revalidate: false });
+
+/** The events the saved shop pages were made with, leaving out any that ended since. */
+const getLiveEvents = cache(async (): Promise<ShopEvent[]> => {
+  try {
+    // A build can start with saved data from the build before it, with events that ended since.
+    const building = process.env.NEXT_PHASE === "phase-production-build";
+    return (await (building ? fetchLiveEvents() : cachedLiveEvents())).filter((e) => eventState(e) === "live");
+  } catch (error) {
+    console.warn("[events] Showing the shop without events:", error);
+    return [];
+  }
+});
+
+const eventsKey = (events: ShopEvent[]) => events.map((e) => `${e.id}@${e.updated_at}`).join() || "none";
+
+/**
+ * When an event started, ended or changed since the shop pages were last refreshed:
+ * the new events to record (see syncStorefrontWithEvents). Null when nothing changed.
+ */
+export async function eventsChanged(fresh?: ShopEvent[]): Promise<string | null> {
+  try {
+    const now = eventsKey(fresh ?? (await fetchLiveEvents()));
+    // Nothing recorded (just after a deploy) counts as changed: the pages came from the build.
+    return now === (await readShownEvents()) ? null : now;
+  } catch (error) {
+    console.warn("[events] Couldn't check for changes:", error);
+    return null;
+  }
+}
+
+function withEvents(data: CatalogData, events: ShopEvent[]): CatalogData {
+  const out = {} as CatalogData;
+  for (const brand of BRANDS) {
+    out[brand] = { ...data[brand], products: applyEventPrices(data[brand].products, events.filter((e) => e.brand === brand)) };
+  }
+  return out;
+}
+
+/** The live offers for shop pages: quantity deals, free delivery, screens and top bar. */
+export const getOffers = cache(async (brand: Brand) =>
+  offersFrom((await getLiveEvents()).filter((e) => e.brand === brand), (await getCatalogData())[brand].products),
+);
+
+/**
+ * Prices for checkout, with events read from the database this second, so an
+ * order never uses an offer that has ended or misses one that just began.
+ * `changed`: the saved shop pages are behind; pass it to syncStorefrontWithEvents().
+ */
+export async function getCheckoutPricing(brand: Brand) {
+  let events: ShopEvent[];
+  let changed: string | null = null;
+  try {
+    events = await fetchLiveEvents();
+    changed = await eventsChanged(events);
+  } catch (error) {
+    console.warn("[events] Using saved events for checkout:", error);
+    events = await getLiveEvents();
+  }
+  const data = await getCatalogData();
+  return {
+    catalog: createCatalog(await withLiveStock(withEvents(data, events))),
+    offers: offersFrom(events.filter((e) => e.brand === brand), data[brand].products),
+    changed,
+  };
+}
+
+/** The catalogue at event prices, with live stock attached (when on), shared per request. */
+export const getCatalogDataWithStock = cache(async () => withLiveStock(withEvents(await getCatalogData(), await getLiveEvents())));
 
 export const getCatalog = cache(async () => createCatalog(await getCatalogDataWithStock()));
 

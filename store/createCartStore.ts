@@ -22,6 +22,8 @@ export interface CartState {
    * admin price change shows in carts that were filled earlier.
    */
   syncWithCatalog: (products: Product[]) => void;
+  /** Checkout's current prices, when they differ from the ones this page was saved with. */
+  setPrices: (prices: { slug: string; price: number; oldPrice?: number }[]) => void;
   /** Shipping method chosen at checkout (id + cost), shared with the cart drawer. Null until picked. */
   shippingMethod: { id: string; cost: number } | null;
   setShippingMethod: (method: { id: string; cost: number } | null) => void;
@@ -112,6 +114,14 @@ export function createCartStore(storageKey: string) {
             }
             return changed ? { items } : state;
           }),
+
+        setPrices: (prices) =>
+          set((state) => ({
+            items: state.items.map((item) => {
+              const p = prices.find((x) => x.slug === item.slug);
+              return p ? { ...item, price: p.price, oldPrice: productDiscount(p) > 0 ? p.oldPrice : undefined } : item;
+            }),
+          })),
 
         setShippingMethod: (method) => set({ shippingMethod: method }),
       }),

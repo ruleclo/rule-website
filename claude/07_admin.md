@@ -63,3 +63,26 @@
   saved as null when no measurement is filled in, and the storefront size guide only shows when filled.
   Living & Decor has no size chart: the form hides it, `saveProduct` skips its checks and saves null, and
   `ProductActions` never shows a size guide for decor.
+
+## Events (`/admin/events`)
+
+Offers the admin sets up without code: discounts, quantity deals, free delivery, welcome popup, corner popup, top bar.
+
+- **Setup:** run `supabase/events.sql` once (table `shop_events`, one row per event, `settings` jsonb = `EventSettings`).
+  Visitors can only read events that are live right now. Until it is run the shop works without events.
+- **Rules live in `lib/events.ts`** and are used by the browser, checkout and admin alike: `eventPrice`, `priceBag`,
+  `offersFrom`, `settingsProblem`, templates, Nepal time helpers.
+- Events never change `catalog_products`. `lib/catalog-server.ts` puts event prices over the normal ones when it reads the
+  catalogue. The discount comes off the full (crossed-out) price and the lower price wins; discounts never stack.
+- Own discount per product: `discount.overrides[productId]`, same unit as the event. Only used when products are picked one by one.
+- Quantity deal ("buy 3, save 10%"): comes off the price shown. Only the best deal counts for each line.
+- **Start and end:** the Cloudflare timer (`wrangler.jsonc` → `triggers`, every 5 minutes) calls `/api/events/tick`, which
+  refreshes the saved pages only when the live events differ from the ones it last refreshed for. That record is one KV
+  key per build (`lib/events-record.ts`), outside the page cache, so a quiet shop isn't refreshed again and again. No record
+  (just after a deploy) counts as different. The popup and top bar hide in the browser at the exact end
+  (`store/OffersProvider.tsx`). Checkout always reads events fresh.
+- **Welcome popup** (`components/EventCards.tsx`, `EventScreens.tsx`): the admin's uploaded card, shown whole, or the built-in
+  festive card. Home page only, once per visitor and event (localStorage). `/?offer=show` always shows it. The corner popup is for
+  other pages, never in the bag or checkout, and not for people who saw the welcome popup.
+- Overlapping events: lowest price per product, most generous free delivery, popup and top bar of the one that starts later.
+- A picture used by an event can't be deleted from Photos & videos.

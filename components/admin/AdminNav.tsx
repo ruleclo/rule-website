@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 
 const MAIN = [
   { href: "/admin/products", label: "Products" },
+  { href: "/admin/events", label: "Events" },
   { href: "/admin/media", label: "Photos & videos" },
   { href: "/admin/home-hero", label: "Home hero" },
 ];

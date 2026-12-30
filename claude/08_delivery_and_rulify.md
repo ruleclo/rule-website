@@ -100,3 +100,11 @@ settings live in Vercel (projects `rule-website` and `rulify`). Change values in
 | `RULIFY_ORDERS_URL` | Rulify's `/api/website-orders` address |
 | `RULIFY_WEBSITE_SECRET` | Must equal `WEBSITE_ORDERS_SECRET` in Rulify |
 | `SUPABASE_SECRET_KEY` | Website Supabase project's secret key (Settings → API Keys); checkout saves orders with it |
+
+## Events, prices and Rulify
+
+- A quantity-deal saving is put into each line's unit price, so lines always add up to the total. Rulify reads the lines
+  and has no field for website discounts.
+- Checkout sends what the customer was shown (`expected`). If the order would now cost more (an event ended, a price rose),
+  `/api/orders` answers 409 `prices_changed` with the current prices and saves nothing; the customer confirms the new total first.
+- The free delivery amount is `offers.freeDeliveryMin`: `FREE_SHIPPING_THRESHOLD` (`lib/currency.ts`) or lower during an event.

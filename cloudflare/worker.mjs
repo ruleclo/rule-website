@@ -10,6 +10,9 @@ const VARY = "RSC, Next-Router-Prefetch, Next-Router-Segment-Prefetch";
 const EDGE_CACHE = "public, max-age=3600, stale-while-revalidate=86400";
 const BROWSER_CACHE = "public, max-age=0, must-revalidate";
 
+/** Checks whether an event has started or ended (app/api/events/tick). Only the timer below may call it. */
+const EVENTS_TICK = "/api/events/tick";
+
 const isShopPage = (request, pathname) =>
   (request.method === "GET" || request.method === "HEAD") && !/^\/(admin|api|_next|cdn-cgi)(\/|$)/.test(pathname);
 
@@ -39,6 +42,7 @@ const gateway = {
       url.hostname = "www.ruleclo.com";
       return Response.redirect(url.href, 308);
     }
+    if (url.pathname.startsWith(EVENTS_TICK)) return new Response("Not found", { status: 404 });
     if (!isShopPage(request, url.pathname)) return openNext.fetch(request, env, ctx);
 
     // No cookies or ad tags (fbclid, utm_...) go in, so every visitor shares one copy.
@@ -72,6 +76,14 @@ const gateway = {
     const location = saved.headers.get("Location");
     if (location && search && !location.includes("?")) response.headers.set("Location", location + search);
     return response;
+  },
+
+  /** Every 5 minutes ("triggers" in wrangler.jsonc): starts and ends events on time. */
+  async scheduled(_controller, env, ctx) {
+    const result = await openNext.fetch(new Request(`https://www.ruleclo.com${EVENTS_TICK}`), env, ctx);
+    if (!result.ok) console.error("[events] timer failed:", result.status);
+    const { changed } = await result.json().catch(() => ({}));
+    if (changed) console.log("[events] an event started, ended or changed: shop pages refreshed");
   },
 };
 

@@ -7,8 +7,9 @@ import { useBrand, useCart } from "@/store/BrandProvider";
 import QtyStepper from "@/components/QtyStepper";
 import Button from "@/components/Button";
 import { Trash, ArrowLeft } from "@/components/icons";
-import { formatNpr } from "@/lib/currency";
+import { formatNpr, qualifiesForFreeShipping } from "@/lib/currency";
 import CartPerks from "@/components/CartPerks";
+import { useBagTotals } from "@/store/OffersProvider";
 import { CartSkeleton } from "@/components/CartSkeletons";
 import CartItemOptions from "@/components/CartItemOptions";
 import WishlistSuggestions from "@/components/WishlistSuggestions";
@@ -17,6 +18,8 @@ export default function CartView() {
   const { basePath, label, brand } = useBrand();
   const isFullWidth = brand === "originals";
   const cart = useCart();
+  const totals = useBagTotals();
+  const freeNow = qualifiesForFreeShipping(totals.subtotal, totals.freeDeliveryMin);
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
@@ -25,8 +28,7 @@ export default function CartView() {
   }
 
   const items = cart.items;
-  const subtotal = cart.subtotal();
-  const savings = cart.savings();
+  const subtotal = totals.subtotal;
 
   if (items.length === 0) {
     return (
@@ -125,12 +127,12 @@ export default function CartView() {
             <div className="flex justify-between gap-4">
               <span className="text-[var(--color-ink-muted)]">Delivery</span>
               <span className="text-right text-xs font-semibold text-[var(--color-ink-muted)]">
-                {brand === "originals" ? "Calculated at checkout" : "Confirmed by phone"}
+                {freeNow ? "Free" : brand === "originals" ? "Calculated at checkout" : "Confirmed by phone"}
               </span>
             </div>
           </div>
 
-          <CartPerks subtotal={subtotal} savings={savings} />
+          <CartPerks />
 
           <div className="border-t border-[var(--color-ink)]/8 pt-3 flex justify-between text-base font-bold">
             <span>Products subtotal</span>
@@ -138,7 +140,9 @@ export default function CartView() {
           </div>
 
           <p className="text-xs leading-5 text-[var(--color-ink-muted)]">
-            {brand === "originals"
+            {freeNow
+              ? "Delivery is free for this order."
+              : brand === "originals"
               ? "Delivery is calculated from your area at checkout."
               : "Delivery charges are confirmed before your request is accepted."}
           </p>

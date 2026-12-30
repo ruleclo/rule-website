@@ -10,7 +10,8 @@ import CartIcon from "@/components/CartIcon";
 import WishlistIcon from "@/components/WishlistIcon";
 import { Menu, Close, ArrowRight, Search } from "@/components/icons";
 import { SHOP_FOLDER } from "@/lib/shops";
-import { FREE_SHIPPING_THRESHOLD } from "@/lib/currency";
+import { freeDeliveryText } from "@/lib/currency";
+import { useOffers } from "@/store/OffersProvider";
 import type { Brand } from "@/types";
 
 /**
@@ -35,6 +36,7 @@ export default function BrandNavbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [pastHero, setPastHero] = useState(false);
+  const { bar, freeDeliveryMin } = useOffers().offers;
   const { getCategories } = useCatalog();
   const categories = getCategories(brand);
 
@@ -106,10 +108,15 @@ export default function BrandNavbar() {
           className={`overflow-hidden border-b text-center transition-all duration-300 ${
             scrolled ? "max-h-0 border-transparent opacity-0" : "max-h-9 opacity-100"
           } ${overHero ? "border-white/10 bg-[#111111]" : "border-[var(--color-ink)]/10 bg-[#111111]"}`}
+          style={bar ? { background: bar.background, color: bar.color } : undefined}
         >
-          <p className="px-4 py-2 text-xs font-medium tracking-wide text-white">
-            Free delivery on orders over Rs. {FREE_SHIPPING_THRESHOLD.toLocaleString("en-IN")}
-          </p>
+          {bar ? (
+            <Link href={bar.href} className="block truncate px-4 py-2 text-xs font-medium tracking-wide hover:underline">
+              {bar.text}
+            </Link>
+          ) : (
+            <p className="px-4 py-2 text-xs font-medium tracking-wide text-white">{freeDeliveryText(freeDeliveryMin)}</p>
+          )}
         </div>
       )}
       <nav

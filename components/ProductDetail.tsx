@@ -3,6 +3,7 @@ import { getCatalog } from "@/lib/catalog-server";
 import ProductImage from "@/components/ProductImage";
 import Link from "next/link";
 import ProductScrollStage from "@/components/ProductScrollStage";
+import DealNote from "@/components/DealNote";
 import ProductActions from "@/components/ProductActions";
 import ProductTabs from "@/components/ProductTabs";
 // Live try-on is paused for now — uncomment this and the button below to bring it back.
@@ -166,7 +167,9 @@ export default async function ProductDetail({
               </p>
             </div>
 
-            <div className="lg:mt-7">
+            <DealNote productId={product.id} />
+
+            <div className="mt-5 lg:mt-7">
               <ProductActions product={product} />
             </div>
 

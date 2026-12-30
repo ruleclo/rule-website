@@ -26,9 +26,12 @@ const STATUS_STYLE: Record<ProductStatus, string> = {
 export default function ProductsTable({
   products,
   categories,
+  eventPrices = {},
 }: {
   products: ProductRow[];
   categories: CategoryRow[];
+  /** What live events make products cost right now, by product id. */
+  eventPrices?: Record<string, number>;
 }) {
   const router = useRouter();
   const toast = useToast();
@@ -174,6 +177,11 @@ export default function ProductsTable({
                           −{discountPercent(Number(p.price), Number(p.old_price))}%
                         </span>
                       </>
+                    )}
+                    {eventPrices[p.id] !== undefined && (
+                      <Link href="/admin/events" className="mt-0.5 block text-xs font-medium text-emerald-700 hover:underline">
+                        {formatNpr(eventPrices[p.id])} during the event
+                      </Link>
                     )}
                   </td>
                   <td className="px-3 py-3">

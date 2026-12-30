@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { quoteDelivery, totalCart } from "@/lib/delivery";
+import { getCheckoutPricing } from "@/lib/catalog-server";
 import type { DeliveryQuote } from "@/lib/shipping";
 import { clientIp, rateLimit, tooManyRequests } from "@/lib/rate-limit";
 
@@ -16,9 +17,15 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Invalid brand." }, { status: 422 });
   }
 
-  const cart = await totalCart(brand, body?.items);
+  const pricing = await getCheckoutPricing(brand);
+  const cart = totalCart(brand, body?.items, pricing);
   if (!cart) return NextResponse.json({ error: "Invalid cart." }, { status: 422 });
 
-  const { status, charge } = await quoteDelivery({ brand, ...cart, areaId: body?.areaId });
+  const { status, charge } = await quoteDelivery({
+    brand,
+    ...cart,
+    areaId: body?.areaId,
+    freeDeliveryMin: pricing.offers.freeDeliveryMin,
+  });
   return NextResponse.json({ status, charge } satisfies DeliveryQuote);
 }

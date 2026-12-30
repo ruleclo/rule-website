@@ -7,8 +7,9 @@ import { useBrand, useCart, useCartDrawer } from "@/store/BrandProvider";
 import QtyStepper from "@/components/QtyStepper";
 import Button from "@/components/Button";
 import { Trash, Close } from "@/components/icons";
-import { formatNpr } from "@/lib/currency";
+import { formatNpr, qualifiesForFreeShipping } from "@/lib/currency";
 import CartPerks from "@/components/CartPerks";
+import { useBagTotals } from "@/store/OffersProvider";
 import CartItemOptions from "@/components/CartItemOptions";
 import WishlistSuggestions from "@/components/WishlistSuggestions";
 
@@ -16,6 +17,8 @@ export default function CartDrawer() {
   const { basePath, label, brand } = useBrand();
   const { open, closeDrawer } = useCartDrawer();
   const cart = useCart();
+  const totals = useBagTotals();
+  const freeNow = qualifiesForFreeShipping(totals.subtotal, totals.freeDeliveryMin);
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
@@ -39,8 +42,7 @@ export default function CartDrawer() {
   }, [open, closeDrawer]);
 
   const items = mounted ? cart.items : [];
-  const subtotal = mounted ? cart.subtotal() : 0;
-  const savings = mounted ? cart.savings() : 0;
+  const subtotal = mounted ? totals.subtotal : 0;
 
   return (
     <>
@@ -149,11 +151,11 @@ export default function CartDrawer() {
 
             {/* Footer */}
             <div className="border-t border-[var(--color-ink)]/8 px-6 py-5 flex flex-col gap-3 shrink-0">
-              <CartPerks subtotal={subtotal} savings={savings} />
+              <CartPerks />
               <div className="flex justify-between text-sm">
                 <span className="text-[var(--color-ink-muted)]">Delivery</span>
                 <span className="text-right text-xs font-semibold text-[var(--color-ink-muted)]">
-                  {brand === "originals" ? "Calculated at checkout" : "Confirmed by phone"}
+                  {freeNow ? "Free" : brand === "originals" ? "Calculated at checkout" : "Confirmed by phone"}
                 </span>
               </div>
               <div className="flex justify-between text-base font-bold border-t border-[var(--color-ink)]/8 pt-3">
@@ -161,7 +163,9 @@ export default function CartDrawer() {
                 <span>{formatNpr(subtotal)}</span>
               </div>
               <p className="text-xs leading-5 text-[var(--color-ink-muted)]">
-                {brand === "originals"
+                {freeNow
+                  ? "Delivery is free for this order."
+                  : brand === "originals"
                   ? "Delivery is calculated from your area at checkout."
                   : "Delivery charges are confirmed before your request is accepted."}
               </p>

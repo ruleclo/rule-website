@@ -2,12 +2,14 @@ import type { Brand, Product } from "@/types";
 import type { CatalogData } from "@/data/catalog";
 import { BrandProvider } from "@/store/BrandProvider";
 import { CatalogProvider } from "@/store/CatalogProvider";
-import { getCatalogDataWithStock } from "@/lib/catalog-server";
+import { OffersProvider } from "@/store/OffersProvider";
+import { getCatalogDataWithStock, getOffers } from "@/lib/catalog-server";
 import BrandNavbar from "@/components/BrandNavbar";
 import BrandFooter from "@/components/BrandFooter";
 import CartDrawer from "@/components/CartDrawer";
 import ProductTransition from "@/components/ProductTransition";
 import CartSync from "@/components/CartSync";
+import EventScreens from "@/components/EventScreens";
 
 export default async function BrandShell({
   brand,
@@ -18,11 +20,13 @@ export default async function BrandShell({
   themeClass: string;
   children: React.ReactNode;
 }) {
-  const catalog = clientCatalog(await getCatalogDataWithStock(), brand);
+  const [data, offers] = await Promise.all([getCatalogDataWithStock(), getOffers(brand)]);
+  const catalog = clientCatalog(data, brand);
 
   return (
     <CatalogProvider data={catalog}>
     <BrandProvider brand={brand}>
+    <OffersProvider offers={offers}>
       <div className={`${themeClass} min-h-screen flex flex-col bg-[var(--page-bg)]`}>
         <BrandNavbar />
         <main className="flex-1">{children}</main>
@@ -30,7 +34,9 @@ export default async function BrandShell({
         <CartDrawer />
         <ProductTransition />
         <CartSync />
+        <EventScreens />
       </div>
+    </OffersProvider>
     </BrandProvider>
     </CatalogProvider>
   );

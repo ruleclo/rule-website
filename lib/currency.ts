@@ -16,11 +16,16 @@ export function formatNpr(amount: number): string {
 export const FREE_SHIPPING_THRESHOLD = 5000;
 
 /** How much more the customer must spend to earn free shipping (>= 0). */
-export function amountToFreeShipping(subtotal: number): number {
-  return Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+export function amountToFreeShipping(subtotal: number, threshold = FREE_SHIPPING_THRESHOLD): number {
+  return Math.max(0, threshold - subtotal);
 }
 
-/** Whether the given subtotal qualifies for free shipping. */
-export function qualifiesForFreeShipping(subtotal: number): boolean {
-  return subtotal >= FREE_SHIPPING_THRESHOLD;
+/** Whether the given subtotal qualifies for free shipping. An event can lower `threshold` (lib/events.ts). */
+export function qualifiesForFreeShipping(subtotal: number, threshold = FREE_SHIPPING_THRESHOLD): boolean {
+  return subtotal >= threshold;
+}
+
+/** "Free delivery on orders over NPR 5,000", or on every order during an event. */
+export function freeDeliveryText(threshold: number): string {
+  return threshold > 0 ? `Free delivery on orders over ${formatNpr(threshold)}` : "Free delivery on every order";
 }

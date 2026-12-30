@@ -1042,3 +1042,24 @@ html.shop-cursor :is(button:disabled, [aria-disabled="true"]) {
   letter-spacing: 0;
   line-height: 1;
 }
+
+/* ── Shop events: welcome screen and corner popup (components/EventScreens.tsx) ── */
+@keyframes event-welcome { from { opacity: 0; } to { opacity: 1; } }
+.animate-event-welcome { animation: event-welcome 0.35s ease-out both; }
+@keyframes event-popup {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-event-popup { animation: event-popup 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+/* Each flake rides a strip as tall as the screen, so only transform animates. */
+@keyframes event-snow { from { transform: translateY(-100%); } to { transform: translateY(4%); } }
+.event-snow { position: absolute; top: 0; height: 100%; display: flex; align-items: flex-end; animation: event-snow linear infinite; }
+.event-snow > span { border-radius: 9999px; background: #ffffff; opacity: 0.75; }
+@keyframes event-flip { from { opacity: 0.2; transform: translateY(-45%); } to { opacity: 1; transform: none; } }
+.event-flip { animation: event-flip 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes event-bulb { 50% { opacity: 0.45; } }
+.event-bulb { animation: event-bulb 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .event-bulb, .event-flip { animation: none; }
+  .event-snow { display: none; }
+}

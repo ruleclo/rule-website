@@ -8,7 +8,9 @@ import { CheckoutSkeleton } from "@/components/CartSkeletons";
 import { readVisitSource } from "@/lib/attribution";
 import { Check, ArrowLeft, ArrowRight, Lock, Truck } from "@/components/icons";
 import Link from "next/link";
-import { formatNpr, FREE_SHIPPING_THRESHOLD, qualifiesForFreeShipping } from "@/lib/currency";
+import { formatNpr, freeDeliveryText, qualifiesForFreeShipping } from "@/lib/currency";
+import type { ShopOffers } from "@/lib/events";
+import { useBagTotals, useOffers } from "@/store/OffersProvider";
 import type { OrderItem } from "@/types/order";
 import DeliveryAreaPicker from "@/components/DeliveryAreaPicker";
 import CartItemOptions from "@/components/CartItemOptions";
@@ -132,6 +134,7 @@ function deliveryLine(region: DeliveryRegion) {
 /* ── Order summary: items and totals ── */
 function SummaryBody({ subtotal, delivery }: { subtotal: number; delivery: DeliveryState }) {
   const cart = useCart();
+  const { applied, dealSavings, freeDeliveryMin } = useBagTotals();
   const known = delivery.kind === "priced" || delivery.kind === "free";
   const total = subtotal + (delivery.kind === "priced" ? delivery.charge : 0);
   return (
@@ -155,11 +158,19 @@ function SummaryBody({ subtotal, delivery }: { subtotal: number; delivery: Deliv
       </ul>
 
       <div className="flex flex-col gap-1.5 border-t border-[var(--color-ink)]/8 pt-3 text-sm">
+        {applied && dealSavings > 0 && (
+          <div className="flex justify-between gap-4 font-semibold text-emerald-700">
+            <span>
+              Buy {applied.minQty}, save {applied.percent}%
+            </span>
+            <span>−{formatNpr(dealSavings)}</span>
+          </div>
+        )}
         <div className="flex justify-between gap-4">
           <span className="text-[var(--color-ink-muted)]">Delivery</span>
           {delivery.kind === "priced" ? (
             <span className="text-right font-semibold text-[var(--color-ink)]">{formatNpr(delivery.charge)}</span>
-          ) : delivery.kind === "free" || qualifiesForFreeShipping(subtotal) ? (
+          ) : delivery.kind === "free" || qualifiesForFreeShipping(subtotal, freeDeliveryMin) ? (
             <span className="text-right font-semibold text-emerald-700">Free</span>
           ) : (
             <span className="text-right font-semibold text-[var(--color-ink-muted)]">
@@ -351,6 +362,8 @@ function OrderPlaced({
 export default function CheckoutView() {
   const { basePath, brand } = useBrand();
   const cart = useCart();
+  const totals = useBagTotals();
+  const { updateOffers } = useOffers();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
@@ -411,11 +424,12 @@ export default function CheckoutView() {
   const fullName = `${firstName.trim()} ${lastName.trim()}`.trim();
   const items = cart.items;
 
-  const subtotal = cart.subtotal();
+  const subtotal = totals.subtotal;
+  const freeNow = qualifiesForFreeShipping(subtotal, totals.freeDeliveryMin);
   const selectedMethod = SHIPPING_METHODS.find((m) => m.id === shippingMethod)!;
   const delivery: DeliveryState =
     !isUpayaDelivery || skipArea
-      ? { kind: "confirm" }
+      ? { kind: isUpayaDelivery && freeNow ? "free" : "confirm" }
       : !area
         ? { kind: "none" }
         : !quote
@@ -529,12 +543,24 @@ export default function CheckoutView() {
           areaId: isUpayaDelivery && !skipArea ? area?.areaId : undefined,
           // Where they came from (an ad, Instagram…), so Rulify can show what the ad sold.
           source: readVisitSource() ?? undefined,
+          // What they were shown, so a changed price is confirmed before ordering.
+          expected: { subtotal, delivery: delivery.kind === "free" ? "free" : delivery.kind === "priced" ? delivery.charge : null },
         }),
       });
 
       if (!res.ok) {
         // Sold out, too many orders or too large: the server's words say what to do.
-        const problem = (await res.json().catch(() => null)) as { error?: unknown } | null;
+        const problem = (await res.json().catch(() => null)) as {
+          error?: unknown;
+          code?: unknown;
+          prices?: { slug: string; price: number; oldPrice?: number }[];
+          offers?: Pick<ShopOffers, "deals" | "freeDeliveryMin">;
+        } | null;
+        if (problem?.code === "prices_changed" && problem.prices && problem.offers) {
+          // New prices and offers; changing the bag also asks for a new delivery price.
+          updateOffers(problem.offers);
+          cart.setPrices(problem.prices);
+        }
         if ([409, 413, 429].includes(res.status) && typeof problem?.error === "string") {
           setSubmitError(problem.error);
           return;
@@ -700,7 +726,7 @@ export default function CheckoutView() {
                       <Label>Hub location *</Label>
                       {skipArea ? (
                         <div className="rounded-xl bg-[var(--color-beige)]/60 px-4 py-3 text-sm text-[var(--color-ink-muted)]">
-                          <p>We&apos;ll call you to confirm your delivery charge.</p>
+                          <p>{freeNow ? "Delivery is free. We'll call you to confirm where you are." : "We'll call you to confirm your delivery charge."}</p>
                           <button
                             type="button"
                             onClick={() => setSkipArea(false)}
@@ -752,9 +778,9 @@ export default function CheckoutView() {
                           )}
                         </>
                       )}
-                      {delivery.kind !== "free" && !qualifiesForFreeShipping(subtotal) && (
+                      {delivery.kind !== "free" && !freeNow && (
                         <p className="text-xs text-[var(--color-ink-muted)]">
-                          Free delivery on orders over {formatNpr(FREE_SHIPPING_THRESHOLD)}.
+                          {freeDeliveryText(totals.freeDeliveryMin)}.
                         </p>
                       )}
                     </div>

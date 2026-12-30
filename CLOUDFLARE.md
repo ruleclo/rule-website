@@ -16,3 +16,9 @@
 
 Don't deploy from a computer that has `.env.local`: its values would be copied into the uploaded code.
 Try it locally with `npm run preview`.
+
+## Events timer
+
+`wrangler.jsonc` → `triggers` runs `scheduled()` in `cloudflare/worker.mjs` every 5 minutes to start and end events
+(admin → Events). To try it on a computer: `npm run preview -- --test-scheduled`, then open
+`/cdn-cgi/handler/scheduled` on that address. Run `supabase/events.sql` once before using events.

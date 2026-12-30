@@ -1,13 +1,12 @@
 "use server";
 
-import { revalidatePath, revalidateTag } from "next/cache";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";
-import { after } from "next/server";
-import { clearEdgeCache } from "@/lib/edge-cache";
 import { adminClient, requireAdmin } from "@/lib/admin-auth";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
-import { CATALOG_TAG } from "@/lib/catalog-server";
+import { refreshStorefront } from "@/lib/storefront-refresh";
+import { eventsNeedSetup, normalizeSettings, settingsProblem, type EventSettings } from "@/lib/events";
 import { createUploadSignature, destroyAsset, isOwnCloudinaryUrl } from "@/lib/cloudinary";
 import { staticCatalogData } from "@/data/catalog";
 import {
@@ -27,14 +26,6 @@ import { syncProductToRulify } from "@/lib/rulify";
 
 const BRANDS: Brand[] = ["originals"];
 const STATUSES: ProductStatus[] = ["draft", "published", "archived"];
-
-/** Storefront pages read a cached catalogue — refresh it after every change. */
-function refreshStorefront() {
-  revalidateTag(CATALOG_TAG);
-  revalidatePath("/", "layout");
-  // Last, so Cloudflare can't save a page again before the lines above count.
-  after(clearEdgeCache);
-}
 
 function fail(error: string) {
   return { ok: false as const, error };
@@ -611,6 +602,114 @@ export async function saveHomeHero(brand: Brand, image: string | null, focus: He
   return { ok: true };
 }
 
+/* ── Events ───────────────────────────────────────────────────────── */
+
+const EVENTS_SQL =
+  "Events need a quick database update: in Supabase open SQL Editor → New query, paste supabase/events.sql, click Run, then try again.";
+
+const eventFail = (error: { code?: string; message: string }) => fail(eventsNeedSetup(error) ? EVENTS_SQL : error.message);
+
+function refreshEvents() {
+  refreshStorefront();
+  revalidatePath("/admin/events");
+  revalidatePath("/admin/products");
+}
+
+export interface EventInput {
+  id?: string;
+  brand: Brand;
+  name: string;
+  status: "draft" | "published";
+  startsAt: string;
+  endsAt: string;
+  settings: EventSettings;
+}
+
+/** Creates or updates an event. Shop pages refresh at once; the timer handles its start and end. */
+export async function saveEvent(input: EventInput): Promise<ActionResult<{ id: string }>> {
+  const { supabase } = await requireAdmin();
+  if (!BRANDS.includes(input.brand)) return fail("Choose a shop.");
+  const name = String(input.name ?? "").trim();
+  if (!name) return fail("Give the event a name.");
+  if (name.length > 80) return fail("Keep the event name under 80 characters.");
+  if (input.status !== "draft" && input.status !== "published") return fail("Unknown status.");
+  const starts = Date.parse(input.startsAt);
+  const ends = Date.parse(input.endsAt);
+  if (!Number.isFinite(starts) || !Number.isFinite(ends)) return fail("Choose when the event starts and ends.");
+  if (ends <= starts) return fail("The event must end after it starts.");
+
+  const settings = normalizeSettings(input.settings);
+  // A draft can be half finished; a published event can't.
+  if (input.status === "published") {
+    if (ends <= Date.now()) return fail("The end time has already passed. Choose a later one.");
+    const problem = settingsProblem(settings);
+    if (problem) return fail(problem);
+  }
+
+  const row = {
+    brand: input.brand,
+    name,
+    status: input.status,
+    starts_at: new Date(starts).toISOString(),
+    ends_at: new Date(ends).toISOString(),
+    settings,
+  };
+  const { data, error } = await (input.id
+    ? supabase.from("shop_events").update(row).eq("id", input.id).select("id").maybeSingle()
+    : supabase.from("shop_events").insert(row).select("id").maybeSingle());
+  if (error) return eventFail(error);
+  if (!data) return fail("This event no longer exists.");
+
+  refreshEvents();
+  return { ok: true, data: { id: data.id as string } };
+}
+
+/** Ends a live event now: normal prices are back straight away. */
+export async function endEvent(id: string): Promise<ActionResult> {
+  const { supabase } = await requireAdmin();
+  const now = new Date().toISOString();
+  const { data, error } = await supabase
+    .from("shop_events")
+    .update({ ends_at: now })
+    .eq("id", id)
+    .eq("status", "published")
+    .lt("starts_at", now)
+    .gt("ends_at", now)
+    .select("id");
+  if (error) return eventFail(error);
+  if (!data?.length) return fail("This event isn't live any more. Refresh the page.");
+  refreshEvents();
+  return { ok: true };
+}
+
+/** A draft copy, for running last year's offer again. */
+export async function duplicateEvent(id: string): Promise<ActionResult<{ id: string }>> {
+  const { supabase } = await requireAdmin();
+  const { data: src, error } = await supabase
+    .from("shop_events")
+    .select("brand, name, starts_at, ends_at, settings")
+    .eq("id", id)
+    .maybeSingle();
+  if (error) return eventFail(error);
+  if (!src) return fail("This event no longer exists.");
+  const { data, error: insertError } = await supabase
+    .from("shop_events")
+    .insert({ ...src, name: `${String(src.name).slice(0, 73)} (copy)`, status: "draft" })
+    .select("id")
+    .single();
+  if (insertError) return eventFail(insertError);
+  revalidatePath("/admin/events");
+  return { ok: true, data: { id: data.id as string } };
+}
+
+export async function deleteEvent(id: string): Promise<ActionResult> {
+  const { supabase } = await requireAdmin();
+  const { error } = await supabase.from("shop_events").delete().eq("id", id);
+  if (error) return eventFail(error);
+  refreshEvents();
+  return { ok: true };
+}
+
 /* ── Media library ────────────────────────────────────────────────── */
 
 export async function getUploadSignature(): Promise<
@@ -686,6 +785,15 @@ export async function deleteMedia(id: string): Promise<ActionResult> {
   const { data: heroes } = await supabase.from("home_settings").select("brand").eq("hero_image", asset.url);
   if (heroes && heroes.length > 0) {
     return fail(`This is the home page hero photo. Choose a different one in Home hero first.`);
+  }
+  // Errors here just mean events.sql hasn't been run, so no event can use it.
+  const { data: events } = await supabase.from("shop_events").select("name, settings");
+  const usedBy = (events ?? []).filter(({ settings }) => {
+    const { image, card } = normalizeSettings(settings).look;
+    return image === asset.url || card?.url === asset.url;
+  });
+  if (usedBy.length > 0) {
+    return fail(`Still used by the event: ${usedBy.map((e) => e.name).join(", ")}. Choose a different picture there first.`);
   }
 
   try {

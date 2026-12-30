@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/admin-auth";
-import type { CategoryRow, ProductRow } from "@/lib/catalog-server";
+import { rowToProduct, type CategoryRow, type ProductRow } from "@/lib/catalog-server";
+import { applyEventPrices } from "@/lib/events";
+import { loadEvents } from "@/lib/admin-data";
 import ProductsTable from "@/components/admin/ProductsTable";
 import ImportCatalogButton from "@/components/admin/ImportCatalogButton";
 import { buttonPrimary } from "@/lib/admin-ui";
@@ -12,15 +14,23 @@ export const metadata: Metadata = { title: "Products" };
 
 export default async function AdminProductsPage() {
   const { supabase } = await requireAdmin();
-  const [products, categories, rulify] = await Promise.all([
+  const [products, categories, rulify, events] = await Promise.all([
     supabase.from("catalog_products").select("*").order("brand").order("position").order("created_at"),
     supabase.from("catalog_categories").select("*").order("position"),
     fetchRulifyProducts(),
+    loadEvents(supabase),
   ]);
   const rulifyProducts = rulify.products;
 
   const error = products.error ?? categories.error;
   const rows = (products.data ?? []) as ProductRow[];
+
+  // Events change what shoppers pay without changing the saved price, so show it.
+  const eventPrices: Record<string, number> = {};
+  for (const p of applyEventPrices(rows.map((r) => rowToProduct(r)), events.live)) {
+    const row = rows.find((r) => r.id === p.id)!;
+    if (p.price < Number(row.price)) eventPrices[p.id] = p.price;
+  }
 
   // Products added in Rulify that the website doesn't have yet: not linked,
   // no website URL name equal to their SKU, and no website product of the same name.
@@ -65,7 +75,7 @@ export default async function AdminProductsPage() {
           </div>
         </div>
       ) : (
-        <ProductsTable products={rows} categories={(categories.data ?? []) as CategoryRow[]} />
+        <ProductsTable products={rows} categories={(categories.data ?? []) as CategoryRow[]} eventPrices={eventPrices} />
       )}
 
       {suggestions.length > 0 && (

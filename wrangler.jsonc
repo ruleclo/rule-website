@@ -21,5 +21,7 @@
   // Refreshes a page once at a time when its saved copy is old.
   "durable_objects": { "bindings": [{ "name": "NEXT_CACHE_DO_QUEUE", "class_name": "DOQueueHandler" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DOQueueHandler"] }],
-  "observability": { "enabled": true }
+  // Starts and ends shop events on time (scheduled() in cloudflare/worker.mjs).
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "observability":{ "enabled": true }
 }

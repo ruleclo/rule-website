@@ -9,8 +9,8 @@ import NewsletterForm from "@/components/NewsletterForm";
 import OriginalsHero from "@/components/OriginalsHero";
 import Reveal from "@/components/Reveal";
 import { ArrowRight } from "@/components/icons";
-import { getCatalog, getHomeHero } from "@/lib/catalog-server";
-import { formatNpr, FREE_SHIPPING_THRESHOLD } from "@/lib/currency";
+import { getCatalog, getHomeHero, getOffers } from "@/lib/catalog-server";
+import { freeDeliveryText } from "@/lib/currency";
 import { collectionPicks, homePicks, HOME_COLLECTIONS } from "@/lib/home-picks";
 import type { Product } from "@/types";
 import { INSTAGRAM } from "@/lib/contact";
@@ -186,7 +186,7 @@ export default async function OriginalsHome() {
     image: p.image,
     category: p.category,
   }));
-  const marqueeText = `Free delivery on orders over ${formatNpr(FREE_SHIPPING_THRESHOLD)}`;
+  const marqueeText = freeDeliveryText((await getOffers("originals")).freeDeliveryMin);
 
   return (
     <div className="flex flex-col bg-[var(--aw-bg)]">

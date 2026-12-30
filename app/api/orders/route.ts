@@ -5,7 +5,10 @@ import { createClient } from "@/utils/supabase/server";
 import { serviceClient } from "@/utils/supabase/service";
 import { clientIp, rateLimit, tooManyRequests } from "@/lib/rate-limit";
 import type { CreateOrderInput } from "@/types/order";
-import { getCatalog } from "@/lib/catalog-server";
+import { getCheckoutPricing } from "@/lib/catalog-server";
+import { formatNpr } from "@/lib/currency";
+import { priceBag, type BagLine } from "@/lib/events";
+import { syncStorefrontWithEvents } from "@/lib/storefront-refresh";
 import { quoteDelivery } from "@/lib/delivery";
 import { rulifyMatch, listRulifyProducts, liveStockFor, liveStockOn, sendOrderToRulify } from "@/lib/rulify";
 import { stockLeft } from "@/lib/stock";
@@ -44,7 +47,7 @@ export async function POST(req: Request) {
     return tooManyRequests(limit.retryAfterSeconds, "Too many orders from this connection. Please wait a few minutes, or contact us.");
   }
 
-  let body: Partial<CreateOrderInput> & { areaId?: unknown; source?: unknown };
+  let body: Partial<CreateOrderInput> & { areaId?: unknown; source?: unknown; expected?: unknown };
   try {
     const raw = await req.text();
     if (raw.length > MAX_BODY_BYTES) {
@@ -92,13 +95,18 @@ export async function POST(req: Request) {
     );
   }
 
+  // Event prices as of this second. If the saved shop pages are behind, rebuild them.
+  const { catalog, offers, changed } = await getCheckoutPricing(brand);
+  await syncStorefrontWithEvents(changed);
+
   const items: CreateOrderInput["items"] = [];
+  const lines: BagLine[] = [];
   for (const [index, requested] of body.items!.entries()) {
     if (!requested || typeof requested !== "object" || !isNonEmpty(requested.productSlug) || requested.productSlug.length > 120) {
       errors.push(`items.${index}.productSlug`);
       continue;
     }
-    const product = (await getCatalog()).getProduct(brand, requested.productSlug);
+    const product = catalog.getProduct(brand, requested.productSlug);
     if (!product) {
       errors.push(`items.${index}.productSlug`);
       continue;
@@ -123,6 +131,7 @@ export async function POST(req: Request) {
       continue;
     }
 
+    lines.push({ productId: product.id, price: product.price, qty: requested.quantity });
     items.push({
       productSlug: product.slug,
       name: product.name,
@@ -140,12 +149,17 @@ export async function POST(req: Request) {
     );
   }
 
+  // Quantity deals go into each line's price, so the lines add up to the total (Rulify reads the lines).
+  const priced = priceBag(lines, offers.deals);
+  items.forEach((item, i) => {
+    item.price = priced.unitPrices[i];
+  });
+
   // Live stock: nothing sells beyond what Rulify has right now. If Rulify
   // can't be reached the order still goes through (the team confirms by phone).
   if (liveStockOn()) {
     const live = await listRulifyProducts({ fresh: true });
     if (live) {
-      const catalog = await getCatalog();
       const wanted = new Map<string, { label: string; left: number; qty: number }>();
       for (const item of items) {
         const product = catalog.getProduct(brand, item.productSlug);
@@ -170,14 +184,38 @@ export async function POST(req: Request) {
     }
   }
 
-  const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const subtotal = priced.subtotal;
   // Priced here rather than trusted from the browser.
   const delivery = await quoteDelivery({
     brand,
     subtotal,
     pieces: items.reduce((sum, item) => sum + item.quantity, 0),
     areaId: body.areaId,
+    freeDeliveryMin: offers.freeDeliveryMin,
   });
+
+  // Never charge more than the customer was shown (an offer ended while they were
+  // checking out, say): they see the new total first. Paying less needs no question.
+  const expected = (body.expected && typeof body.expected === "object" ? body.expected : {}) as Record<string, unknown>;
+  const costsMore =
+    (typeof expected.subtotal === "number" && subtotal > expected.subtotal) ||
+    (expected.delivery === "free" && delivery.status !== "free") ||
+    (typeof expected.delivery === "number" && delivery.status === "priced" && delivery.charge > expected.delivery);
+  if (costsMore) {
+    return NextResponse.json(
+      {
+        error: `Prices or delivery changed while you were checking out. Your products now come to ${formatNpr(subtotal)}. Please check the new total, then place your order.`,
+        code: "prices_changed",
+        prices: items.map((item) => {
+          const product = catalog.getProduct(brand, item.productSlug)!;
+          return { slug: product.slug, price: product.price, oldPrice: product.oldPrice };
+        }),
+        offers: { deals: offers.deals, freeDeliveryMin: offers.freeDeliveryMin },
+      },
+      { status: 409 },
+    );
+  }
+
   const deliveryCharge = delivery.charge;
   const hasCourierPrice = delivery.area !== null && delivery.status !== "unavailable";
 

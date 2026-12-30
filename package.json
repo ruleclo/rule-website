@@ -9,7 +9,8 @@
     "lint": "eslint",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy -- --keep-vars",
-    "prebuild": "node scripts/build-delivery-areas.mjs"
+    "test": "node --import ./scripts/test-alias.mjs --test \"tests/*.test.ts\"",
+    "prebuild": "npm test && node scripts/build-delivery-areas.mjs"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "^1.2.0",

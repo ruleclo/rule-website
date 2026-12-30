@@ -21,7 +21,8 @@ import {
   Truck,
   Tag,
 } from "@/components/icons";
-import { formatNpr, FREE_SHIPPING_THRESHOLD } from "@/lib/currency";
+import { formatNpr } from "@/lib/currency";
+import { useOffers } from "@/store/OffersProvider";
 import { focusStyle } from "@/lib/home-hero";
 
 const basePath = SHOP_BASE.originals;
@@ -192,6 +193,7 @@ export default function OriginalsCategoryView({
   defaultFilter?: string;
 }) {
   const { getProducts, getCategories } = useCatalog();
+  const { freeDeliveryMin } = useOffers().offers;
   const allProducts = getProducts("originals");
   const allCategories = getCategories("originals");
   const isAll = defaultFilter === "all";
@@ -582,7 +584,9 @@ export default function OriginalsCategoryView({
       <section aria-label="Ordering with Rule" className="bg-[var(--aw-accent)] px-5 py-12 text-white sm:px-8 lg:px-14">
         <ul className="grid gap-8 sm:grid-cols-3 sm:gap-6">
           {[
-            { Icon: Truck, title: `Free delivery over ${formatNpr(FREE_SHIPPING_THRESHOLD)}`, text: "Delivery charges for smaller orders are shown at checkout." },
+            freeDeliveryMin > 0
+              ? { Icon: Truck, title: `Free delivery over ${formatNpr(freeDeliveryMin)}`, text: "Delivery charges for smaller orders are shown at checkout." }
+              : { Icon: Truck, title: "Free delivery on every order", text: "For as long as this offer lasts." },
             { Icon: Tag, title: "Cash on delivery", text: "Pay in cash when your order arrives at your door." },
             { Icon: MapPin, title: "Delivered fast", text: "Inside Kathmandu Valley within 24 hours, elsewhere in Nepal in 2–3 days." },
           ].map(({ Icon, title: t, text }) => (
