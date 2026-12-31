@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ShopLink";
 import { useMemo } from "react";
 import ProductImage from "@/components/ProductImage";
 import { useBrand, useCart, useWishlist } from "@/store/BrandProvider";

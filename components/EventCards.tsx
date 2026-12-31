@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ShopLink";
 import { Great_Vibes } from "next/font/google";
 import { useEffect, useId, useState } from "react";
 import EventEffects from "@/components/EventEffects";

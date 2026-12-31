@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ShopLink";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { SOCIALS, type Social } from "@/lib/contact";

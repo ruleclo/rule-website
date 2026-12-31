@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ShopLink";
 import BentoMark from "@/components/BentoMark";
 
 type NavLink = { href: string; label: string };

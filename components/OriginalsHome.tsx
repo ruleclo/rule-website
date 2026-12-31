@@ -1,5 +1,5 @@
 import { SHOP_BASE } from "@/lib/shops";
-import Link from "next/link";
+import Link from "@/components/ShopLink";
 import ProductImage from "@/components/ProductImage";
 import OriginalsShopCard from "@/components/OriginalsShopCard";
 import CategoryShowcase from "@/components/CategoryShowcase";

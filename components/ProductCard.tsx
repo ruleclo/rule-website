@@ -1,7 +1,7 @@
 "use client";
 
 import ProductImage from "@/components/ProductImage";
-import Link from "next/link";
+import Link from "@/components/ShopLink";
 import type { Product } from "@/types";
 import Badge from "@/components/Badge";
 import { Star, Plus, Check } from "@/components/icons";

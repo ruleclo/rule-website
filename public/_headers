@@ -4,3 +4,8 @@
 /*
   X-Content-Type-Options: nosniff
   Strict-Transport-Security: max-age=63072000; includeSubDomains
+# Not renamed when they change, so browsers keep them for a day.
+/logos/*
+  Cache-Control: public,max-age=86400,stale-while-revalidate=604800
+/icons/*
+  Cache-Control: public,max-age=86400,stale-while-revalidate=604800

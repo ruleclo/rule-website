@@ -7,7 +7,7 @@ import Button from "@/components/Button";
 import { CheckoutSkeleton } from "@/components/CartSkeletons";
 import { readVisitSource } from "@/lib/attribution";
 import { Check, ArrowLeft, ArrowRight, Lock, Truck } from "@/components/icons";
-import Link from "next/link";
+import Link from "@/components/ShopLink";
 import { formatNpr, freeDeliveryText, qualifiesForFreeShipping } from "@/lib/currency";
 import type { ShopOffers } from "@/lib/events";
 import { useBagTotals, useOffers } from "@/store/OffersProvider";

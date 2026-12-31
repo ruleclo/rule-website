@@ -2,7 +2,7 @@
 import { SHOP_BASE } from "@/lib/shops";
 
 import ProductImage from "@/components/ProductImage";
-import Link from "next/link";
+import Link from "@/components/ShopLink";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Category, Product } from "@/types";
 import { useCatalog } from "@/store/CatalogProvider";

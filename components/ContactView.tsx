@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ShopLink";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { useBrand } from "@/store/BrandProvider";
 import Reveal from "@/components/Reveal";

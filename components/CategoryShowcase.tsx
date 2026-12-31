@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ShopLink";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import ProductImage from "@/components/ProductImage";
 import Reveal from "@/components/Reveal";

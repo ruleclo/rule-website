@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ShopLink";
 import { useBrand, useWishlist } from "@/store/BrandProvider";
 import { Heart } from "@/components/icons";
 

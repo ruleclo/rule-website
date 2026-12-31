@@ -19,3 +19,10 @@ export default function imageLoader({ src, width, quality }: { src: string; widt
   }
   return `${src}${src.includes("?") ? "&" : "?"}w=${width}`;
 }
+
+const RESIZED = /\/upload\/f_auto,q_\d+,c_limit,w_\d+\//;
+
+/** Undoes the resizing above for a Cloudinary photo; null for anything else. */
+export function originalImage(src: string): string | null {
+  return src.includes("res.cloudinary.com") && RESIZED.test(src) ? src.replace(RESIZED, "/upload/") : null;
+}

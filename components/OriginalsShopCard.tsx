@@ -2,7 +2,7 @@
 
 import { photoIndexForColour } from "@/lib/colour-photos";
 import ProductImage from "@/components/ProductImage";
-import Link from "next/link";
+import Link from "@/components/ShopLink";
 import { useState } from "react";
 import type { Product } from "@/types";
 import { useBrand, useCart, useCartDrawer, useWishlist } from "@/store/BrandProvider";

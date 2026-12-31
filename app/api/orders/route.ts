@@ -95,6 +95,9 @@ export async function POST(req: Request) {
     );
   }
 
+  // Asked now, used further down: Rulify is far away, so it answers while prices are read.
+  const liveStock = liveStockOn() ? listRulifyProducts({ fresh: true }) : null;
+
   // Event prices as of this second. If the saved shop pages are behind, rebuild them.
   const { catalog, offers, changed } = await getCheckoutPricing(brand);
   await syncStorefrontWithEvents(changed);
@@ -155,10 +158,20 @@ export async function POST(req: Request) {
     item.price = priced.unitPrices[i];
   });
 
+  const subtotal = priced.subtotal;
+  // Priced here rather than trusted from the browser. Started before the stock check, for the same reason.
+  const quoting = quoteDelivery({
+    brand,
+    subtotal,
+    pieces: items.reduce((sum, item) => sum + item.quantity, 0),
+    areaId: body.areaId,
+    freeDeliveryMin: offers.freeDeliveryMin,
+  });
+
   // Live stock: nothing sells beyond what Rulify has right now. If Rulify
   // can't be reached the order still goes through (the team confirms by phone).
-  if (liveStockOn()) {
-    const live = await listRulifyProducts({ fresh: true });
+  if (liveStock) {
+    const live = await liveStock;
     if (live) {
       const wanted = new Map<string, { label: string; left: number; qty: number }>();
       for (const item of items) {
@@ -184,15 +197,7 @@ export async function POST(req: Request) {
     }
   }
 
-  const subtotal = priced.subtotal;
-  // Priced here rather than trusted from the browser.
-  const delivery = await quoteDelivery({
-    brand,
-    subtotal,
-    pieces: items.reduce((sum, item) => sum + item.quantity, 0),
-    areaId: body.areaId,
-    freeDeliveryMin: offers.freeDeliveryMin,
-  });
+  const delivery = await quoting;
 
   // Never charge more than the customer was shown (an offer ended while they were
   // checking out, say): they see the new total first. Paying less needs no question.

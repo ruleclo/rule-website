@@ -7,7 +7,7 @@ import { createPortal } from "react-dom";
 import type { Product } from "@/types";
 import { useCart, useCartDrawer, useWishlist } from "@/store/BrandProvider";
 import { Heart, Check, Cart, Close } from "@/components/icons";
-import Link from "next/link";
+import Link from "@/components/ShopLink";
 import { formatNpr } from "@/lib/currency";
 import { isLowStock, stockLeft } from "@/lib/stock";
 import { convertMeasurement, hasMeasurements, normalizeSizeChart, type SizeChart } from "@/lib/size-chart";

@@ -1,7 +1,7 @@
 import type { Brand, Product, ProductMedia } from "@/types";
 import { getCatalog } from "@/lib/catalog-server";
 import ProductImage from "@/components/ProductImage";
-import Link from "next/link";
+import Link from "@/components/ShopLink";
 import ProductScrollStage from "@/components/ProductScrollStage";
 import DealNote from "@/components/DealNote";
 import ProductActions from "@/components/ProductActions";

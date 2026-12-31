@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ShopLink";
 import type { Metadata } from "next";
 import NotFoundView from "@/components/NotFoundView";
 

@@ -1,7 +1,7 @@
 "use client";
 import { shopHref } from "@/lib/shops";
 
-import Link from "next/link";
+import Link from "@/components/ShopLink";
 import { Fragment, useEffect, useRef, type CSSProperties } from "react";
 import ProductImage from "@/components/ProductImage";
 import JustDroppedCard, { type HeroFeature } from "@/components/JustDroppedCard";

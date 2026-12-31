@@ -4,6 +4,7 @@ import { SINGLE_SHOP } from "@/lib/shops";
 import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { getImageProps } from "next/image";
+import { originalImage } from "@/lib/image-loader";
 import { DETAIL_SIZES, IMAGE_QUALITY, ORIGINALS_STAGE_SIZES } from "@/lib/image";
 
 const DURATION_MS = 1000;
@@ -80,12 +81,10 @@ function cardPhoto(anchor: HTMLAnchorElement): HTMLImageElement | null {
   return scope.querySelector("img");
 }
 
-/** Original (un-optimized) URL behind a next/image `<img>`. */
+/** The photo's own address behind a resized one (lib/image-loader.ts), so another size can be asked for. */
 function sourceUrl(img: HTMLImageElement): string | null {
   const src = img.currentSrc || img.src;
-  if (!src) return null;
-  const url = new URL(src, location.href);
-  return url.pathname === "/_next/image" ? url.searchParams.get("url") : null;
+  return src ? originalImage(src) : null;
 }
 
 const preloaded = new Set<string>();

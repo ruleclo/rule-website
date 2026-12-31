@@ -73,6 +73,12 @@ rule website/
   Ambient glows use `.soft-glow` (gradient). The hero photo does one slow zoom-out
   (`.animate-hero-zoom`) and then stops, pausing while off screen; don't make it loop, since
   a moving photo forces every blurred layer above it to redraw.
+- **Links:** in the shop, use `components/ShopLink.tsx`, not `next/link`. `next/link` loads the
+  page behind every link that scrolls into view, and each is a Worker request (the live home
+  page made 31 in one scroll, Dec 2026). ShopLink loads it when the visitor points at,
+  presses or tabs to the link. Admin pages can use `next/link`.
+- **Checkout:** `/api/orders` asks Rulify for stock while it reads prices, and prices delivery
+  while it waits. Keep new outside calls overlapping like that; all of them must return null, never throw.
 - **Reveal:** the clip variant clips the children, not the observed element (a fully
   clipped element never reports as visible in Chromium).
 
