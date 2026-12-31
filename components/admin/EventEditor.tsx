@@ -178,6 +178,8 @@ export default function EventEditor({
   const togglePick = (ids: string[], on: boolean) => {
     const next = on ? [...new Set([...s.scope.products, ...ids])] : s.scope.products.filter((id) => !ids.includes(id));
     set("scope", { products: next });
+    // Unticked products leave their group too.
+    if (!on) set("discount", { overrides: Object.fromEntries(Object.entries(s.discount.overrides).filter(([id]) => next.includes(id))) });
   };
   const setOverride = (id: string, value: number) => {
     const overrides = { ...s.discount.overrides };
@@ -188,28 +190,29 @@ export default function EventEditor({
 
   const q = query.trim().toLowerCase();
   const found = products.filter((p) => !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
-  // The group discount goes to the search results, or to the ticked products when not searching.
-  const group = q ? found : products.filter((p) => s.scope.products.includes(p.id));
-  const applyGroup = () => {
+  // Products with their own discount, grouped by it. A new group is made from the
+  // ticked products that aren't in one yet, so it never changes an earlier group.
+  const picked = products.filter((p) => s.scope.products.includes(p.id));
+  const ungrouped = picked.filter((p) => s.discount.overrides[p.id] === undefined);
+  const groups = [...new Set(picked.flatMap((p) => s.discount.overrides[p.id] ?? []))]
+    .sort((a, b) => b - a)
+    .map((value) => ({ value, items: picked.filter((p) => s.discount.overrides[p.id] === value) }));
+  const amountOff = (value: number) => (s.discount.unit === "percent" ? `${value}% off` : `Rs ${value} off`);
+  const nameList = (items: EventProduct[]) =>
+    items.slice(0, 3).map((p) => p.name).join(", ") + (items.length > 3 ? ` and ${items.length - 3} more` : "");
+
+  const addGroup = () => {
     if (s.discount.unit === "percent" ? !(groupValue >= 1 && groupValue <= 95) : !(groupValue >= 1))
       return toast.error("Check the discount", s.discount.unit === "percent" ? "Type a number between 1 and 95." : "Type at least Rs 1.");
-    const ids = group.map((p) => p.id);
-    setEvent((prev) => {
-      const { scope, discount } = prev.settings;
-      return {
-        ...prev,
-        settings: {
-          ...prev.settings,
-          scope: { ...scope, products: [...new Set([...scope.products, ...ids])] },
-          discount: { ...discount, overrides: { ...discount.overrides, ...Object.fromEntries(ids.map((id) => [id, groupValue])) } },
-        },
-      };
-    });
-    toast.success(
-      `${s.discount.unit === "percent" ? `${groupValue}%` : `Rs ${groupValue}`} off set for ${ids.length} ${ids.length === 1 ? "product" : "products"}`,
-      "Save the event to keep it.",
-    );
+    set("discount", { overrides: { ...s.discount.overrides, ...Object.fromEntries(ungrouped.map((p) => [p.id, groupValue])) } });
+    // Ready for the next group.
     setGroupValue(NaN);
+    setQuery("");
+  };
+  const removeGroup = (items: EventProduct[]) => {
+    const overrides = { ...s.discount.overrides };
+    for (const p of items) delete overrides[p.id];
+    set("discount", { overrides });
   };
   const overlapping = others.filter(
     (o) => o.id !== event.id && startsAt && endsAt && Date.parse(o.startsAt) < Date.parse(endsAt) && Date.parse(o.endsAt) > Date.parse(startsAt),
@@ -332,22 +335,34 @@ export default function EventEditor({
                   </span>
                 </div>
                 {s.discount.on ? (
-                  <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl bg-black/[0.03] px-4 py-3 text-sm">
-                    <span className="font-medium">Give a group its own discount</span>
-                    <span className="w-28">
-                      <NumberInput aria-label="Group discount" min={1} unit={s.discount.unit === "percent" ? "%" : "Rs"} value={groupValue} onChange={setGroupValue} />
-                    </span>
-                    <button type="button" className={buttonSecondary} disabled={group.length === 0 || !Number.isFinite(groupValue)} onClick={applyGroup}>
-                      {q ? `Apply to these ${group.length}` : `Apply to ${group.length} selected`}
-                    </button>
-                    {Object.keys(s.discount.overrides).length > 0 && (
-                      <button type="button" className="text-black/60 hover:underline" onClick={() => set("discount", { overrides: {} })}>
-                        Clear all own discounts
-                      </button>
+                  <div className="mt-3 rounded-2xl bg-black/[0.03] px-4 py-3 text-sm">
+                    <p className="font-medium">Groups with their own discount</p>
+                    {groups.length > 0 && (
+                      <ul className="mt-2 divide-y divide-black/[0.06]">
+                        {groups.map((g) => (
+                          <li key={g.value} className="flex items-baseline gap-3 py-2">
+                            <strong className="w-24 shrink-0 font-semibold">{amountOff(g.value)}</strong>
+                            <span className="min-w-0 flex-1 text-black/65">{nameList(g.items)}</span>
+                            <button type="button" aria-label={`Remove the ${amountOff(g.value)} group`} className="shrink-0 text-black/60 hover:underline" onClick={() => removeGroup(g.items)}>
+                              Remove
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
                     )}
-                    <span className="basis-full text-xs text-black/60">
-                      Search for a group first, like a category name, or tick products below.
-                    </span>
+                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+                      <span className="w-28">
+                        <NumberInput aria-label="Group discount" min={1} unit={s.discount.unit === "percent" ? "%" : "Rs"} value={groupValue} onChange={setGroupValue} />
+                      </span>
+                      <button type="button" className={buttonSecondary} disabled={ungrouped.length === 0 || !Number.isFinite(groupValue)} onClick={addGroup}>
+                        {groups.length > 0 ? "Add another group" : "Make a group"} ({ungrouped.length})
+                      </button>
+                    </div>
+                    <p className="mt-2 text-xs text-black/60" aria-live="polite">
+                      {ungrouped.length > 0
+                        ? `In this group: ${nameList(ungrouped)}. Without a group they get the event's ${Number.isFinite(s.discount.value) ? amountOff(s.discount.value) : "discount"}.`
+                        : `Tick the products for ${groups.length > 0 ? "the next" : "a"} group below, then type its discount here.`}
+                    </p>
                   </div>
                 ) : (
                   <p className="mt-3 text-xs text-black/60">Turn on Discount below to give products or groups their own discount.</p>
