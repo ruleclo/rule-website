@@ -224,7 +224,8 @@ export async function saveProduct(input: AdminProductInput): Promise<ActionResul
     rulifyProductId: linked?.rulify_product_id ?? null,
     slug: row.slug,
     name: row.name,
-    price: row.price,
+    // The full price: Rulify only uses it for a product it doesn't have yet, and its till takes the discount off.
+    price: row.old_price ?? row.price,
     image: input.media.find((m) => m.type === "image")?.url ?? null,
     sizes: input.sizes,
     colors: input.colors.map((c) => c.label.trim()).filter(Boolean),

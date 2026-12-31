@@ -8,6 +8,7 @@ import { normalizeTryOn } from "@/lib/try-on";
 import { rulifyMatch, listRulifyProducts, liveStockFor, liveStockOn } from "@/lib/rulify";
 import { readShownEvents } from "@/lib/events-record";
 import { applyEventPrices, eventsNeedSetup, eventState, normalizeSettings, offersFrom, type ShopEvent } from "@/lib/events";
+import { tillDiscounts } from "@/lib/till-discounts";
 import {
   CENTER_FOCUS,
   DEFAULT_HERO_IMAGES,
@@ -285,6 +286,15 @@ export async function getCheckoutPricing(brand: Brand) {
     offers: offersFrom(events.filter((e) => e.brand === brand), data[brand].products),
     changed,
   };
+}
+
+/**
+ * Today's discounts for Rulify's till, with events read this second. Throws when
+ * prices can't be read: the till must never be given the built-in demo catalogue.
+ */
+export async function getTillDiscounts() {
+  const [data, events] = await Promise.all([cachedCatalogData(), fetchLiveEvents()]);
+  return BRANDS.flatMap((brand) => tillDiscounts(data[brand].products, events.filter((e) => e.brand === brand)));
 }
 
 /** The catalogue at event prices, with live stock attached (when on), shared per request. */

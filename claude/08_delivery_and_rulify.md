@@ -105,6 +105,9 @@ settings live in Vercel (projects `rule-website` and `rulify`). Change values in
 
 - A quantity-deal saving is put into each line's unit price, so lines always add up to the total. Rulify reads the lines
   and has no field for website discounts.
+- Rulify's till charges the website's discounts too: it reads `GET /api/rulify/discounts` (same secret as orders,
+  `lib/till-discounts.ts`) when opened, every 5 minutes, on Sync, and when an event ends. Rulify's own prices never
+  change, and nothing is stored there. Quantity deals and event free delivery are website only. Deploy the website before Rulify.
 - Checkout sends what the customer was shown (`expected`). If the order would now cost more (an event ended, a price rose),
   `/api/orders` answers 409 `prices_changed` with the current prices and saves nothing; the customer confirms the new total first.
 - The free delivery amount is `offers.freeDeliveryMin`: `FREE_SHIPPING_THRESHOLD` (`lib/currency.ts`) or lower during an event.
